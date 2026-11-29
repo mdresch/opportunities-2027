@@ -81,6 +81,15 @@ const HTML_REPORTS: HtmlReportEntry[] = [
     audience: 'client',
   },
   {
+    slug: 'flagship-client-journey-playbook',
+    title: 'Flagship Client Journey & Execution Playbook 2027',
+    subtitle:
+      '5-phase client lifecycle from diagnostic wedge to pilot delivery, Tier A expansion, and MIP retainer across OP-FIN-009, OP-OPS-001, OP-ITG-013/014/017',
+    sourcePath: 'docs/reports/Flagship_Client_Journey_and_Execution_Playbook_2027.html',
+    url: '/reports/flagship-client-journey-playbook',
+    audience: 'client',
+  },
+  {
     slug: 'op-itg-013-benchmark-cta',
     title: 'OP-ITG-013 — AI Agent Governance Benchmark (CTA One-Pager)',
     subtitle:
@@ -341,6 +350,27 @@ const CLIENT_REPORTS: ClientReportEntry[] = [
     ],
     referencePdfUrl: '/assets/aistudio/ScenarioPlanning-2026pdf_f094711b.pdf',
     referencePdfLabel: 'Scenario Planning Guide (PDF)',
+  },
+  {
+    slug: 'flagship-client-journey-playbook',
+    title: 'Flagship Client Journey & Execution Playbook 2027',
+    subtitle:
+      'Complete operating manual: 5-phase client journey, deliverables catalog for pilot wedges vs Tier A transformation, and MIP retainer mechanics.',
+    editionLabel: 'Commercial Playbook · 29 Nov 2026',
+    pagesLabel: '2 A4 Pages',
+    url: '/api/client-reports/flagship-client-journey-playbook',
+    category: 'Executive Briefs',
+    featuredOnHome: true,
+    opportunityId: 'OP-ITG-018',
+    audience: 'Executive Buyers, C-Suite Sponsors & Strategic Partners',
+    duration: 'End-to-End Engagement Lifecycle',
+    investmentAnchor: '€500 pilot wedge → €12,000/mo MIP retainer',
+    keyHighlights: [
+      '5-phase lifecycle: Diagnostic Wedge → Rapid Scoping → Pilot Delivery → Proof Crystallization → Tier A / MIP',
+      'Standardized deliverables catalog across Finance, Operations, AI Agent Governance, and Micro-VMs',
+      'Strict solo delivery capacity guardrails (15-hour weekly cap & zero custom code)',
+      'Direct integration with OP-X-004 Proof Architecture & OP-X-006 Co-Design Credits',
+    ],
   },
   {
     slug: 'op-fin-009-continuous-close-one-pager',
@@ -631,6 +661,13 @@ const CORE_DOCUMENTS: CoreDocumentEntry[] = [
     category: 'Proof & Delivery Kit',
     path: 'opportunities/OP-X-004_Case_study_series_on_2027/Pilot-Case-Study-Capture-and-Anonymization-Kit.md',
     description: 'SOW consent clause (OP-X-006), 10-point de-identification checklist, Week-1 delta tracker & 6-Block schema.',
+  },
+  {
+    title: 'Flagship Client Journey, Deliverables Catalog & Execution Playbook',
+    category: 'Executive Briefs',
+    path: 'docs/registers/Flagship-Client-Journey-and-Execution-Playbook.md',
+    description:
+      'Master commercial manual mapping the 5-phase client journey, pilot vs Tier A deliverable specifications, solo capacity guardrails, and MIP retainer mechanics.',
   },
   {
     title: 'OP-ITG-013 Benchmark — LinkedIn Post & Outreach Kit',

@@ -7,7 +7,9 @@ capacity_cap: "10–15 hrs/week"
 
 # Wave 1 Execution Playbook — Fastest Proof + Financial Truth
 
-Parallel tracks within the capacity cap. **First `G4` authorization** can be either wedge once sponsor or hypothesis threshold is met.
+> **Master Architecture:** This Wave 1 execution plan operates under the unified 5-phase lifecycle and deliverable standards defined in [Flagship-Client-Journey-and-Execution-Playbook.md](Flagship-Client-Journey-and-Execution-Playbook.md).
+
+Parallel tracks within the capacity cap (10–15 hrs/week). **First `G4` authorization** can be either wedge once sponsor or hypothesis threshold is met.
 
 ## Track A — `OP-OPS-001 → OP-CX-001` (Priority #1)
 
@@ -24,7 +26,7 @@ Parallel tracks within the capacity cap. **First `G4` authorization** can be eit
 
 | Step | Action | Artifact | Hypothesis |
 | --- | --- | --- | --- |
-| 1 | **Internal IP sprint (4.5/15 hrs — archive pass complete)** | [RGP-23rd-to-3rd-Playbook-Internal.md](../../opportunities/OP-FIN-009_Continuous_Close/RGP-23rd-to-3rd-Playbook-Internal.md), [Close-Calendar-Dependency-Gate-Blueprint-Internal.md](../../opportunities/OP-FIN-009_Continuous_Close/Close-Calendar-Dependency-Gate-Blueprint-Internal.md), [SoD-Official-KPI-Control-Matrix-Internal.md](../../opportunities/OP-FIN-009_Continuous_Close/SoD-Official-KPI-Control-Matrix-Internal.md) | `HYP-2027-007` **Testing** |
+| 1 | **Internal IP sprint (4.5/15 hrs — Validated at $0 spend)** | [RGP-23rd-to-3rd-Playbook-Internal.md](../../opportunities/OP-FIN-009_Continuous_Close/RGP-23rd-to-3rd-Playbook-Internal.md), [Close-Calendar-Dependency-Gate-Blueprint-Internal.md](../../opportunities/OP-FIN-009_Continuous_Close/Close-Calendar-Dependency-Gate-Blueprint-Internal.md), [SoD-Official-KPI-Control-Matrix-Internal.md](../../opportunities/OP-FIN-009_Continuous_Close/SoD-Official-KPI-Control-Matrix-Internal.md) | `HYP-2027-007` **Validated** |
 | 2 | Confirm IFRS 18 pointers vs standard | [IFRS-18-Close-Relevance-Notes.md](../../opportunities/OP-FIN-009_Continuous_Close/IFRS-18-Close-Relevance-Notes.md) | Spark task |
 | 3 | **10 CFO/Controller** discovery calls | [Wave-1-Discovery-Evidence-Log.md](../../opportunities/OP-FIN-009_Continuous_Close/Wave-1-Discovery-Evidence-Log.md) | `HYP-2027-002` **Testing** |
 | 4 | Named client + charter sign-off | [Pilot-Charter.md](../../opportunities/OP-FIN-009_Continuous_Close/Pilot-Charter.md) + Day-1 `OP-X-004` Consent Tier lock ([Capture Kit](../../opportunities/OP-X-004_Case_study_series_on_2027/Pilot-Case-Study-Capture-and-Anonymization-Kit.md)) | → `Pilot` |
