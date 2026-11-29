@@ -2,7 +2,7 @@
 
 **Campaign:** Enterprise AI Agent Governance Benchmark (`OP-ITG-013`)  
 **Target Audience:** CIOs, CISOs, Chief AI Officers, CFOs & Audit Committee Leads (250–10,000+ seats)  
-**Benchmark Portal URL:** `https://ais-pre-o7lbgxm3islp2n4c7xxsnc-615072139437.europe-west1.run.app/?assessment=agent-governance`  
+**Benchmark Portal URL:** `https://oppurtunities-2027.ai.studio/?assessment=agent-governance`  
 **Companion Asset:** Call-to-Action One-Pager (`docs/reports/OP-ITG-013_Agent_Governance_Benchmark_CTA_One_Pager.html` — exportable to PDF from Reports & Briefs)  
 **Author:** Menno Drescher · Director, CBa Consult (`menno.drescher@gmail.com`)  
 **Date:** 26 November 2026
@@ -44,7 +44,7 @@ If your score surfaces more than two P0 red flags, happy to walk through the fin
 
 Run the complimentary OP-ITG-013 Enterprise AI Agent Governance Benchmark here (5-min P0 Triage or 15-min Full 40-Control Audit — instant PDF scorecard, no login or tenant install required):
 
-https://ais-pre-o7lbgxm3islp2n4c7xxsnc-615072139437.europe-west1.run.app/?assessment=agent-governance
+https://oppurtunities-2027.ai.studio/?assessment=agent-governance
 
 Prefer a 1-page summary to share with your CIO, CISO, or Audit Committee first? Comment "BENCHMARK" or message me directly and I'll send the PDF one-pager.
 
@@ -76,7 +76,7 @@ Given how quickly Copilot Studio, Power Platform, and custom AI agents are sprea
 
 In 5 minutes (Top-10 P0 Red-Flag Triage) or 15 minutes (40-control, 8-pillar audit), it generates a downloadable PDF scorecard showing your weighted Agent Governance Index (1.00–5.00) across inventory, Entra Agent ID / Non-Human Identity, ERP/payroll SoD, Agent FinOps caps, and EU AI Act Annex III readiness — with zero tenant access required.
 
-Live benchmark: https://ais-pre-o7lbgxm3islp2n4c7xxsnc-615072139437.europe-west1.run.app/?assessment=agent-governance
+Live benchmark: https://oppurtunities-2027.ai.studio/?assessment=agent-governance
 
 I've also attached a 1-page overview if helpful to share internally. If the scorecard flags any P0 exposures you'd like a conflict-free second pair of eyes on, I'd be glad to spend 30 minutes comparing notes.
 
