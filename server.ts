@@ -118,6 +118,8 @@ const HTML_REPORTS: HtmlReportEntry[] = [
     sourcePath: 'docs/reports/OP-FIN-009_Continuous_Close_One_Pager.html',
     url: '/reports/op-fin-009-continuous-close-one-pager',
     audience: 'client',
+    referencePdfUrl: '/assets/aistudio/EN-CNTNT-eBook-SRGCM17234pdf_7725fdfb.pdf',
+    referencePdfLabel: 'Frontier Finance Leader Guide (PDF)',
   },
   {
     slug: 'op-itg-013-agent-governance-one-pager',
@@ -358,7 +360,10 @@ const CLIENT_REPORTS: ClientReportEntry[] = [
       '3-phase exception-based close loop (Days 1–22 → 23rd Payroll → Days 1–3+ Close)',
       '10 built-in guardrails (FIN-CC-01–10): Day-1 auto-reversals, 4-4-5 proration & €0.00 HRIS tie-out',
       'Zero new close software licenses required; embeds IFRS 18 ¶117 & ¶78–83 watermarking',
+      'Includes companion Frontier Finance Leader Guide (PDF) by Microsoft',
     ],
+    referencePdfUrl: '/assets/aistudio/EN-CNTNT-eBook-SRGCM17234pdf_7725fdfb.pdf',
+    referencePdfLabel: 'Frontier Finance Leader Guide (PDF)',
   },
   {
     slug: 'op-itg-013-agent-governance-one-pager',
@@ -632,6 +637,15 @@ const CORE_DOCUMENTS: CoreDocumentEntry[] = [
     category: 'Promotional Copy',
     path: 'opportunities/OP-ITG-013_Enterprise_AI_Agent_Governance/OP-ITG-013_Benchmark_LinkedIn_Post.md',
     description: 'Ready-to-publish CIO/CISO LinkedIn launch post, first comment, CFO FinOps variant & 10-prospect DM copy.',
+  },
+  {
+    title: 'The Frontier Finance Leader — Microsoft AI & Finance Guide',
+    category: 'Market Research',
+    path: 'public/assets/aistudio/EN-CNTNT-eBook-SRGCM17234pdf_7725fdfb.pdf',
+    description:
+      'Microsoft executive guide on redesigning financial operating models with AI: continuous close compression, variance explanation, contract reconciliation, and system-of-record governance.',
+    referencePdfUrl: '/assets/aistudio/EN-CNTNT-eBook-SRGCM17234pdf_7725fdfb.pdf',
+    referencePdfLabel: 'Frontier Finance Leader Guide (PDF)',
   },
   {
     title: 'ADPA Risk Management & Scenario Building — Market Development Playbook',
