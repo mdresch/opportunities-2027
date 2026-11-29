@@ -18,3 +18,9 @@ Thumbs.db
 
 #Ignore vscode AI rules
 .github\instructions\codacy.instructions.md
+
+# Large source reference assets (PPTX, PDF, media, etc.)
+docs/references/*
+!docs/references/README.md
+!docs/references/.gitkeep
+
