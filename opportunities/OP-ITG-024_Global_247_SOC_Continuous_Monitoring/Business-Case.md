@@ -45,10 +45,10 @@ Multi-region regulated enterprises and defence-alliance programmes risk major co
 
 ## 4. Commercial Packaging, $0 Working-Capital Model & Compounding Path
 
-- **Packaging:** Fixed-scope 6–10 week architecture engagement yielding four core outputs: (1) Regional SOC Mesh & SABSA Trust Blueprint, (2) DERA-Aligned Continuous Monitoring Requirement Set, (3) Follow-the-Sun RACI & Escalation Clocks, and (4) Tabletop Handoff Evidence Pack.
-- **Buyer Fit:** Ideal pre-procurement blueprint before an enterprise or alliance PMO issues an MSSP or SIEM integration RFP.
-- **$0 Working-Capital Model:** Pure advisory and workshop synthesis delivered by the Director (`8–12 hrs/wk`); zero SIEM licensing, zero shift-analyst payroll, and zero hardware CapEx.
-- **Compounding Path:** Pulls through `OP-RSK-007` (multi-regime incident triage), `OP-ITG-002` (ICT governance audit), `OP-ITG-018` (MIP governance retainer), and coordinates patterns with `OP-ITG-016` (EARN federation).
+- **Packaging:** Fixed-scope 6–10 week architecture & governance sprint delivering five core outputs: (1) Regional SOC Mesh & SABSA Trust Blueprint, (2) Microsoft Sentinel Multi-Workspace & Azure Lighthouse delegated access architecture, (3) Defender XDR unified detection & DERA monitoring controls, (4) Follow-the-Sun 3-Way RACI (Client vs. CBa vs. MSSP) & statutory escalation clocks (`OP-RSK-007`), and (5) Tabletop Handoff Evidence Pack.
+- **Production Asset Alignment:** Leverages existing production infrastructure—**Microsoft Sentinel** (SIEM/SOAR), **Microsoft Defender XDR** (Endpoint, Identity, Cloud Apps, O365), and an **active MSSP Partner**. CBa Consult operates as the client-side architect and governance authority (MIP), while the MSSP handles 24/7 eyes-on-glass shift execution.
+- **$0 Working-Capital Model:** Pure advisory, Detection-as-Code engineering, and workshop synthesis delivered by the Director (`8–12 hrs/wk`); zero internal shift-analyst payroll, zero SIEM platform hosting CapEx, and zero 24/7 overhead.
+- **Compounding Path:** Pulls through `OP-RSK-007` (multi-regime incident triage), `OP-ITG-002` (CASB/Shadow IT detection) feeding `OP-ITG-026` (Software Asset Portal), `OP-ITG-013` (Agent 365 security), and converts into the recurring `OP-ITG-018` MIP retainer.
 
 ## 5. Risk Register & Compensating Controls
 
