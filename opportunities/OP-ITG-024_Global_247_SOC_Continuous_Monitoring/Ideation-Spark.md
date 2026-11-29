@@ -41,8 +41,9 @@ Translate the ADPA **Defence 24-7 SOC** and **DERA** reference material into a c
 - [ ] Tier 2 market check: EU NIS2 + defence contractor SOC expectations vs. CBa non-MSSP boundary.
 - [ ] Optional: `BD-Quick-Reference.md` when BD folder mapping is confirmed.
 
-## Assigned Source Documents (ADPA)
+## Assigned Source Documents & Operational Assets
 
 - [Source-Documents.md](Source-Documents.md) — full manifest
 - [Ideation-Document.md](Ideation-Document.md) — extracted ideation content
 - [Business-Case.md](Business-Case.md) — extracted business case content
+- [Global-24-7-SOC-Follow-The-Sun-Playbook.md](Global-24-7-SOC-Follow-The-Sun-Playbook.md) — operational follow-the-sun architecture & failure-mode playbook

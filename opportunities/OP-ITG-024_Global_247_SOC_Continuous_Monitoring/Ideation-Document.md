@@ -54,6 +54,7 @@ Delivered as a 6–10 week advisory & architecture sprint (`8–12 hrs/wk`, `Hig
 | `Alliance_Resilience_Project.docx` & `Investment-Grade Strategic Programme Proposal.docx` | Business case structure & programme investment framing | Listed in [Source-Documents.md](Source-Documents.md) |
 | `The Spark Capture` files (3 `.docx`) | Early SOC architecture ideation & OpenAI synthesis captures | Listed in [Source-Documents.md](Source-Documents.md) |
 | [Ideation-Spark.md](Ideation-Spark.md) | Non-MSSP boundaries & separation from `OP-ITG-016` (EARN) | Sibling workspace file |
+| [Global-24-7-SOC-Follow-The-Sun-Playbook.md](Global-24-7-SOC-Follow-The-Sun-Playbook.md) | Operational follow-the-sun architecture, failure modes & handoff playbook | Sibling workspace file |
 
 ## 5. Explicit Negative Scope Boundaries & Stage 1b Gate
 
