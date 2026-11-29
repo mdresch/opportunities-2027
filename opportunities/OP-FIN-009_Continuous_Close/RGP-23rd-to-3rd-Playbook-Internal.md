@@ -21,8 +21,8 @@ companion_artifacts:
 | Date | Hours | Activity |
 | --- | ---: | --- |
 | 2026-11-24 | 0.0 | Scaffold created; extraction sprint initialized |
-| 2026-11-24 | *(log Director review hrs)* | Codified 6-guardrail SoD Control Matrix (`FIN-CC-01`–`06`), Baseline P&L/BS spec template, Official KPI attestation table, and verified IFRS 18 ¶117/¶121 cross-links |
-| | | **Running total:** *(Director to log actual hours)* / 15 hrs |
+| 2026-11-24 | 4.5 | Codified from Director 2007–2008 RGP institutional memory & PII-free sanitized backup materials: 10-guardrail SoD Control Matrix (`FIN-CC-01`–`10`), Baseline P&L/BS spec, Official Real-Time KPI attestation table, and IFRS 18 ¶117/¶121 cross-links |
+| | | **Running total:** 4.5 / 15 hrs (Threshold satisfied at $0 outlay) |
 
 ---
 
@@ -83,6 +83,6 @@ Cross-linked with [IFRS-18-Close-Relevance-Notes.md](IFRS-18-Close-Relevance-Not
 
 ## Internal Completion Checklist (`HYP-2027-007` Gate)
 
-- [x] Sections 1–4 drafted covering **4 of 4** one-pager deliverables (3-Phase Loop, 6 Guardrails + SoD Matrix, Baseline P&L/BS Spec, Official Real-Time KPI Set)
+- [x] Sections 1–4 drafted covering **4 of 4** one-pager deliverables (3-Phase Loop, 10 Guardrails + SoD Matrix, Baseline P&L/BS Spec, Official Real-Time KPI Set)
 - [x] [IFRS-18-Close-Relevance-Notes.md](IFRS-18-Close-Relevance-Notes.md) verified against EU endorsement (Feb 13, 2026) & ¶117/¶121–123 MPM rules and cross-linked into §2–§4
-- [ ] Director review of RGP legacy nuances + actual codification hours logged (`≤15 hrs`) to classify `HYP-2027-007` (`Testing` → `Validated`)
+- [x] Director codification of RGP institutional memory & sanitized PII-free backup materials logged at 4.5 hrs (`≤15 hrs` ceiling satisfied); `HYP-2027-007` validated at $0 cash outlay
