@@ -4,68 +4,90 @@ pmbok_process_group: "Initiating"
 pmbok_process: "Opportunity Framing & Competitive/IP Research (Stage 1b Ideation)"
 lifecycle_stage: "Stage 1b (Tier 2 Ideation & Capability Framing)"
 opportunity_id: "OP-ITG-002"
-execution_track: "Track B (Core & Specialty Backlog — Platform-Backed Assessment)"
-linked_hypotheses: "None yet (Pre-Stage 2)"
+title: "CASB, SIEM & Shadow IT Runtime Monitoring Assessment"
+execution_track: "Track B (Platform-Backed Monitoring & Assessment)"
+linked_hypotheses: "HYP-2027-ITG02 (Formulated)"
 primary_source: "ADPA ICT Governance Framework/ICT Governance Docs version Draft/Ideation_Document_4c04f981.docx"
-date: "2026-11-27"
+date: "2026-11-29"
 owner: "Menno Drescher (Director, CBa Consult)"
+requires_human_approval: "true"
+approval_status: "PENDING_DIRECTOR_SIGNOFF"
 ---
 
-# Ideation Document — `OP-ITG-002`: ICT Governance Maturity Assessment & Multi-Cloud Compliance Audit
+# Stage 1b Ideation Document — `OP-ITG-002`: CASB, SIEM & Shadow IT Runtime Monitoring Assessment
 
-> **Governance SSOT:** Governed by [Tailored-Hybrid-SIDPA-Governance.md](../../docs/governance/Tailored-Hybrid-SIDPA-Governance.md) and cataloged in [inventory-of-ideas.md](../../inventory-of-ideas.md). Portfolio tiering context is tracked in [Tier_A_Executive_Summary_2027.md](../../Tier_A_Executive_Summary_2027.md). Local workspace baseline: [Ideation-Spark.md](Ideation-Spark.md), [Source-Documents.md](Source-Documents.md), and [BD-Quick-Reference.md](BD-Quick-Reference.md).
+> **Governance SSOT:** Governed by [Tailored-Hybrid-SIDPA-Governance.md](../../docs/governance/Tailored-Hybrid-SIDPA-Governance.md) and cataloged in [inventory-of-ideas.md](../../inventory-of-ideas.md).  
+> **Strategic Relationship:** `OP-ITG-002` is the **detection and technical monitoring layer** (CASB, SIEM, network/account telemetry) that surfaces the 60%+ shadow IT reality. Its constructive resolution is delivered through the companion solution workspace **[`OP-ITG-026`](../OP-ITG-026_Enterprise_Software_Asset_Governance_and_Portal/Ideation-Document.md)** (Employee Self-Service Software Portal & Asset Governance).
+
+---
 
 ## 1. Problem Context & 2027 Market Trigger
 
-Mid-market and large enterprises running workloads across AWS, Azure, and GCP face widening governance drift between static PDF policy binders and actual cloud runtime configurations. Legacy annual spreadsheet audits create multi-month blind spots, inconsistent control evidence across COBIT 2019, ITIL 4, ISO/IEC 38500, and NIST CSF 2.0, and heavy engineering friction whenever compliance teams conduct retrospective reconciliations.
+Enterprise leadership signals that **over 60% of active software and web services are not procured by corporate IT**, but initiated directly by departmental professionals using corporate credit cards, personal accounts, or unapproved browser web apps. 
 
-- **Target Buyers:** CIOs, CTOs, CISOs, and Enterprise Architecture / Cloud Governance Leads (Medium & Large tier).
-- **2027 Market Trigger:** Binding enforcement under DORA/NIS2, EU AI Act governance readiness, board-level cloud cost and vendor-sprawl discipline, and demand for conflict-free, software-accelerated assessments instead of slow Big Four manual audits.
-- **Core Pain (The Wedge):** Multi-cloud configuration drift and fragmented IT governance frameworks that leave leadership unable to prove continuous control effectiveness without burning 20–40% of engineering time.
+Without continuous runtime telemetry across corporate networks, identity accounts, and managed endpoints, leadership faces critical blind spots:
+1. **Unmonitored Data Exfiltration:** Employees pasting proprietary source code, financial projections, or customer PII into unvetted consumer SaaS and public AI tools.
+2. **Identity & OAuth Account Hijacking:** Unvetted third-party apps requesting `read_all_mail` or `offline_access` OAuth permissions via corporate Entra ID / Google Workspace accounts without admin review.
+3. **Regulatory Non-Compliance:** Unmapped third-party software breaches mandatory ICT third-party supply-chain auditability under **DORA Article 28**, **NIS2**, and **GDPR Article 28** sub-processor rules.
+4. **Target Economic Buyers:** Chief Information Security Officers (CISOs), Chief Information Officers (CIOs), and Heads of IT Infrastructure / SecOps.
 
-## 2. Solution Architecture & Delivery Workflow
+---
 
-Built on CBa Consult's **Management Consulting** Signature Toolkit and backed by the CI-passing **ICT-Governance-Framework-Application** (self-assessed 3.2/5.0 "Defined" in Aug 2025, pushed Sept 2026) and ADPA policy-as-code concepts, `OP-ITG-002` executes an **8–12 week** structured assessment:
+## 2. Dedicated Tooling & Runtime Monitoring Architecture
 
-1. **Phase 1 — Multi-Cloud & Governance Baseline Discovery (Weeks 1–2):** Inventory AWS/Azure/GCP environments, existing ITIL/COBIT policies, and active regulatory mandates (DORA, NIS2, ISO/IEC 38500, NIST CSF 2.0).
-2. **Phase 2 — Platform-Backed Maturity Scoring & Drift Audit (Weeks 3–5):** Deploy assessment rubrics and policy-as-code checks via the `ICT-Governance-Framework-Application` to benchmark governance maturity and detect multi-cloud control gaps and override bypasses.
-3. **Phase 3 — Remediation Architecture & Runtime Guardrails (Weeks 6–9):** Design prioritized corrective playbooks, automated telemetry alerts, and policy-as-code rules linking engineering workflows to measurable control effectiveness.
-4. **Phase 4 — Executive Readout & Roadmap Handover (Weeks 10–12):** Deliver board-ready Governance Maturity Scorecard, Compliance Gap Matrix, and phased 12-month remediation roadmap.
+`OP-ITG-002` leverages the client’s existing security and telemetry stack to deploy and tune continuous operational monitoring across three critical vectors:
 
-### Core Deliverables & Framework Mapping
+```
+                  CONTINUOUS RUNTIME TELEMETRY VECTORS
+                                   │
+      ┌────────────────────────────┼────────────────────────────┐
+      ▼                            ▼                            ▼
+[1. Network & Egress]    [2. Identity & Accounts]     [3. Company Assets & EDR]
+• Next-Gen Firewall / SWG • Entra ID / Okta Sign-ins  • Defender for Endpoint / EDR
+• DNS Query Logs          • OAuth App Consent Grants  • Intune Managed Compliance
+• CASB API Connectors     • Service Account Anomalies • Unmanaged BYOD Discovery
+      │                            │                            │
+      └────────────────────────────┼────────────────────────────┘
+                                   ▼
+                    [CASB & SIEM AGGREGATION LAYER]
+             • Microsoft Defender for Cloud Apps / Netskope
+             • Microsoft Sentinel / Splunk / Elastic SIEM
+                                   │
+                                   ▼
+            [EXECUTIVE SHADOW IT & RUNTIME AUDIT REGISTER]
+        • Quantitative baseline of all active shadow web apps
+        • High-risk OAuth permissions & data leakage vectors
+        • Direct remediation pipeline into OP-ITG-026 Portal
+```
 
-- **Multi-Framework Maturity Scorecard:** Quantitative baseline mapped simultaneously across COBIT 2019, ITIL 4, ISO/IEC 38500, and NIST CSF 2.0.
-- **AWS / Azure / GCP Drift & Bypass Register:** Prioritized remediation findings tying cloud misconfigurations to executive RACI owners.
-- **12-Month Governance Remediation Roadmap:** Phased implementation backlog ready for internal execution or `OP-ITG-018` MIP continuity.
+### The 4 Core Technical Workstreams
+1. **Cloud Access Security Broker (CASB) Implementation & Tuning:**
+   - Deploying and configuring CASB engines (Microsoft Defender for Cloud Apps, Netskope, Zscaler, or Cloudflare Zero Trust).
+   - Ingesting proxy, firewall, and Secure Web Gateway (SWG) logs to discover all cloud services in use across the enterprise.
+   - Categorizing cloud applications into **Sanctioned**, **Monitored**, and **Prohibited**.
+2. **SIEM Telemetry & Threat Detection Rules (Sentinel / Splunk):**
+   - Ingesting Entra ID / Okta sign-in logs, non-interactive service account authentications, and anomalous location tokens into Microsoft Sentinel or Splunk.
+   - Crafting automated alert rules for: (1) First-time user consent to unvetted multi-tenant OAuth applications, (2) High-volume outbound data transfers to unclassified cloud storage, (3) Credential usage outside corporate IP/conditional access boundaries.
+3. **Endpoint & Asset Telemetry (EDR / Intune):**
+   - Telemetry from Microsoft Defender for Endpoint / CrowdStrike detecting unapproved local executable installations, browser extensions, and developer tools.
+4. **The Shadow IT Reality Register:**
+   - Transforming raw SIEM/CASB alerts into an executive, actionable register quantifying: total distinct SaaS tools active, estimated headcount utilizing unvetted apps, recurring credit-card expense leakage, and regulatory exposure scores.
 
-## 3. Market Comparables & CBa Consult Differentiation
+---
 
-| Comparable Category | Typical Market Offering | Limitations / Friction | CBa Consult (`OP-ITG-002`) Differentiation |
-| --- | --- | --- | --- |
-| **Big Four IT Audit Practices** | Static COBIT/ISO gap interviews and slide decks | High rates, 90+ day manual cycles, and statutory audit independence conflicts | Conflict-free pre-assurance backed by an actual CI-passing governance platform |
-| **CSPM SaaS Vendors** | Raw cloud security posture alerts across AWS/Azure/GCP | Floods engineers with alerts without COBIT/ITIL/ISO 38500 decision rights or board governance | Bridges technical cloud drift directly to executive IT governance frameworks and RACI |
-| **Boutique Cloud Consultancies** | Single-cloud (Azure-only or AWS-only) landing-zone reviews | Misses cross-cloud policy parity and enterprise risk/architecture alignment | Multi-cloud parity across AWS, Azure, and GCP mapped to NIST CSF 2.0 and ISO 38500 |
+## 3. Pilot vs. Tier A Deliverables Catalog
 
-## 4. Internal IP & Source Provenance Crosswalk
+| Engagement Tier | Duration & Effort | Investment Anchor | Client Deliverables |
+| :--- | :--- | :--- | :--- |
+| **Phase 0: Runtime Shadow IT Baseline Sprint** | 3–4 weeks<br>(6–8 hrs/wk) | **€3,500 – €6,500** | • CASB discovery ingestion & initial firewall/proxy log parsing.<br>• Shadow IT Reality Report: Inventory of all unsanctioned SaaS & AI apps active.<br>• Top-10 P0 Data Leakage & High-Risk OAuth Grant Matrix.<br>• Handoff roadmap to `OP-ITG-026` Self-Service Portal. |
+| **Tier A: Full CASB, SIEM & Runtime Monitoring Implementation** | 8–12 weeks<br>(10–14 hrs/wk) | **€8,000 – €18,000+** | • Production CASB policy enforcement (automated blocking of high-risk apps).<br>• Custom Microsoft Sentinel / Splunk analytic rules and hunting workbooks.<br>• Conditional Access & Entra ID OAuth application governance lock.<br>• Operational SecOps runbooks for ongoing continuous monitoring. |
+| **Ongoing Retainer (`OP-ITG-018` MIP)** | Monthly | **€2,500 – €5,500 / mo** | Monthly SIEM/CASB drift audit, new shadow IT detection review, and quarterly third-party risk attestation. |
 
-| Asset / Source | Provenance Location | Role in `OP-ITG-002` | Reuse Readiness |
-| --- | --- | --- | --- |
-| **ICT-Governance-Framework-Application** | CBa Consult GitHub repo (pushed Sept 2026) | Core platform-backed maturity scoring and multi-cloud compliance workflow engine | CI-passing; ready to tailor |
-| **ADPA ICT Governance Draft Suite** | `ADPA ICT Governance Framework/ICT Governance Docs version Draft/Ideation_Document_4c04f981.docx` (+ 24 manifest docs) | Supplies runtime governance compiler concepts (`effectivenessWorker.ts`, bypass telemetry) | Extracted in [Source-Documents.md](Source-Documents.md) |
-| **Management Consulting Toolkit** | CBa Consult Signature Toolkit | Provides COBIT 2019, ITIL 4, ISO/IEC 38500, and NIST CSF 2.0 executive matrices | Ready for enterprise delivery |
-| **MIP Retainer Graduation (`OP-ITG-018`)** | [inventory-of-ideas.md](../../inventory-of-ideas.md) | Converts one-off maturity assessment findings into ongoing Managed Intelligence governance | Active cross-sell bridge |
+---
 
-## 5. Explicit Negative Scope Boundaries & Stage 1b Gate
+## 4. Complementary Handoff: `OP-ITG-002` ➔ `OP-ITG-026`
 
-To maintain independence and respect the `$0` working-capital constraint, `OP-ITG-002` locks clear scope boundaries:
-
-- **Out of Scope:** Statutory external IT audit sign-off, 24/7 SOC/MSSP incident monitoring, full cloud workload re-platforming/migration engineering, and custom SaaS software licensing resale.
-- **Client Prerequisites:** Read-only cloud posture/config access across target AWS/Azure/GCP subscriptions and named CIO/CISO plus Enterprise Architecture sponsors.
-- **Accountable Ownership:** CBa Consult executes the platform-backed maturity scoring and remediation roadmap; client cloud engineering implements approved infrastructure changes.
-- **Stage 1b Review Outcome:** Capability framing is complete; held in inventory pending external CIO/CISO discovery validation and G4 pilot sign-off.
-
-| Stage 1b Gate Check | Status | Next Gate Action |
-| --- | --- | --- |
-| **Platform IP & Multi-Cloud Scope Locked** | Complete | Leverage `ICT-Governance-Framework-Application` baseline |
-| **External Market Validation** | Pending | Conduct >=3 CIO/CISO discovery interviews before piloting |
-| **Commercial Case & G4 Sign-Off** | Linked | Tracked in [Business-Case.md](Business-Case.md) (`PARKED_IN_INVENTORY`) |
+- **Detection without Solution Breeds Friction:** If IT simply blocks shadow apps discovered via CASB/SIEM without providing a constructive alternative, employees circumvent controls (using personal phones, tethering, or unmanaged devices).
+- **The Closed Governance Loop:**
+  1. `OP-ITG-002` detects unapproved apps and measures the 60% shadow IT footprint via CASB and SIEM.
+  2. Findings feed directly into **`OP-ITG-026`**, where high-demand tools are vetted and made available inside the **Employee Self-Service Software Portal**, paid through company procurement with automated updates and governance.
