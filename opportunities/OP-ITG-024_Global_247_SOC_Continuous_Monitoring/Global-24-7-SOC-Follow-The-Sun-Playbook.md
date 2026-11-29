@@ -284,6 +284,102 @@ In this co-managed architecture, CBa Consult preserves its strict **non-MSSP ind
 
 ## 8. Industry Benchmark Standards to Cite
 
+When executing `OP-ITG-024` in an enterprise environment where **Microsoft Sentinel**, **Microsoft Defender XDR**, and an **MSSP Partnership** are already active, the follow-the-sun operating model shifts from theoretical design to a high-leverage **Co-Managed Governance Mesh**.
+
+```mermaid
+flowchart TD
+    subgraph ClientTenant["Client Azure Sovereign Tenant (EU / US / APAC)"]
+        direction TB
+        LogAnalytics["Log Analytics Workspace<br/>(Sovereign Raw Telemetry)"]
+        Sentinel["Microsoft Sentinel<br/>(Cloud-Native SIEM/SOAR)"]
+        DefenderXDR["Microsoft Defender XDR<br/>(Endpoint, Identity, Cloud Apps, O365)"]
+        SentinelAutomation["Sentinel Automation Rules<br/>& Logic Apps Playbooks"]
+        
+        LogAnalytics --> Sentinel
+        DefenderXDR --> Sentinel
+        Sentinel --> SentinelAutomation
+    end
+
+    subgraph Lighthouse["Delegated Secure Management Tier"]
+        AzureLighthouse["Azure Lighthouse<br/>(RBAC / JIT PIM / No Data Export)"]
+    end
+
+    subgraph MSSP["Partner 24/7 MSSP Operations"]
+        direction TB
+        Tier12["24/7 Tier 1/2 Eyes-on-Glass<br/>(15-min SLA Triage)"]
+        Containment["Automated Pre-Approved Containment<br/>(Host Isolation, Token Revocation)"]
+        FtSHandoff["Follow-the-Sun Shift Pass-Down<br/>(Bilateral Acceptance Protocol)"]
+        Tier12 --> Containment
+        Tier12 --> FtSHandoff
+    end
+
+    subgraph CBa["CBa Consult Advisory & MIP Governance (OP-ITG-024 / OP-ITG-018)"]
+        direction TB
+        ArchTrust["SABSA/DERA Architecture & Trust Boundaries"]
+        DaCGov["Detection-as-Code (DaC) & KQL Rule Optimization"]
+        ClockSync["Multi-Regime Statutory Clocks (OP-RSK-007)"]
+        Drills["Quarterly Tabletop Handoff Drills & Assurance"]
+        ShadowIT["CASB / Shadow IT Integration (OP-ITG-002 -> OP-ITG-026)"]
+        AgentSec["Agent 365 & Entra Agent ID Telemetry (OP-ITG-013)"]
+    end
+
+    subgraph ClientCISO["Client CISO / Executive Leadership"]
+        IC["Incident Commander Authority"]
+        RegNotif["Supervisory Legal Notifications (DORA / NIS2 / GDPR)"]
+        RiskAccept["Business Impact & Destructive Containment Sign-Off"]
+    end
+
+    ClientTenant <-->|Delegated In-Tenant Access| Lighthouse
+    Lighthouse <--> MSSP
+    CBa -->|Architecture & Control Standards| ClientTenant
+    CBa -->|Operating Playbooks & SLAs| MSSP
+    CBa -->|Governance Reporting & Assurance| ClientCISO
+    MSSP -->|Escalations & Pass-Down Ledger| ClientCISO
+```
+
+### The 3-Way Co-Managed RACI Model
+
+In this co-managed architecture, CBa Consult preserves its strict **non-MSSP independence**, acting as the **Client-Side Security Architect & Governance Authority (MIP)**, while the MSSP handles 24/7 shift operations and the Client CISO retains executive accountability:
+
+| Operating Function | MSSP Partner | CBa Consult (`OP-ITG-024`) | Client CISO / Internal IR |
+| :--- | :---: | :---: | :---: |
+| **24/7 Eyes-on-Glass Surveillance** | **Responsible (R)** | Out of Scope (OOS) | Accountable (A) |
+| **Tier 1 Alert Triage (<15 min SLA)** | **Responsible (R)** | Out of Scope (OOS) | Informed (I) |
+| **Pre-Approved Host/Account Containment** | **Responsible (R)** | Consulted (C) | Accountable (A) |
+| **Destructive Containment (ERP/DC isolate)** | Consulted (C) | Consulted (C) | **Responsible & Accountable (R/A)** |
+| **Azure Lighthouse & Multi-Workspace Setup** | Responsible (R) | **Accountable (A) — Arch Review** | Consulted (C) |
+| **Detection-as-Code (KQL / Analytics Rules)** | Consulted (C) | **Responsible (R) — Engineering** | Accountable (A) |
+| **Follow-the-Sun Bilateral Handoff Ceremony** | **Responsible (R) — Execution** | **Accountable (A) — Governance** | Informed (I) |
+| **Statutory Reporting Clocks (`OP-RSK-007`)** | Informed (I) | **Responsible (R) — Clock Ledger** | **Accountable (A) — Legal Sign-off** |
+| **CASB / Shadow IT Telemetry (`OP-ITG-002`)** | Responsible (R) — Alert Monitoring | **Responsible (R) — Policy to Portal** | Accountable (A) |
+| **AI Agent & Non-Human Identity Sec (`ITG-013`)** | Informed (I) | **Responsible (R) — Agent Governance** | Accountable (A) |
+| **Quarterly Tabletop Handoff Drills** | Responsible (R) — Participant | **Responsible (R) — Facilitator** | Accountable (A) — Sponsor |
+
+### Technical Implementation in Microsoft Sentinel, Defender XDR & Lighthouse Portals
+
+1. **Dual-Plane Multi-Tenant Governance (Azure Lighthouse + M365 Lighthouse):**
+   - **Data & SIEM Plane (Azure Lighthouse — `portal.azure.com`):**
+     - The MSSP connects to the client's Microsoft Sentinel workspace via **Azure Lighthouse**.
+     - Raw logs (Syslog, CommonSecurityLog, SecurityEvent, DeviceEvents) **remain exclusively in the client's regional Log Analytics workspaces** (e.g., West Europe for EU entities, East US for Americas).
+     - MSSP analysts receive role-based access (**Microsoft Sentinel Responder** / **Security Operator**), strictly prohibiting telemetry export outside the client subscription.
+   - **Identity & Posture Management Plane (M365 Lighthouse — `https://lighthouse.microsoft.com`):**
+     - Provides a centralized cross-tenant single pane of glass across all managed customer environments under **Granular Delegated Admin Privileges (GDAP)**.
+     - Centralizes **Risky Users & Risky Workload Identities** (Entra ID Protection), allowing follow-the-sun analysts to spot identity compromise patterns spanning multiple client tenants without manual tenant switching.
+     - Consolidates **Defender for Endpoint / Business active threats** and device compliance baselines across the client portfolio.
+     - Enables rapid tenant switching with zero credential sharing, zero shared admin passwords, and full auditable session logging.
+2. **Sentinel Shift Handover Custom Workbook:**
+   - A dedicated Sentinel Workbook serves as the digital console for the 45-minute Pass-Down Ceremony:
+     - Displays all active P1/P2 incidents grouped by regional tag (`Region:EMEA`, `Region:AMER`, `Region:APAC`).
+     - Tracks incident age against statutory reporting clocks (**DORA 4h**, **NIS2 24h**, **GDPR 72h**).
+     - Enforces the **Bilateral Acceptance Handshake** via a Sentinel Automation Rule that re-tags the incident upon incoming shift acknowledgment.
+3. **Defender XDR Unified Incident Correlation:**
+   - Defender XDR consolidates alerts across **Defender for Endpoint (EDR)**, **Defender for Identity (AD/Entra attacks)**, **Defender for Cloud Apps (CASB / Shadow IT)**, and **Defender for Office 365 (Phishing/BEC)** into single composite incidents.
+   - This cuts raw alert volume by up to 80%, ensuring follow-the-sun analysts review correlated attack stories rather than fragmented log lines.
+
+---
+
+## 8. Industry Benchmark Standards to Cite
+
 When presenting this architecture to enterprise stakeholders, anchor recommendations on recognized global standards:
 
 1. **MITRE:** *Ten Strategies of a World-Class Cybersecurity Operations Center* (Carson & Zimmerman).

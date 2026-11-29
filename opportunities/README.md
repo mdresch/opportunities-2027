@@ -1,8 +1,8 @@
 # Opportunities — Per-Opportunity Workspaces
 
-One folder per opportunity across the full 2027 portfolio — **Tier A Core Active Flagships** (5), **Tier B Growth & Deferred Flagships** (15), **Tier C Supporting** (41), **Tier D Thought Leadership** (3), **Remaining Active Backlog** (53), and **Parked** (5) (see [inventory-of-ideas.md](../inventory-of-ideas.md#portfolio-priority-classification-tier-ad) and [Tier_A_Executive_Summary_2027.md](../Tier_A_Executive_Summary_2027.md)), each holding that opportunity's own project docs: its `Ideation-Spark.md` (the opening brief, built on the [7 Pivotal Questions](../ideation-template.md#6b-standard-opportunity-brief-7-pivotal-questions) framework) plus any ideation documents, client-facing one-pagers, research notes, or pilot artifacts produced as the opportunity moves from `Spark` → `Idea` → `Pilot`.
+One folder per opportunity across the full 2027 portfolio — **Tier A Core Active Flagships** (5), **Tier B Growth & Deferred Flagships** (15), **Tier C Supporting** (46), **Tier D Thought Leadership** (3), **Remaining Active Backlog** (67), and **Parked** (5) (see [inventory-of-ideas.md](../inventory-of-ideas.md#portfolio-priority-classification-tier-ad) and [Tier_A_Executive_Summary_2027.md](../Tier_A_Executive_Summary_2027.md)), each holding that opportunity's own project docs: its `Ideation-Spark.md` (the opening brief, built on the [7 Pivotal Questions](../ideation-template.md#6b-standard-opportunity-brief-7-pivotal-questions) framework) plus any ideation documents, client-facing one-pagers, research notes, or pilot artifacts produced as the opportunity moves from `Spark` → `Idea` → `Pilot`.
 
-The authoritative status, effort, and capital figures for every idea — including all 127 — still live in [inventory-of-ideas.md](../inventory-of-ideas.md); these folders are the working space *around* that row, not a replacement for it.
+The authoritative status, effort, and capital figures for every idea — including all 141 — still live in [inventory-of-ideas.md](../inventory-of-ideas.md); these folders are the working space *around* that row, not a replacement for it.
 
 **Local Business Development library:** [BD-Business-Development-Sources.md](../docs/crosswalk/BD-Business-Development-Sources.md) — per-opportunity stubs [`BD-Quick-Reference.md`](OP-FIN-009_Continuous_Close/BD-Quick-Reference.md) where mapped (regenerate: `py -3 scripts/sync-bd-quick-references.py`).
 
@@ -44,17 +44,19 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-DTX-005_Microsoft_IQ_Copilot_Studio_FinOps](OP-DTX-005_Microsoft_IQ_Copilot_Studio_FinOps/Ideation-Spark.md) | `OP-DTX-005` | 2. Organizational Intelligence | Microsoft IQ & Copilot Studio FinOps Rollout |
 | [OP-SCM-003_Procurement_Readiness_Assessment_Portal](OP-SCM-003_Procurement_Readiness_Assessment_Portal/Ideation-Spark.md) | `OP-SCM-003` | 4. Evidence & Governance *(Commercial platform)* | Procurement Readiness & Pre-Sales Assessment Portal (PRMAP) |
 
-## Tier C — Supporting (41)
+## Tier C — Supporting (46)
 
 | Folder | ID | Functional Area | Supporting Offering |
 | --- | --- | --- | --- |
 | [OP-FIN-001_Fractional_finance_ops_starter_kit](OP-FIN-001_Fractional_finance_ops_starter_kit/Ideation-Spark.md) | `OP-FIN-001` | 1. Finance | Fractional finance-ops starter kit |
 | [OP-FIN-003_Cash_flow_monthly_close_Notion](OP-FIN-003_Cash_flow_monthly_close_Notion/Ideation-Spark.md) | `OP-FIN-003` | 1. Finance | Cash-flow & monthly close Notion/Sheets pack |
 | [OP-FIN-006_Budget_Finance_Tracker_Templates](OP-FIN-006_Budget_Finance_Tracker_Templates/Ideation-Spark.md) | `OP-FIN-006` | 1. Finance | Budget & Finance Tracker Templates |
+| [OP-FIN-015_Finance_Workflow_Redesign_Sprint](OP-FIN-015_Finance_Workflow_Redesign_Sprint/Ideation-Spark.md) | `OP-FIN-015` | 1. Finance | Finance Workflow Redesign Sprint (90-Day CFO Playbook) |
 | [OP-HR-001_HR_foundations_package](OP-HR-001_HR_foundations_package/Ideation-Spark.md) | `OP-HR-001` | 2. Human Resources | HR foundations package |
 | [OP-LEG-001_Contract_compliance_starter_kit_AI](OP-LEG-001_Contract_compliance_starter_kit_AI/Ideation-Spark.md) | `OP-LEG-001` | 3. Legal and Regulatory | Contract & compliance starter kit + AI-use policy |
 | [OP-LEG-003_EU_AI_Act_GDPR_plain](OP-LEG-003_EU_AI_Act_GDPR_plain/Ideation-Spark.md) | `OP-LEG-003` | 3. Legal and Regulatory | EU AI Act & GDPR plain-language cheat-sheet PDFs |
 | [OP-LEG-004_Legal_Startup_Template_Seller](OP-LEG-004_Legal_Startup_Template_Seller/Ideation-Spark.md) | `OP-LEG-004` | 3. Legal and Regulatory | Legal & Startup Template Seller |
+| [OP-LEG-006_Legal_Workflow_Redesign_Sprint](OP-LEG-006_Legal_Workflow_Redesign_Sprint/Ideation-Spark.md) | `OP-LEG-006` | 3. Legal and Regulatory | Legal Workflow Redesign Sprint (90-Day General Counsel Playbook) |
 | [OP-MKT-001_Marketing_ops_quick_start](OP-MKT-001_Marketing_ops_quick_start/Ideation-Spark.md) | `OP-MKT-001` | 4. Marketing | Marketing-ops quick-start |
 | [OP-MKT-002_Marketing_ops_martech_stack_audit](OP-MKT-002_Marketing_ops_martech_stack_audit/Ideation-Spark.md) | `OP-MKT-002` | 4. Marketing | Marketing-ops / martech stack audit |
 | [OP-MKT-003_Niche_B2B_SEO_landing_page](OP-MKT-003_Niche_B2B_SEO_landing_page/Ideation-Spark.md) | `OP-MKT-003` | 4. Marketing | Niche B2B SEO & landing-page micro-copy sprint |
@@ -67,12 +69,20 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-MKT-010_Freelance_AI_Writing_Content_Creation](OP-MKT-010_Freelance_AI_Writing_Content_Creation/Ideation-Spark.md) | `OP-MKT-010` | 4. Marketing | Freelance AI Writing & Content Creation |
 | [OP-MKT-011_SEO_Focused_Copywriting_Contract](OP-MKT-011_SEO_Focused_Copywriting_Contract/Ideation-Spark.md) | `OP-MKT-011` | 4. Marketing | SEO-Focused Copywriting (Contract) |
 | [OP-MKT-012_Vertical_Short_Form_Video_Agency](OP-MKT-012_Vertical_Short_Form_Video_Agency/Ideation-Spark.md) | `OP-MKT-012` | 4. Marketing | Vertical Short-Form Video Agency |
+| [OP-MKT-013_Marketing_Workflow_Redesign_Sprint](OP-MKT-013_Marketing_Workflow_Redesign_Sprint/Ideation-Spark.md) | `OP-MKT-013` | 4. Marketing | Marketing Workflow Redesign Sprint (90-Day CMO Playbook) |
 | [OP-SLS-001_Sales_process_CRM_setup](OP-SLS-001_Sales_process_CRM_setup/Ideation-Spark.md) | `OP-SLS-001` | 5. Sales | Sales process & CRM setup |
 | [OP-SLS-002_Sales_operations_framework](OP-SLS-002_Sales_operations_framework/Ideation-Spark.md) | `OP-SLS-002` | 5. Sales | Sales operations framework |
 | [OP-SLS-003_AI_email_reply_CRM_intake](OP-SLS-003_AI_email_reply_CRM_intake/Ideation-Spark.md) | `OP-SLS-003` | 5. Sales | AI email reply & CRM intake assistant setup |
 | [OP-SLS-004_Niche_Marketplace_Listing_Optimizer](OP-SLS-004_Niche_Marketplace_Listing_Optimizer/Ideation-Spark.md) | `OP-SLS-004` | 5. Sales | Niche Marketplace Listing Optimizer |
 | [OP-SLS-005_Pre_Sales_Crowdfunding](OP-SLS-005_Pre_Sales_Crowdfunding/Ideation-Spark.md) | `OP-SLS-005` | 5. Sales | Pre-Sales & Crowdfunding |
+| [OP-SLS-006_Sales_Workflow_Redesign_Sprint](OP-SLS-006_Sales_Workflow_Redesign_Sprint/Ideation-Spark.md) | `OP-SLS-006` | 5. Sales | Sales Workflow Redesign Sprint (90-Day Playbook) |
+| [OP-SLS-007_Copilot_Studio_Revenue_Agent_Pack](OP-SLS-007_Copilot_Studio_Revenue_Agent_Pack/Ideation-Spark.md) | `OP-SLS-007` | 5. Sales | Copilot Studio Revenue Agent Pack (CRM Hygiene & Intake) |
+| [OP-SLS-008_Pipeline_Risk_Commit_Integrity_Suite](OP-SLS-008_Pipeline_Risk_Commit_Integrity_Suite/Ideation-Spark.md) | `OP-SLS-008` | 5. Sales | Evidence-Based Pipeline Risk & Commit Integrity Suite |
+| [OP-SLS-009_Consumption_Led_Account_Expansion_Engine](OP-SLS-009_Consumption_Led_Account_Expansion_Engine/Ideation-Spark.md) | `OP-SLS-009` | 5. Sales | Consumption-Led Account Expansion Engine (Fabric IQ + CRM) |
+| [OP-SLS-010_Sales_Leadership_Coaching_1on1_Intelligence](OP-SLS-010_Sales_Leadership_Coaching_1on1_Intelligence/Ideation-Spark.md) | `OP-SLS-010` | 5. Sales | Sales Leadership Coaching & 1:1 Intelligence System |
 | [OP-ITG-001_Cloud_governance_quick_start](OP-ITG-001_Cloud_governance_quick_start/Ideation-Spark.md) | `OP-ITG-001` | 6. IT and Technology | Cloud governance quick-start |
+| [OP-ITG-027_IT_Workflow_Redesign_Sprint](OP-ITG-027_IT_Workflow_Redesign_Sprint/Ideation-Spark.md) | `OP-ITG-027` | 6. IT and Technology | IT Workflow Redesign Sprint (90-Day CIO Playbook) |
+| [OP-CX-007_Customer_Service_Workflow_Redesign_Sprint](OP-CX-007_Customer_Service_Workflow_Redesign_Sprint/Ideation-Spark.md) | `OP-CX-007` | 13. Customer Experience | Customer Service Workflow Redesign Sprint (90-Day Playbook) |
 | [OP-OPS-001_Quote_to_delivery_handoff_map](OP-OPS-001_Quote_to_delivery_handoff_map/Ideation-Spark.md) | `OP-OPS-001` | 7. Operations | Quote-to-delivery handoff map |
 | [OP-OPS-006_Notion_Obsidian_Consultant](OP-OPS-006_Notion_Obsidian_Consultant/Ideation-Spark.md) | `OP-OPS-006` | 7. Operations | Notion / Obsidian Consultant |
 | [OP-OPS-008_Virtual_Assistance](OP-OPS-008_Virtual_Assistance/Ideation-Spark.md) | `OP-OPS-008` | 7. Operations | Virtual Assistance |
@@ -98,7 +108,7 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-RSK-005_Evidence_Assurance_Decision_Traceability](OP-RSK-005_Evidence_Assurance_Decision_Traceability/Ideation-Spark.md) | `OP-RSK-005` | 4. Evidence & Governance | Evidence Assurance & Decision Traceability Assessment *(ECS)* |
 | [OP-ITG-009_Global_Data_Centers_in_Space](OP-ITG-009_Global_Data_Centers_in_Space/Ideation-Spark.md) | `OP-ITG-009` | 5. Sovereign Information | Global Data Centers in Space *(Parked Foresight)* |
 
-## Remaining Active Opportunities — Core & Specialty Backlog (53)
+## Remaining Active Opportunities — Core & Specialty Backlog (67)
 
 | Folder | ID | Functional Area | Offering |
 | --- | --- | --- | --- |
@@ -108,6 +118,9 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-FIN-007_Dividend_Yield_REIT_Investing](OP-FIN-007_Dividend_Yield_REIT_Investing/Ideation-Spark.md) | `OP-FIN-007` | 1. Finance | Dividend Yield & REIT Investing |
 | [OP-FIN-008_Employee_Payments_Client_Funds](OP-FIN-008_Employee_Payments_Client_Funds/Ideation-Spark.md) | `OP-FIN-008` | 1. Finance | Employee Payments & Client Funds |
 | [OP-FIN-012_Accountants_Review_Findings_Side_Letters](OP-FIN-012_Accountants_Review_Findings_Side_Letters/Ideation-Spark.md) | `OP-FIN-012` | 1. Finance | Annual Accountant's Review Findings Reporting & Side Letters |
+| [OP-FIN-014_Enterprise_Tokenomics_AI_Capacity_Allocation](OP-FIN-014_Enterprise_Tokenomics_AI_Capacity_Allocation/Ideation-Spark.md) | `OP-FIN-014` | 1. Finance | Enterprise Tokenomics & AI Capacity Allocation Framework |
+| [OP-FIN-016_Autonomous_ERP_Invoice_Tax_Allocation_Agent_Pack](OP-FIN-016_Autonomous_ERP_Invoice_Tax_Allocation_Agent_Pack/Ideation-Spark.md) | `OP-FIN-016` | 1. Finance | Autonomous ERP Invoice & Multi-Tax Allocation Agent Pack |
+| [OP-FIN-017_Working_Capital_Cash_Slippage_Dispute_Engine](OP-FIN-017_Working_Capital_Cash_Slippage_Dispute_Engine/Ideation-Spark.md) | `OP-FIN-017` | 1. Finance | Working Capital Cash Slippage & Dispute Intelligence Engine |
 | [OP-HR-003_HR_specific_AI_governance_module](OP-HR-003_HR_specific_AI_governance_module/Ideation-Spark.md) | `OP-HR-003` | 2. Human Resources | HR-specific AI governance module |
 | [OP-HR-004_Fractional_HR_people_ops_clinic](OP-HR-004_Fractional_HR_people_ops_clinic/Ideation-Spark.md) | `OP-HR-004` | 2. Human Resources | Fractional HR & people-ops clinic |
 | [OP-HR-005_Online_Tutoring_or_Coaching](OP-HR-005_Online_Tutoring_or_Coaching/Ideation-Spark.md) | `OP-HR-005` | 2. Human Resources | Online Tutoring or Coaching |
@@ -121,6 +134,12 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-HR-015_Manager_AI_Enablement](OP-HR-015_Manager_AI_Enablement/Ideation-Spark.md) | `OP-HR-015` | 2. Human Resources | Manager AI enablement for performance & coaching |
 | [OP-LEG-002_Contract_lifecycle_compliance_framework_rollout](OP-LEG-002_Contract_lifecycle_compliance_framework_rollout/Ideation-Spark.md) | `OP-LEG-002` | 3. Legal and Regulatory | Contract lifecycle & compliance framework rollout |
 | [OP-LEG-005_Regulatory_Navigator](OP-LEG-005_Regulatory_Navigator/Ideation-Spark.md) | `OP-LEG-005` | 3. Legal and Regulatory | Regulatory Navigator |
+| [OP-LEG-007_Law_Firm_Corporate_Legal_Purview_Governance_Pack](OP-LEG-007_Law_Firm_Corporate_Legal_Purview_Governance_Pack/Ideation-Spark.md) | `OP-LEG-007` | 3. Legal and Regulatory | Law Firm & Corporate Legal Purview Governance Pack |
+| [OP-LEG-008_AI_Assisted_MA_Due_Diligence_Contract_Risk_Suite](OP-LEG-008_AI_Assisted_MA_Due_Diligence_Contract_Risk_Suite/Ideation-Spark.md) | `OP-LEG-008` | 3. Legal and Regulatory | AI-Assisted M&A Due Diligence & Contract Risk Extraction Suite |
+| [OP-MKT-014_Enterprise_Brand_Integrity_Messaging_Drift_Audit_Suite](OP-MKT-014_Enterprise_Brand_Integrity_Messaging_Drift_Audit_Suite/Ideation-Spark.md) | `OP-MKT-014` | 4. Marketing | Enterprise Brand Integrity & Messaging Drift Audit Suite |
+| [OP-MKT-015_Telemetry_Driven_Marketing_Signal_Customer_Action_Engine](OP-MKT-015_Telemetry_Driven_Marketing_Signal_Customer_Action_Engine/Ideation-Spark.md) | `OP-MKT-015` | 4. Marketing | Telemetry-Driven Marketing Signal & Customer Action Engine |
+| [OP-MKT-016_48_Hour_Campaign_Performance_Optimization_Loop](OP-MKT-016_48_Hour_Campaign_Performance_Optimization_Loop/Ideation-Spark.md) | `OP-MKT-016` | 4. Marketing | 48-Hour Campaign Performance Optimization Loop |
+| [OP-MKT-017_Rapid_Competitive_Disruption_Response_Battle_Card_Kit](OP-MKT-017_Rapid_Competitive_Disruption_Response_Battle_Card_Kit/Ideation-Spark.md) | `OP-MKT-017` | 4. Marketing | Rapid Competitive Disruption Response & Battle-Card Kit |
 | [OP-ITG-002_ICT_Governance_Maturity_Assessment_Multi](OP-ITG-002_ICT_Governance_Maturity_Assessment_Multi/Ideation-Spark.md) | `OP-ITG-002` | 6. IT and Technology | ICT Governance Maturity Assessment & Multi-Cloud Compliance Audit |
 | [OP-ITG-003_Custom_GPT_RAG_for_internal](OP-ITG-003_Custom_GPT_RAG_for_internal/Ideation-Spark.md) | `OP-ITG-003` | 6. IT and Technology | Custom GPT / RAG for internal governance & policy docs |
 | [OP-ITG-004_Managed_Microsoft_365_Migration_Services](OP-ITG-004_Managed_Microsoft_365_Migration_Services/Ideation-Spark.md) | `OP-ITG-004` | 6. IT and Technology | Managed Microsoft 365 Migration Services |
@@ -130,6 +149,8 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-ITG-008_Spatial_AR_Content_Design](OP-ITG-008_Spatial_AR_Content_Design/Ideation-Spark.md) | `OP-ITG-008` | 6. IT and Technology | Spatial / AR Content Design |
 | [OP-ITG-019_ADPA_Platform_Database_Reimplementation](OP-ITG-019_ADPA_Platform_Database_Reimplementation/Ideation-Spark.md) | `OP-ITG-019` | 6. IT and Technology | ADPA 2027 Platform Evolution *(Database Layer & Project Reimplementation — Future Dev)* |
 | [OP-ITG-020_Agent_Learning_TaskPolicy_Integration](OP-ITG-020_Agent_Learning_TaskPolicy_Integration/Ideation-Spark.md) | `OP-ITG-020` | 6. IT and Technology | Agent Learning TaskPolicy Integration & Governance |
+| [OP-ITG-028_Copilot_Managed_Runtime_Enterprise_Agent_Hosting_Baseline](OP-ITG-028_Copilot_Managed_Runtime_Enterprise_Agent_Hosting_Baseline/Ideation-Spark.md) | `OP-ITG-028` | 6. IT and Technology | Copilot Managed Runtime & Enterprise Agent Hosting Baseline (Agent 365 + CMR) |
+| [OP-ITG-029_Automated_Enterprise_Architecture_Drift_Infrastructure_Audit_Suite](OP-ITG-029_Automated_Enterprise_Architecture_Drift_Infrastructure_Audit_Suite/Ideation-Spark.md) | `OP-ITG-029` | 6. IT and Technology | Automated Enterprise Architecture Drift & Infrastructure Exception Audit Suite |
 | [OP-OPS-002_Quote_to_cash_integration_audit](OP-OPS-002_Quote_to_cash_integration_audit/Ideation-Spark.md) | `OP-OPS-002` | 7. Operations | Quote-to-cash integration audit |
 | [OP-OPS-004_Process_Optimization_Automation](OP-OPS-004_Process_Optimization_Automation/Ideation-Spark.md) | `OP-OPS-004` | 7. Operations | Process Optimization & Automation |
 | [OP-OPS-005_Insurance_Claims_Processing_at_Scale](OP-OPS-005_Insurance_Claims_Processing_at_Scale/Ideation-Spark.md) | `OP-OPS-005` | 7. Operations | Insurance Claims Processing at Scale |
@@ -137,6 +158,9 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-STR-001_Annual_strategic_planning_OKR_alignment](OP-STR-001_Annual_strategic_planning_OKR_alignment/Ideation-Spark.md) | `OP-STR-001` | 8. Strategy | Annual strategic planning & OKR alignment sprint |
 | [OP-STR-002_Enterprise_AI_Strategy_Transformation_Partner](OP-STR-002_Enterprise_AI_Strategy_Transformation_Partner/Ideation-Spark.md) | `OP-STR-002` | 8. Strategy | Enterprise AI Strategy & Transformation Partner |
 | [OP-STR-003_Kairos_Bay](OP-STR-003_Kairos_Bay/Ideation-Spark.md) | `OP-STR-003` | 8. Strategy | Kairos Bay |
+| [OP-STR-006_C_Suite_AI_Operating_System_Command_Center](OP-STR-006_C_Suite_AI_Operating_System_Command_Center/Ideation-Spark.md) | `OP-STR-006` | 8. Strategy | C-Suite AI Operating System & Executive Command Center |
+| [OP-STR-007_Enterprise_Mission_AI_Scaling_Office](OP-STR-007_Enterprise_Mission_AI_Scaling_Office/Ideation-Spark.md) | `OP-STR-007` | 8. Strategy | Enterprise "Mission AI" Governance & Agent Scaling Office |
+| [OP-STR-008_Automated_Board_Exec_Committee_Governance_Pack](OP-STR-008_Automated_Board_Exec_Committee_Governance_Pack/Ideation-Spark.md) | `OP-STR-008` | 8. Strategy | Automated Board & Executive Committee Governance Pack |
 | [OP-DTX-001_SME_workflow_AI_readiness_diagnostic](OP-DTX-001_SME_workflow_AI_readiness_diagnostic/Ideation-Spark.md) | `OP-DTX-001` | 9. Digital Transformation | SME workflow & AI-readiness diagnostic |
 | [OP-DTX-002_Healthcare_Digital_Transformation_Cyber_Resilience](OP-DTX-002_Healthcare_Digital_Transformation_Cyber_Resilience/Ideation-Spark.md) | `OP-DTX-002` | 9. Digital Transformation | Healthcare Digital Transformation & Cyber Resilience Consulting |
 | [OP-DTX-003_Power_Platform_Solutions](OP-DTX-003_Power_Platform_Solutions/Ideation-Spark.md) | `OP-DTX-003` | 9. Digital Transformation | Power Platform Solutions |
@@ -151,11 +175,16 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-RSK-003_AI_Explainability_Audit_Specialist](OP-RSK-003_AI_Explainability_Audit_Specialist/Ideation-Spark.md) | `OP-RSK-003` | 12. Risk Management | AI Explainability & Audit Specialist |
 | [OP-RSK-006_DORA_NIS2_ICT_Third_Party_RoI](OP-RSK-006_DORA_NIS2_ICT_Third_Party_RoI/Ideation-Spark.md) | `OP-RSK-006` | 12. Risk Management | DORA / NIS2 Third-Party ICT Risk, Register of Information (RoI) & Cloud Exit Governance |
 | [OP-RSK-007_Multi_Regime_Incident_Triage_Reporting](OP-RSK-007_Multi_Regime_Incident_Triage_Reporting/Ideation-Spark.md) | `OP-RSK-007` | 12. Risk Management | Harmonized Multi-Regime Incident Triage & Regulatory Reporting Playbook |
+| [OP-RSK-009_Enterprise_AI_Shared_Control_Backbone_Evidence_Suite](OP-RSK-009_Enterprise_AI_Shared_Control_Backbone_Evidence_Suite/Ideation-Spark.md) | `OP-RSK-009` | 12. Risk Management | Enterprise AI Shared Control Backbone & Continuous Evidence Register Suite |
 | [OP-CX-001_Client_onboarding_retention_friction_audit](OP-CX-001_Client_onboarding_retention_friction_audit/Ideation-Spark.md) | `OP-CX-001` | 13. Customer Experience | Client onboarding & retention friction audit |
 | [OP-CX-003_Voice_App_Skill_Developer](OP-CX-003_Voice_App_Skill_Developer/Ideation-Spark.md) | `OP-CX-003` | 13. Customer Experience | Voice App & Skill Developer |
+| [OP-CX-008_Omnichannel_Intent_Recognition_Deflection_Agent_Pack](OP-CX-008_Omnichannel_Intent_Recognition_Deflection_Agent_Pack/Ideation-Spark.md) | `OP-CX-008` | 13. Customer Experience | Omnichannel Intent Recognition & Deflection Agent Pack |
+| [OP-CX-009_CSAT_Root_Cause_Forensic_SLA_Breach_Prevention_Suite](OP-CX-009_CSAT_Root_Cause_Forensic_SLA_Breach_Prevention_Suite/Ideation-Spark.md) | `OP-CX-009` | 13. Customer Experience | CSAT Root-Cause Forensic & SLA Breach Prevention Suite |
+| [OP-CX-010_Clean_Escalation_Agent_Coaching_Intelligence_System](OP-CX-010_Clean_Escalation_Agent_Coaching_Intelligence_System/Ideation-Spark.md) | `OP-CX-010` | 13. Customer Experience | Clean Escalation & Agent Coaching Intelligence System |
 | [OP-CHG-001_Framework_tool_adoption_playbook](OP-CHG-001_Framework_tool_adoption_playbook/Ideation-Spark.md) | `OP-CHG-001` | 14. Change Management | Framework & tool adoption playbook |
 | [OP-CHG-002_Town_Hall_Meetings_Orchestration](OP-CHG-002_Town_Hall_Meetings_Orchestration/Ideation-Spark.md) | `OP-CHG-002` | 14. Change Management | Town Hall Meetings Orchestration |
 | [OP-ORG-001_Operating_model_role_clarity_RACI](OP-ORG-001_Operating_model_role_clarity_RACI/Ideation-Spark.md) | `OP-ORG-001` | 15. Organizational Design | Operating model & role-clarity (RACI) redesign |
+| [OP-ORG-002_Steal_Back_10_Hours_Workforce_Redesign_Sprint](OP-ORG-002_Steal_Back_10_Hours_Workforce_Redesign_Sprint/Ideation-Spark.md) | `OP-ORG-002` | 15. Organizational Design | "Steal Back 10 Hours" Departmental Workforce Redesign Sprint |
 | [OP-SUS-001_ESG_CSRD_data_compliance_readiness](OP-SUS-001_ESG_CSRD_data_compliance_readiness/Ideation-Spark.md) | `OP-SUS-001` | 16. Sustainability | ESG / CSRD data & compliance readiness starter kit |
 | [OP-SUS-002_Enterprise_ESG_Framework](OP-SUS-002_Enterprise_ESG_Framework/Ideation-Spark.md) | `OP-SUS-002` | 16. Sustainability | Enterprise ESG Framework |
 | [OP-SUS-003_Eco_Friendly_Products_Circular_Models](OP-SUS-003_Eco_Friendly_Products_Circular_Models/Ideation-Spark.md) | `OP-SUS-003` | 16. Sustainability | Eco-Friendly Products & Circular Models |
