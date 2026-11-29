@@ -259,12 +259,18 @@ In this co-managed architecture, CBa Consult preserves its strict **non-MSSP ind
 | **AI Agent & Non-Human Identity Sec (`ITG-013`)** | Informed (I) | **Responsible (R) — Agent Governance** | Accountable (A) |
 | **Quarterly Tabletop Handoff Drills** | Responsible (R) — Participant | **Responsible (R) — Facilitator** | Accountable (A) — Sponsor |
 
-### Technical Implementation in Microsoft Sentinel & Defender XDR
+### Technical Implementation in Microsoft Sentinel, Defender XDR & Lighthouse Portals
 
-1. **Azure Lighthouse Multi-Tenant Governance:**
-   - The MSSP connects to the client's Microsoft Sentinel workspace via **Azure Lighthouse**.
-   - Raw logs (Syslog, CommonSecurityLog, SecurityEvent, DeviceEvents) **remain exclusively in the client's regional Log Analytics workspaces** (e.g., West Europe for EU entities).
-   - MSSP analysts receive role-based access (**Microsoft Sentinel Responder** / **Security Operator**), strictly prohibiting telemetry export outside the client subscription.
+1. **Dual-Plane Multi-Tenant Governance (Azure Lighthouse + M365 Lighthouse):**
+   - **Data & SIEM Plane (Azure Lighthouse — `portal.azure.com`):**
+     - The MSSP connects to the client's Microsoft Sentinel workspace via **Azure Lighthouse**.
+     - Raw logs (Syslog, CommonSecurityLog, SecurityEvent, DeviceEvents) **remain exclusively in the client's regional Log Analytics workspaces** (e.g., West Europe for EU entities, East US for Americas).
+     - MSSP analysts receive role-based access (**Microsoft Sentinel Responder** / **Security Operator**), strictly prohibiting telemetry export outside the client subscription.
+   - **Identity & Posture Management Plane (M365 Lighthouse — `https://lighthouse.microsoft.com`):**
+     - Provides a centralized cross-tenant single pane of glass across all managed customer environments under **Granular Delegated Admin Privileges (GDAP)**.
+     - Centralizes **Risky Users & Risky Workload Identities** (Entra ID Protection), allowing follow-the-sun analysts to spot identity compromise patterns spanning multiple client tenants without manual tenant switching.
+     - Consolidates **Defender for Endpoint / Business active threats** and device compliance baselines across the client portfolio.
+     - Enables rapid tenant switching with zero credential sharing, zero shared admin passwords, and full auditable session logging.
 2. **Sentinel Shift Handover Custom Workbook:**
    - A dedicated Sentinel Workbook serves as the digital console for the 45-minute Pass-Down Ceremony:
      - Displays all active P1/P2 incidents grouped by regional tag (`Region:EMEA`, `Region:AMER`, `Region:APAC`).
