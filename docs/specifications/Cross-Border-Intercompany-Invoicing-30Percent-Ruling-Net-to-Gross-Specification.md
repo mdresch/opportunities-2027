@@ -548,7 +548,193 @@ To avoid audit scrutiny under **EU ViDA (VAT in the Digital Age)**:
 
 ---
 
-## 6. Arm's-Length Intercompany Current Account (RC) Interest Rate Approval
+## 5. Expat Services & Operational Transfer Pricing (OTP) Intercompany Invoicing Engine
+
+Cross-border employee secondments require a sophisticated **Operational Transfer Pricing (OTP)** architecture. Under international tax scrutiny (OECD BEPS Action 10 and EU ViDA), multinational enterprises cannot issue lump-sum intercompany recharges. Instead, the intercompany invoice must unbundle and substantiate **Direct Billable Labor**, **Centralized Expat Services**, and **Third-Party Pass-Through Disbursements**.
+
+```mermaid
+flowchart TD
+    subgraph MobilityCosts["1. Expatriate Cost Ingestion"]
+        LaborBase["Direct Expat Labor Cost:\nGross Wages + Social Security + Net-Gross Tax Gross-Up"]
+        MobilitySvc["Centralized Expat Mobility Services:\nImmigration, 30% Ruling Filing, Dual Tax Compliance, Relocation"]
+        DisbThirdParty["Third-Party Pass-Through Disbursements:\nHost Housing Leases, Utilities, International Schooling"]
+    end
+
+    subgraph OTPClassification["2. OECD Transfer Pricing Classification"]
+        LaborOECD["Direct Labor Recharge:\nCost Plus 5%–10% Markup\n(OECD BEPS Action 10 / Chapter I)"]
+        SvcOECD["Intra-Group Expat Services:\nLow Value-Adding Services (LVAS)\nSimplified 5% Markup (OECD Chapter VII)"]
+        PassOECD["Third-Party Disbursements:\nPure Pass-Through (0% Markup)\nPaying Agent / No Economic Value Added"]
+    end
+
+    subgraph OTPInvoicing["3. Monthly OTP E-Invoicing Engine (EU ViDA)"]
+        MonthlyRun["Monthly Freeze (23rd of Month):\nReconcile Timesheets (H_billable) & VCR/FX_m"]
+        PeppolXML["Generate Structured Peppol UBL / EN 16931 E-Invoice:\nLine-Item Tax Breakdown & Reverse Charge VAT (Art. 196)"]
+        ERPPosting["Automated ERP Postings:\n• Origin: Intercompany AR / Revenue\n• Host: Project WBS CoS / Intercompany AP"]
+    end
+
+    LaborBase --> LaborOECD
+    MobilitySvc --> SvcOECD
+    DisbThirdParty --> PassOECD
+
+    LaborOECD --> MonthlyRun
+    SvcOECD --> MonthlyRun
+    PassOECD --> MonthlyRun
+
+    MonthlyRun --> PeppolXML
+    PeppolXML --> ERPPosting
+```
+
+### 5.1 Expat Services Classification & OECD Chapter VII LVAS Safe Harbour
+
+Global mobility support provided by the parent or central service entity to facilitate an international secondment constitutes an intra-group service governed by **OECD Transfer Pricing Guidelines Chapter VII**:
+
+#### **1. The Statutory "Benefit Test" (OECD Para 7.5):**
+To defend tax deductibility in the host country (the Netherlands), the taxpayer must substantiate that the Dutch operating entity derives direct economic, commercial, or operational value from the expatriate services:
+- *Satisfied Criteria:* Fast-track IND expat center registration, timely acquisition of the Dutch 30% ruling decision (*beschikking*), ongoing statutory wage tax withholding compliance, and dual-country tax preparation (preventing expatriate operational distraction or personal tax liens).
+- *Shareholder Costs Exclusion:* General group governance, holding-level talent benchmarking, or parent-company succession planning are classified as non-deductible shareholder activities under OECD Para 7.9 and **cannot be recharged** to the Dutch host entity.
+
+#### **2. Low Value-Adding Intra-Group Services (LVAS) Safe Harbour (OECD Paras 7.43–7.65):**
+Centralized Global Mobility administrative support—including relocation coordination, cross-border payroll administration, housing sourcing support, and immigration docket management—meets the statutory definition of an LVAS:
+- **Simplified 5% Markup Safe Harbour:** The cost pool of internal mobility personnel and central HR operations is allocated across active expatriate assignments and recharged at a **statutory 5% cost markup**.
+- **Audit Defense Documentation:** A standardized LVAS documentation dossier is maintained, demonstrating cost-pool calculations, allocation keys (e.g., active assignment headcount), and proof that no profit-shifting markup above 5% is applied.
+
+#### **3. Third-Party Pass-Through Disbursements (0% Markup Rule):**
+Direct out-of-pocket costs paid to external vendors on behalf of the expatriate are treated strictly as **disbursements (pure pass-throughs)**:
+- *Incurred Items:* External immigration attorney fees (IND petitions), Big Four / specialized tax advisor fees for personal tax returns (*Aangifte IB* and US Form 1040 / UK Self Assessment), direct residential leases paid to landlords, and international school tuition fees.
+- *Transfer Pricing Rule:* Because the originating employing entity acts merely as a **paying agent / intermediary** without performing entrepreneurial functions or assuming commercial credit risks, **these costs must be passed through at exact cost (0% markup)**. Applying an intercompany markup to third-party living disbursements invites immediate challenge and disallowance by the Dutch *Belastingdienst*.
+
+---
+
+### 5.2 The 3-Tier OTP Intercompany Invoice Architecture
+
+Every monthly intercompany invoice issued from Origin Entity (Home) to Host Entity (Host) unbundles all cost drivers into a compliant, three-tier mathematical formulation:
+
+$$\text{Invoice}_{\text{OTP}, m} = \text{Tier 1 (Labor)} + \text{Tier 2 (Expat Services)} + \text{Tier 3 (Disbursements)}$$
+
+Where:
+
+1. **Tier 1 — Direct Billable Labor Base (Cost Plus 5%–10%):**
+   $$\text{Tier 1} = \Big[ \big( H_{\text{billable}, m} \times C_{\text{direct}}^{\text{CoS}} \big) + \text{Net-Gross Tax Gross-Up}_m + \text{Social Security}_m \Big] \times (1 + M_{\text{labor}})$$
+   - $H_{\text{billable}, m}$ = Actual verified hours delivered to Host Entity client projects during month $m$.
+   - $C_{\text{direct}}^{\text{CoS}}$ = Standard hourly direct labor cost based on the 1,500-hour capacity baseline.
+   - $\text{Net-Gross Tax Gross-Up}_m$ = Immediate Dutch wage tax liabilities remitted under Article 31 gross-up rules.
+   - $M_{\text{labor}}$ = Arm's-length markup (**Cost Plus 5% to 10%** benchmarked under OECD BEPS Action 10).
+
+2. **Tier 2 — Centralized Expat Mobility Services (LVAS Cost Plus 5%):**
+   $$\text{Tier 2} = \text{Allocated Mobility Management Cost}_m \times (1 + 0.05)$$
+   - Covers internal Global Mobility staff time, visa filing coordination, and ongoing relocation oversight.
+
+3. **Tier 3 — Third-Party Pass-Through Disbursements (0% Markup):**
+   $$\text{Tier 3} = \sum \text{Direct Housing Leases}_m + \sum \text{International Schooling}_m + \sum \text{External Tax/Legal Fees}_m$$
+   - Invoiced euro-for-euro against third-party substantiating receipts without markup.
+
+---
+
+### 5.3 Continuous ERP Ledger Integration & EU ViDA E-Invoicing Compliance
+
+To eliminate manual reconciliation friction and satisfy **EU ViDA (VAT in the Digital Age)** requirements:
+1. **Automated Monthly Billing Cadence:** The rate engine executes the OTP intercompany billing run on the **23rd of each calendar month**, synchronized directly with the Dutch shadow/immediate statutory payroll freeze.
+2. **Structured Digital Format (EN 16931 / Peppol UBL):** Invoices are generated as machine-readable Peppol XML files with discrete line items mapping directly to:
+   - *Line Item 01:* Cross-border specialist engineering/consulting labor.
+   - *Line Item 02:* Intra-group expatriate administrative support services (LVAS).
+   - *Line Item 03:* Extraterritorial housing & living expense disbursements.
+3. **VAT Treatment & Reverse Charge:** Invoices between EU entities apply the **Reverse Charge mechanism (*btw verlegd*)** under Article 196 of EU Directive 2006/112/EC. Pass-through disbursements are booked outside the scope of VAT or zero-rated in accordance with local VAT treatment.
+4. **Automated ERP Posting:** In the Origin Entity's General Ledger, the transaction credits Intercompany Revenue and clears the Payroll Clearing Ledger. In the Dutch Host Entity, Tier 1 and Tier 3 costs are automatically routed to the active **Client Project Work Breakdown Structure (`WBS`) element**, debiting Project Cost of Sales.
+
+---
+
+## 6. Expatriate Cost of Sales (CoS) Project Cost Rates & Project Accounting Engine
+
+For professional services, technology engineering, and corporate delivery organizations, the ultimate operational objective of transfer pricing and tax equalization is to establish an **accurate, stable, and fully absorbed Standard Project Cost Rate per Billable Hour ($C_{\text{all-in}}^{\text{CoS}}$)**. 
+
+Without a rigorous rate engine, expatriate gross-up taxes and relocation allowances cause severe project margin distortion, leading project managers to underprice client proposals or suffer unexpected project cost overruns.
+
+```mermaid
+flowchart LR
+    subgraph Capacity["1. Capacity Baseline"]
+        GrossHrs["Gross Hours: 2,080 hrs\n(52 wks × 40 hrs)"] --> Deduct["Standard Deductions (580 hrs):\n• Vacation: 25 days (200 hrs)\n• Holidays: 10 days (80 hrs)\n• Illness/Training: 10 days (80 hrs)\n• Non-Billable Bench: (220 hrs)"]
+        Deduct --> NetCap["Net Billable Capacity Benchmark:\n1,500 Hours / Year\n(125.0 Billable Hours / Month)"]
+    end
+
+    subgraph CostComponents["2. Annual Loaded Expat Cost Pool"]
+        Wages["Direct Base Wages & Home Benefits (EUR)"]
+        TaxGross["Dutch Progressive Tax Gross-Up (Net-Gross)"]
+        ETHousing["ET Double Housing / 30% Allowance"]
+        Mobility["Allocated Expat Mobility Fee"]
+        Wages & TaxGross & ETHousing & Mobility --> TotalPool["Total Annual Loaded Expat Labor Cost"]
+    end
+
+    subgraph RateEngine["3. Hourly Rate & ERP Booking"]
+        TotalPool --> Divide["Divide Total Pool by 1,500 Hours"]
+        NetCap --> Divide
+        Divide --> HourlyRate["Standard All-In Project Cost Rate:\nC_all-in^CoS (€ / hour)"]
+        HourlyRate --> ProjectWBS["Book Hours to Project WBS:\nDirect Debit to Project Cost of Sales (CoS)\nCredits Payroll Absorption Clearing"]
+        HourlyRate --> ClientMargin["Protect Client Gross Margin:\nMargin % = (Billing Rate - C_all-in) ÷ Billing Rate"]
+    end
+```
+
+### 6.1 The 1,500-Hour Net Billable Capacity Benchmark
+
+A critical error in traditional rate cards is dividing annual expatriate cost by total statutory hours (2,080 hours), resulting in structural cost under-absorption. CBa Consult standardizes on the **1,500-hour productive billable capacity baseline**:
+
+$$\text{Net Billable Capacity} = 2,080 \text{ gross hours} - 580 \text{ non-billable hours} = 1,500 \text{ billable hours / year}$$
+
+- **Monthly Capacity Benchmark:** Exactly **125.0 billable hours / month**.
+- Any hour delivered above 125.0 hours in a given month generates positive labor absorption variance; hours below 125.0 generate negative volume variance, tracked in `FIN-CC-10`.
+
+---
+
+### 6.2 Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$) Formulation
+
+The fully burdened hourly cost rate charged to client project work breakdown structures (`WBS` elements) in the host entity's ERP is decomposed into four discrete layers:
+
+$$C_{\text{all-in}}^{\text{CoS}} = C_{\text{direct}}^{\text{CoS}} + C_{\text{tax-grossup}}^{\text{CoS}} + C_{\text{ET-housing}}^{\text{CoS}} + C_{\text{mobility}}^{\text{CoS}}$$
+
+Where:
+1. **$C_{\text{direct}}^{\text{CoS}}$ (Direct Base Labor):** $\frac{\text{Annual Gross Salary (EUR)} + \text{Origin/Host Social Security}}{1,500 \text{ hours}}$
+2. **$C_{\text{tax-grossup}}^{\text{CoS}}$ (Tax Equalization Gross-Up):** $\frac{\text{Annual Progressive Net-to-Gross Tax Burden}}{1,500 \text{ hours}}$
+3. **$C_{\text{ET-housing}}^{\text{CoS}}$ (Extraterritorial Living/Housing):** $\frac{\text{Annual Double Housing Invoices OR 30\% Deemed Allowance}}{1,500 \text{ hours}}$
+4. **$C_{\text{mobility}}^{\text{CoS}}$ (Expat Services Fee):** $\frac{\text{Annual Allocated Mobility Support Overhead} \times 1.05}{1,500 \text{ hours}}$
+
+#### **Hourly Cost Rate Decomposition Across Expatriate Profiles:**
+
+The table below illustrates how the rate engine translates total compensation into hourly Project Cost of Sales ($C_{\text{all-in}}^{\text{CoS}}$) based on the 1,500-hour benchmark:
+
+| Cost Component | Profile A: Local Dutch Senior Architect | Profile B: US National Senior Specialist ($180k Base / 30% Ruling) | Profile C: London Executive Seconded to Amsterdam (£160k Base / Actual Double Housing) |
+| :--- | :--- | :--- | :--- |
+| **Gross Base Compensation** | €120,000 / yr | €166,667 / yr ($180k @ 1.08 VCR) | €192,000 / yr (£160k @ 1.20 VCR) |
+| **Employer Social Security** | €12,500 / yr (Dutch Zvw + WW) | €14,500 / yr (US FICA via Totalization) | €16,800 / yr (UK Class 1 NIC via TCA) |
+| **Net-Gross Tax Gross-Up** | €0.00 (Standard Local Pay) | €28,450 / yr (Layer 2 Gross-Up) | €33,600 / yr (Equalization Gross-Up) |
+| **ET Housing / 30% Allowance** | €0.00 (No Expat Status) | €50,000 / yr (30% Deemed Allowance) | €57,600 / yr (Amsterdam Invoiced Rent) |
+| **Allocated Expat Mobility Fee** | €0.00 (Local Hire) | €6,300 / yr (Visa, 30% filing, Tax Prep) | €6,300 / yr (CA3822, 30% filing, Relo) |
+| **Total Annual Loaded Cost Pool** | **€132,500 / year** | **€265,917 / year** | **€306,300 / year** |
+| **Billable Capacity Baseline** | 1,500 hours / year | 1,500 hours / year | 1,500 hours / year |
+| **Standard Hourly Labor Rate ($C_{\text{direct}}$)** | €88.33 / hr | €120.78 / hr | €139.20 / hr |
+| **Hourly Tax Gross-Up Burden ($C_{\text{tax-grossup}}$)**| €0.00 / hr | €18.97 / hr | €22.40 / hr |
+| **Hourly ET Living Burden ($C_{\text{ET-housing}}$)** | €0.00 / hr | €33.33 / hr | €38.40 / hr |
+| **Hourly Mobility Support Burden ($C_{\text{mobility}}$)** | €0.00 / hr | €4.20 / hr | €4.20 / hr |
+| **Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$)** | **€88.33 / hour** | **€177.28 / hour** | **€204.20 / hour** |
+
+---
+
+### 6.3 Project Costing, Commercial Margin Lock & Work in Progress (WIP)
+
+When an expatriate logs billable time to client engagements:
+1. **Timesheet Booking & ERP Cost Absorption:**
+   - Every verified hour logged in the timesheet system against a client project Work Breakdown Structure (`WBS` element) automatically triggers a cost absorption posting:
+     $$\text{Debit: Project Cost of Sales (WBS Project Element)} \quad H_{\text{logged}} \times C_{\text{all-in}}^{\text{CoS}}$$
+     $$\text{Credit: Direct Labor Absorption Clearing Account (GL 5100)} \quad H_{\text{logged}} \times C_{\text{all-in}}^{\text{CoS}}$$
+2. **Commercial Margin Lock:**
+   - Client billing rates ($R_{\text{billable}}$) are established with full visibility of the loaded expatriate rate. 
+   - *Example:* For Profile C (London Executive @ $C_{\text{all-in}}^{\text{CoS}} = €204.20/\text{hr}$), contracting at a commercial rate of **€325.00 / hour** locks in a project gross margin of:
+     $$\text{Gross Margin \%} = \frac{€325.00 - €204.20}{€325.00} = \frac{€120.80}{€325.00} = 37.17\%$$
+3. **Protection from Macroeconomic Shock:**
+   - Because the project uses the **VCR (Estimated Annual Exchange Rate)** to fix $C_{\text{all-in}}^{\text{CoS}}$, the project manager's gross margin is **100% protected** from currency swings during client delivery.
+   - Any variance between standard project absorption and actual cash/payroll outlays flows to the **Corporate Absorption Variance Account** and is reconciled at year-end under `FIN-CC-10`.
+
+---
+
+## 7. Arm's-Length Intercompany Current Account (RC) Interest Rate Approval
 
 When intercompany invoices are not settled immediately in cash, balances sit on **Intercompany Current Accounts (*rekening-courant verhoudingen*)** between parent and subsidiary entities.
 
@@ -561,12 +747,12 @@ flowchart LR
     Interest --> AuditProof["Audit Proof: Zero Deemed Dividend (Verkapte Winstuitdeling)"]
 ```
 
-### 6.1 Tax Recharacterization Risk (*Verkapte Winstuitdeling*)
+### 7.1 Tax Recharacterization Risk (*Verkapte Winstuitdeling*)
 Under Dutch corporate tax law (*Wet Vpb 1969*, Article 8b) and international tax regulations (OECD Chapter X on Financial Transactions):
 - An intercompany balance exceeding statutory de minimis thresholds (e.g., Dutch *Belastingdienst* €17,500 threshold) that remains interest-free or bears a sub-market rate is **recharacterized by tax authorities as an informal capital injection or a deemed dividend distribution (*verkapte winstuitdeling*)**.
 - **Consequences:** Immediate assessment of **15% dividend withholding tax**, disallowance of related entity deductions, and statutory interest penalties.
 
-### 6.2 Automated Interest Engine Protocol
+### 7.2 Automated Interest Engine Protocol
 The CBa Consult platform embeds an automated interest calculation schedule:
 - **Base Rate:** Monthly average 1-month EURIBOR (EU) / SOFR (US) / SONIA (UK).
 - **Approved Credit Margin:** 1.50% to 2.50% based on group creditworthiness benchmarking or bilateral tax authority ruling (APA).
@@ -574,7 +760,7 @@ The CBa Consult platform embeds an automated interest calculation schedule:
 
 ---
 
-## 7. End-of-Year Reconciliations & Absorption Variance Tie-Out (`FIN-CC-10`)
+## 8. End-of-Year Reconciliations & Absorption Variance Tie-Out (`FIN-CC-10`)
 
 At year-end, multinational groups face a dual true-up challenge: **Tax Equalization Variance** and **Foreign Exchange (FX) Rate Volatility**. The CBa Consult architecture replaces the traditional year-end chaos with an automated, closed-loop reconciliation:
 
@@ -588,7 +774,7 @@ flowchart TD
     Y6 --> Y7["Preserve OECD Pillar Two ETR & CbCR Safe Harbours"]
 ```
 
-### 7.1 The End-of-Year Multi-Currency Tax Settlement Statement
+### 8.1 The End-of-Year Multi-Currency Tax Settlement Statement
 For each expatriate, the engine compiles a comprehensive **Year-End Multi-Currency Reconciliation Statement** reconciling the three distinct exchange rate layers:
 1. **Layer 1 — Operational VCR (Estimated Annual Exchange Rate):**
    - The budgeted conversion rate ($FX_{\text{VCR}}$) used throughout the fiscal year to establish the standard hourly rate ($C_{\text{all-in}}^{\text{VCR}}$) and provisional monthly intercompany recharges:
@@ -609,7 +795,7 @@ For each expatriate, the engine compiles a comprehensive **Year-End Multi-Curren
    An adjusting invoice issued between origin and host entities reflecting:
    $$\text{Adjustment} = (\Delta \text{Tax} + \Delta FX_{\text{budget}} + \Delta FX_{\text{tax}}) \times (1 + M_{\text{markup}})$$
 
-### 7.2 The `FIN-CC-10` €0.00 Absorption Variance Tie-Out
+### 8.2 The `FIN-CC-10` €0.00 Absorption Variance Tie-Out
 In the General Ledger, direct labor absorbed on project work orders must tie out exactly against total payroll disbursements:
 
 $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursements} - \sum \big( H_{\text{actual}} \times C_{\text{standard}}^{\text{CoS}} \big) \equiv €0.00$$
@@ -619,16 +805,17 @@ $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursem
 
 ---
 
-## 8. Summary of Operational Deliverables (`OP-FIN-010`)
+## 9. Summary of Operational Deliverables (`OP-FIN-010`)
 
 | Sub-Module | Operational Capability | Governing Regulation / IP |
 | :--- | :--- | :--- |
-| **8.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1 social security tracking. | OECD Art. 15 · EU Reg 883/2004 · Menno Drescher 2005–2006 IP |
-| **8.2 30% Ruling Engine** | Automated WNT/Balkenende cap enforcement, 30/20/10% step-down schedules, minimum salary scarcity floor. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) |
-| **8.3 Net-to-Gross Equalization** | Progressive iterative gross-up modeling (up to 49.50%), Hypo-tax tracking, loaded expat CoS rate calculation. | International Tax Equalization Standard · Box 1 Wage Withholding |
-| **8.4 Intercompany Invoicing** | Automated Cost Plus 5%–10% recharge invoicing, EN 16931 / Peppol digital e-invoicing, Reverse Charge VAT. | OECD BEPS Action 10 · EU ViDA Directive |
-| **8.5 RC Interest Approval** | Automated calculation of approved arm's-length interest on intercompany balances, deemed dividend defense. | OECD Chapter X · *Wet Vpb 1969* Art. 8b |
-| **8.6 Year-End Reconciliation** | Closed-loop tax equalization settlement, intercompany true-up adjustment, `FIN-CC-10` `€0.00` absorption tie-out. | IFRS 18 · OECD Pillar Two GloBE Safe Harbours |
+| **9.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1/Totalization tracking. | OECD Art. 15 · EU Reg 883/2004 · Menno Drescher 2005–2006 IP |
+| **9.2 30% Ruling Engine** | Automated WNT/Balkenende cap enforcement, 30/20/10% step-down schedules, minimum salary scarcity floor, temporal election lock. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) |
+| **9.3 Net-to-Gross Equalization & FX Insulation** | Progressive iterative gross-up modeling (up to 49.50%), Hypo-tax tracking, 5-pillar zero-employee FX risk absorption protocol. | International Tax Equalization Standard · Box 1 Wage Withholding · Art. 7:611 BW |
+| **9.4 Expat Services & OTP Invoicing** | 3-tier OTP recharge invoicing, OECD Chapter VII LVAS 5% safe harbour, 0% pass-through disbursements, EU ViDA Peppol EN 16931 e-invoicing. | OECD BEPS Action 10 · OECD Chapter VII · EU ViDA Directive |
+| **9.5 CoS Project Cost Rates Engine** | Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$) based on 1,500-hr capacity benchmark, ERP WBS cost absorption, gross margin lock. | Managerial Cost Accounting · IFRS 15 / IFRS 18 Direct Labor |
+| **9.6 RC Interest Approval** | Automated calculation of approved arm's-length interest on intercompany balances, deemed dividend defense. | OECD Chapter X · *Wet Vpb 1969* Art. 8b |
+| **9.7 Year-End Reconciliation & FIN-CC-10** | Closed-loop tax equalization settlement, intercompany true-up adjustment, `FIN-CC-10` `€0.00` absorption tie-out, Pillar Two protection. | IFRS 18 · OECD Pillar Two GloBE Safe Harbours |
 
 ---
 
