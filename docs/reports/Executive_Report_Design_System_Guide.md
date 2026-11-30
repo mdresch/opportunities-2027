@@ -72,31 +72,57 @@ The **Amplified Advisory Standard** achieves the balance demanded by C-Suite exe
 
 ---
 
-## 3. Standard Design Tokens
+## 3. Standard CBa Consult Design Tokens
 
 ```css
-/* Core Color Palette */
---color-abyss:         #041010;  /* Deepest cosmic black */
---color-dark-teal:     #082020;  /* Muted nocturnal teal */
---color-cosmic-glow:   #0d3835;  /* Subtle radial gradient highlight */
---color-text-dark:     #111827;  /* High-contrast off-black */
---color-text-muted:    #4b5563;  /* Subtitle and narrative secondary */
---color-border-subtle: #e5e7eb;  /* 1px structural dividing lines */
+/* Core CBa Consult Corporate Palette (from repo executive briefs) */
+--cba-navy-darkest:    #0a1727;  /* Deepest midnight navy */
+--cba-navy-primary:    #10253f;  /* Signature CBa Brand Navy */
+--cba-navy-subhead:    #142a48;  /* Heading and card anchor navy */
+--cba-text-dark:       #17243a;  /* High-contrast dark slate body text */
+--cba-text-muted:      #40536b;  /* Secondary narrative & subtitle text */
+--cba-border-subtle:   #dae3e9;  /* 1px card & table dividing lines */
 
-/* 4-Pillar Accent Spectrum */
---pillar-1-fill:       #d1f2e7;  /* Celadon Mint */
---pillar-1-accent:     #00a887;  /* Sharp Emerald */
---pillar-2-fill:       #c7f1f0;  /* Aqua / Seafoam */
---pillar-2-accent:     #009698;  /* Deep Cyan */
---pillar-3-fill:       #c4e8f8;  /* Sky / Cerulean */
---pillar-3-accent:     #0284c7;  /* Vivid Blue */
---pillar-4-fill:       #d6e3f8;  /* Periwinkle */
---pillar-4-accent:     #2563eb;  /* Royal Blue */
+/* Signature CBa Mint & Fiduciary Teal Accents */
+--cba-mint-bright:     #64d4c4;  /* Eyebrow, ring, & tag mint */
+--cba-mint-rule:       #48c5b2;  /* 3px signature accent rule line */
+--cba-teal-deep:       #075d68;  /* Deep fiduciary subhead & pill color */
+--cba-teal-mid:        #0c8b82;  /* Metric & left-border quote accent */
+--cba-blue-accent:     #0052cc;  /* Enterprise PO & rail blue */
+
+/* 4-Pillar Functional Tints */
+--pillar-1-fill:       #cff4ee;  /* Mint Tint (Finance & Continuous Close) */
+--pillar-1-accent:     #0c8b82;
+--pillar-2-fill:       #eef5f7;  /* Ice Blue (Operations & Capacity) */
+--pillar-2-accent:     #0052cc;
+--pillar-3-fill:       #dff3f0;  /* Seafoam Tint (People & Governance) */
+--pillar-3-accent:     #075d68;
+--pillar-4-fill:       #e0ebf8;  /* Navy Tint (Strategy & Org Intelligence) */
+--pillar-4-accent:     #10253f;
 ```
 
 ---
 
-## 4. How to Generate Client Deliverables Using This Standard
+## 4. Official CBa Consult Tagline Architecture
+
+When producing executive briefs and readouts, use CBa Consult’s authentic branding hierarchy:
+
+1. **Primary Firm Tagline:**  
+   > **“Bridging Operational Reality to Financial Truth.”**  
+   *Use on executive covers, board summaries, and continuous close readouts.*
+
+2. **Core Fiduciary Value Proposition:**  
+   > *“Turning proprietary domain expertise into independent, conflict-free diagnostics and governed execution—from diagnostic wedge to recurring scale.”*  
+   *Use as the primary cover subtitle or opening executive charter statement.*
+
+3. **Practice Signature Eyebrows:**  
+   * `CBa Consult · Strategic Management Advisory`  
+   * `Independent Fiduciary Practice · 100% Conflict-Free Statutory Partner`  
+   * `Autonomous Accounting & Fiduciary Governance Standard`
+
+---
+
+## 5. How to Generate Client Deliverables Using This Standard
 
 1. **Duplicate Template:** Make a copy of `Executive_Report_Design_Template_Amplified_Firm.html` in `docs/reports/` for the target opportunity (e.g. `OP_HR_016_Executive_Readout.html` or `OP_LEG_007_Purview_Architecture.html`).
 2. **Update Cover & Metadata:** Customize the Title, Subtitle, Client Entity, and Date.

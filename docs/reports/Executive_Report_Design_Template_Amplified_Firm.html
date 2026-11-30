@@ -7,36 +7,41 @@
 <style>
   /* =====================================================================
      CBa Consult Executive Design System
-     Modeled after Harvey / TITANS "The Amplified Firm" Design Standard
+     Corporate Color Palette & Authentic CBa Consult Tagline Architecture
      ===================================================================== */
   
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap');
 
   :root {
-    /* Color Tokens */
-    --color-abyss: #041010;
-    --color-dark-teal: #082020;
-    --color-cosmic-glow: #0a3230;
-    --color-text-dark: #111827;
-    --color-text-muted: #4b5563;
-    --color-text-light: #f3f4f6;
-    --color-border-subtle: #e5e7eb;
-    --color-bg-page: #ffffff;
-    --color-bg-offwhite: #fafafa;
+    /* CBa Consult Core Corporate Palette (Aligned with Repo Reports) */
+    --cba-navy-darkest: #0a1727;
+    --cba-navy-primary: #10253f;       /* Core CBa Brand Navy */
+    --cba-navy-subhead: #142a48;
+    --cba-navy-border:  #163451;
+    --cba-text-dark:    #17243a;       /* Primary High-Contrast Dark Slate */
+    --cba-text-muted:   #40536b;       /* Secondary Muted Body Text */
+    --cba-border-subtle:#dae3e9;       /* 1px Card & Table Dividing Lines */
     
-    /* Pillar Accents */
-    --pillar-1-fill: #d1f2e7;
-    --pillar-1-accent: #00a887;
-    --pillar-2-fill: #c7f1f0;
-    --pillar-2-accent: #009698;
-    --pillar-3-fill: #c4e8f8;
-    --pillar-3-accent: #0284c7;
-    --pillar-4-fill: #d6e3f8;
-    --pillar-4-accent: #2563eb;
+    /* CBa Signature Teal & Mint Accents */
+    --cba-mint-bright:  #64d4c4;       /* Eyebrow / Tag Mint */
+    --cba-mint-rule:    #48c5b2;       /* 3px Accent Rule Line */
+    --cba-teal-deep:    #075d68;       /* Deep Fiduciary Teal */
+    --cba-teal-mid:     #0c8b82;       /* Metric & Border Accent */
+    --cba-blue-accent:  #0052cc;       /* Enterprise Rail & PO Blue */
+    
+    /* Functional Pillar Tints */
+    --pillar-1-fill:    #cff4ee;       /* Mint Tint (Finance & Close) */
+    --pillar-1-accent:  #0c8b82;
+    --pillar-2-fill:    #eef5f7;       /* Ice Blue (Operations & Capacity) */
+    --pillar-2-accent:  #0052cc;
+    --pillar-3-fill:    #dff3f0;       /* Seafoam Tint (People & Governance) */
+    --pillar-3-accent:  #075d68;
+    --pillar-4-fill:    #e0ebf8;       /* Periwinkle/Navy Tint (Strategy & Org) */
+    --pillar-4-accent:  #10253f;
     
     /* Typography */
     --font-serif: 'Newsreader', Georgia, serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-sans: 'Inter', Arial, Helvetica, sans-serif;
   }
 
   @page {
@@ -48,15 +53,17 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   body {
     font-family: var(--font-sans);
-    color: var(--color-text-dark);
-    background-color: #eceff1;
+    color: var(--cba-text-dark);
+    background-color: #dbe4ea;
     -webkit-font-smoothing: antialiased;
     line-height: 1.6;
-    font-size: 10pt;
+    font-size: 9.5pt;
   }
 
   /* Document Sheet / Page Wrapper */
@@ -65,11 +72,11 @@
     min-height: 297mm;
     height: 297mm;
     margin: 20px auto;
-    background: var(--color-bg-page);
+    background: #ffffff;
     position: relative;
     overflow: hidden;
     page-break-after: always;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(16, 37, 63, 0.12);
     display: flex;
     flex-direction: column;
   }
@@ -85,16 +92,16 @@
   }
 
   /* -------------------------------------------------------------
-     DESIGN SIGNATURE D: The Dark Cosmic Cover & Bookend Inversion
+     DESIGN SIGNATURE D: CBa Brand Navy Cover & Bookend Inversion
      ------------------------------------------------------------- */
   .sheet-dark {
-    background: radial-gradient(circle at 80% 20%, #0d3835 0%, #051616 50%, #020909 100%);
-    color: var(--color-text-light);
+    background: radial-gradient(circle at 85% 15%, #18385e 0%, var(--cba-navy-primary) 50%, var(--cba-navy-darkest) 100%);
+    color: #ffffff;
     padding: 24mm 22mm;
     justify-content: space-between;
   }
 
-  /* Cosmic Background Orbital Lines */
+  /* Cosmic Background Orbital Lines in CBa Mint */
   .orbital-rings {
     position: absolute;
     top: -150px;
@@ -107,26 +114,44 @@
   .orbital-ring {
     position: absolute;
     border-radius: 50%;
-    border: 1px solid rgba(0, 200, 160, 0.15);
+    border: 1px solid rgba(100, 212, 196, 0.16);
   }
 
   .ring-1 { width: 350px; height: 350px; top: 150px; right: 150px; }
-  .ring-2 { width: 500px; height: 500px; top: 75px; right: 75px; border-color: rgba(0, 200, 160, 0.22); }
-  .ring-3 { width: 650px; height: 650px; top: 0; right: 0; border-color: rgba(0, 200, 160, 0.1); }
+  .ring-2 { width: 500px; height: 500px; top: 75px; right: 75px; border-color: rgba(100, 212, 196, 0.25); }
+  .ring-3 { width: 650px; height: 650px; top: 0; right: 0; border-color: rgba(100, 212, 196, 0.12); }
 
   .brand-badge {
-    display: inline-block;
-    border: 1.5px solid #ffffff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--cba-mint-bright);
     padding: 6px 14px;
-    font-size: 11pt;
+    font-size: 10pt;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     font-family: var(--font-sans);
+    color: #ffffff;
+  }
+
+  .brand-badge span {
+    color: var(--cba-mint-bright);
   }
 
   .cover-header {
     z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-category-eyebrow {
+    font-size: 8pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 700;
   }
 
   .cover-hero {
@@ -137,7 +162,7 @@
 
   .cover-title {
     font-family: var(--font-serif);
-    font-size: 42pt;
+    font-size: 40pt;
     font-weight: 400;
     line-height: 1.08;
     color: #ffffff;
@@ -146,19 +171,26 @@
   }
 
   .cover-rule {
-    width: 45px;
-    height: 2px;
-    background-color: var(--pillar-1-accent);
+    width: 48px;
+    height: 3px;
+    background-color: var(--cba-mint-rule);
     margin-bottom: 18px;
   }
 
-  .cover-subtitle {
+  .cover-tagline {
     font-family: var(--font-serif);
-    font-size: 15pt;
+    font-size: 16pt;
     font-style: italic;
-    color: #d1d5db;
-    max-width: 140mm;
-    line-height: 1.4;
+    color: #cff4ee;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .cover-subtitle {
+    font-size: 9.5pt;
+    color: #c4d1df;
+    max-width: 145mm;
+    line-height: 1.5;
   }
 
   .cover-footer {
@@ -170,11 +202,11 @@
     font-size: 7.5pt;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #9ca3af;
+    color: #9cb1c9;
   }
 
   /* -------------------------------------------------------------
-     Inner Content Pages (Light Editorial Theme)
+     Inner Content Pages (CBa Light Editorial Theme)
      ------------------------------------------------------------- */
   .sheet-inner {
     padding: 18mm 22mm 15mm;
@@ -185,17 +217,17 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 12mm;
-    border-bottom: 1px solid var(--color-border-subtle);
+    margin-bottom: 10mm;
+    border-bottom: 1px solid var(--cba-border-subtle);
     padding-bottom: 6px;
   }
 
   .page-meta-tag {
     font-size: 7.5pt;
-    letter-spacing: 2px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-    color: var(--color-text-muted);
-    font-weight: 600;
+    color: var(--cba-navy-subhead);
+    font-weight: 700;
   }
 
   .page-corner-indicator {
@@ -205,95 +237,95 @@
   }
 
   .page-title-block {
-    margin-bottom: 8mm;
+    margin-bottom: 7mm;
   }
 
   .pillar-tag {
     font-size: 8pt;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--pillar-1-accent);
+    color: var(--cba-teal-deep);
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .page-main-heading {
     font-family: var(--font-serif);
-    font-size: 26pt;
+    font-size: 25pt;
     font-weight: 400;
     line-height: 1.15;
-    color: var(--color-text-dark);
+    color: var(--cba-navy-primary);
     letter-spacing: -0.3px;
   }
 
   .page-subheading {
     font-family: var(--font-serif);
-    font-size: 11.5pt;
+    font-size: 11pt;
     font-style: italic;
-    color: var(--color-text-muted);
+    color: var(--cba-text-muted);
     margin-top: 4px;
   }
 
   /* -------------------------------------------------------------
-     DESIGN SIGNATURE A: Asymmetric Two-Column Rhythm (58% / 42%)
+     DESIGN SIGNATURE A: Asymmetric Two-Column Rhythm (58% / 38%)
      ------------------------------------------------------------- */
   .two-column-layout {
     display: grid;
     grid-template-columns: 58% 38%;
     gap: 4%;
     flex: 1;
-    margin-bottom: 6mm;
+    margin-bottom: 5mm;
   }
 
   .col-analysis {
-    font-size: 9pt;
-    line-height: 1.62;
-    color: #27272a;
+    font-size: 8.8pt;
+    line-height: 1.58;
+    color: var(--cba-text-dark);
   }
 
   .col-analysis h3 {
     font-family: var(--font-serif);
-    font-size: 13pt;
+    font-size: 12.5pt;
     font-weight: 500;
-    margin-bottom: 8px;
-    color: #09090b;
+    margin-bottom: 6px;
+    color: var(--cba-navy-subhead);
   }
 
   .col-analysis p {
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
 
   .col-quotes {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
   }
 
   .quote-card {
-    border-left: 3px solid var(--pillar-1-accent);
-    padding-left: 14px;
-    margin-bottom: 6px;
+    border-left: 3px solid var(--cba-teal-mid);
+    padding-left: 13px;
+    margin-bottom: 4px;
   }
 
   .quote-text {
     font-family: var(--font-serif);
-    font-size: 9.8pt;
-    line-height: 1.45;
-    color: #1f2937;
-    margin-bottom: 6px;
+    font-size: 9.5pt;
+    line-height: 1.42;
+    color: #1a3350;
+    margin-bottom: 5px;
   }
 
   .quote-author {
-    font-size: 7.5pt;
+    font-size: 7.2pt;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: #111827;
+    color: var(--cba-navy-primary);
   }
 
   .quote-affiliation {
-    font-size: 7.5pt;
-    color: #6b7280;
+    font-size: 7.2pt;
+    color: var(--cba-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
@@ -302,39 +334,39 @@
      DESIGN SIGNATURE C: Full-Width Bottom Implication Card
      ------------------------------------------------------------- */
   .implication-card {
-    background-color: #f0fdf9;
-    border: 1px solid #ccfbf1;
-    border-radius: 2px;
-    padding: 12px 18px;
+    background-color: #f0f7f7;
+    border: 1px solid #ccebe8;
+    border-radius: 3px;
+    padding: 11px 16px;
     margin-top: auto;
   }
 
   .implication-header {
-    font-size: 7.5pt;
+    font-size: 7.2pt;
     font-weight: 700;
-    letter-spacing: 2.2px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--pillar-1-accent);
-    margin-bottom: 4px;
+    color: var(--cba-teal-deep);
+    margin-bottom: 3px;
   }
 
   .implication-content {
     font-family: var(--font-serif);
-    font-size: 9.8pt;
+    font-size: 9.5pt;
     font-style: italic;
-    color: #134e4a;
-    line-height: 1.45;
+    color: #074b54;
+    line-height: 1.42;
   }
 
   /* Page Footer */
   .page-footer {
     margin-top: 10px;
-    border-top: 1px solid var(--color-border-subtle);
-    padding-top: 8px;
+    border-top: 1px solid var(--cba-border-subtle);
+    padding-top: 7px;
     display: flex;
     justify-content: space-between;
     font-size: 7pt;
-    color: #9ca3af;
+    color: var(--cba-text-muted);
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
@@ -347,7 +379,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px 0;
+    padding: 8px 0;
     margin: auto 0;
   }
 
@@ -360,17 +392,17 @@
      Conclusion & The Path Forward (Page 4 / Sheet 4)
      ------------------------------------------------------------- */
   .path-forward-block {
-    margin-top: 25px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 20px;
+    margin-top: 22px;
+    border-top: 1px solid rgba(100, 212, 196, 0.25);
+    padding-top: 18px;
   }
 
   .path-forward-title {
     font-size: 8pt;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #00e5b7;
-    margin-bottom: 16px;
+    color: var(--cba-mint-bright);
+    margin-bottom: 14px;
     font-weight: 700;
   }
 
@@ -378,27 +410,27 @@
     display: grid;
     grid-template-columns: 45px 1fr;
     gap: 15px;
-    padding: 14px 0;
+    padding: 13px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .step-num {
     font-family: var(--font-serif);
     font-size: 20pt;
-    color: #00e5b7;
+    color: var(--cba-mint-bright);
     line-height: 1;
   }
 
   .step-title {
     font-family: var(--font-serif);
-    font-size: 13pt;
+    font-size: 12.5pt;
     color: #ffffff;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .step-desc {
     font-size: 8.5pt;
-    color: #9ca3af;
+    color: #c4d1df;
     line-height: 1.45;
   }
 </style>
@@ -418,22 +450,24 @@
 
     <!-- Top Brand Anchor -->
     <div class="cover-header">
-      <div class="brand-badge">CBa Consult</div>
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-category-eyebrow">Strategic Management Advisory</div>
     </div>
 
-    <!-- Hero Title & Subtitle -->
+    <!-- Hero Title, Signature Tagline & Subtitle -->
     <div class="cover-hero">
-      <h1 class="cover-title">The Amplified<br>Enterprise</h1>
+      <h1 class="cover-title">Autonomous Accounting<br>&amp; Financial Truth</h1>
       <div class="cover-rule"></div>
+      <div class="cover-tagline">Bridging Operational Reality to Financial Truth.</div>
       <p class="cover-subtitle">
-        What AI agent orchestration, objective governance, and financial truth make possible for lean enterprise advisory.
+        Turning proprietary accounting and governance expertise into independent, conflict-free diagnostics and recurring execution—from diagnostic wedge to governed scale.
       </p>
     </div>
 
     <!-- Metadata Footer -->
     <div class="cover-footer">
-      <span>CBa Consult Strategic Advisory</span>
-      <span>November 2026 / 2027 Executive Standard</span>
+      <span>CBa Consult B.V. · Amsterdam</span>
+      <span>Director: Menno Drescher · Executive Advisory Standard (2027–2030)</span>
     </div>
   </div>
 
@@ -442,70 +476,75 @@
        ============================================================= -->
   <div class="sheet sheet-inner">
     <div class="page-header">
-      <span class="page-meta-tag">CBa Consult Framework Architecture</span>
-      <span class="page-meta-tag">Figure 1 · Executive Model</span>
+      <span class="page-meta-tag">CBa Consult Governance Architecture</span>
+      <span class="page-meta-tag">Figure 1 · Core Advisory Model</span>
     </div>
 
     <div class="page-title-block">
-      <h2 class="page-main-heading">The Amplified Operating Framework</h2>
-      <p class="page-subheading">Sixteen capabilities across four core pillars that compound institutional leverage.</p>
+      <div class="pillar-tag">CBa Consult Signature Framework</div>
+      <h2 class="page-main-heading">The Financial Truth &amp; Governance Architecture</h2>
+      <p class="page-subheading">Sixteen capabilities across four core pillars bridging operational reality into governed financial truth.</p>
     </div>
 
     <div class="framework-container">
-      <!-- High-Fidelity SVG Radial Wheel Diagram -->
+      <!-- High-Fidelity SVG Radial Wheel Diagram in CBa Colors -->
       <svg class="radial-svg" viewBox="0 0 500 500">
         <defs>
-          <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00a887" />
-            <stop offset="100%" stop-color="#042020" />
+          <radialGradient id="cbaHubGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#075d68" />
+            <stop offset="100%" stop-color="#10253f" />
           </radialGradient>
         </defs>
 
-        <!-- Outer Boundary Environment Arc -->
-        <circle cx="250" cy="250" r="235" fill="none" stroke="#d1fae5" stroke-width="28" />
-        <circle cx="250" cy="250" r="248" fill="none" stroke="#e5e7eb" stroke-width="1" />
-        <circle cx="250" cy="250" r="221" fill="none" stroke="#e5e7eb" stroke-width="1" />
+        <!-- Outer Boundary Environment Arc (CBa Teal/Mint) -->
+        <circle cx="250" cy="250" r="235" fill="none" stroke="#dff3f0" stroke-width="28" />
+        <circle cx="250" cy="250" r="248" fill="none" stroke="#dae3e9" stroke-width="1" />
+        <circle cx="250" cy="250" r="221" fill="none" stroke="#dae3e9" stroke-width="1" />
 
         <!-- Outer Environment Labels -->
-        <path id="arc-top" d="M 90 120 A 235 235 0 0 1 410 120" fill="none" stroke="none" />
-        <text font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#065f46" letter-spacing="2">
-          <textPath href="#arc-top" startOffset="50%" text-anchor="middle">JUDGEMENT STAYS WITH THE FIDUCIARY · EVERY OUTPUT IS VERIFIED</textPath>
+        <path id="cba-arc-top" d="M 90 120 A 235 235 0 0 1 410 120" fill="none" stroke="none" />
+        <text font-family="'Inter', sans-serif" font-size="7.2" font-weight="700" fill="#075d68" letter-spacing="1.8">
+          <textPath href="#cba-arc-top" startOffset="50%" text-anchor="middle">INDEPENDENT FIDUCIARY DISCERNMENT · ZERO-DUMP DATA CONTAINMENT</textPath>
         </text>
 
-        <path id="arc-bottom" d="M 410 380 A 235 235 0 0 1 90 380" fill="none" stroke="none" />
-        <text font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#065f46" letter-spacing="2">
-          <textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">LEADERS LEAD BY EXAMPLE · IN-TENANT ZERO-DUMP PRIVACY</textPath>
+        <path id="cba-arc-bottom" d="M 410 380 A 235 235 0 0 1 90 380" fill="none" stroke="none" />
+        <text font-family="'Inter', sans-serif" font-size="7.2" font-weight="700" fill="#075d68" letter-spacing="1.8">
+          <textPath href="#cba-arc-bottom" startOffset="50%" text-anchor="middle">IN-TENANT EXECUTION · CONFLICT-FREE STATUTORY GOVERNANCE</textPath>
         </text>
 
-        <!-- Quadrant 1: Sharper Work (Top-Left) -->
-        <path d="M 250 250 L 110 110 A 198 198 0 0 1 250 52 Z" fill="#d1f2e7" stroke="#ffffff" stroke-width="2" />
-        <text x="185" y="145" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006652" text-anchor="middle">Sharper</text>
-        <text x="185" y="158" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006652" text-anchor="middle">Work</text>
+        <!-- Quadrant 1: Financial Truth & Continuous Close (Top-Left, CBa Mint) -->
+        <path d="M 250 250 L 110 110 A 198 198 0 0 1 250 52 Z" fill="#cff4ee" stroke="#ffffff" stroke-width="2" />
+        <text x="185" y="142" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0c8b82" text-anchor="middle">Continuous</text>
+        <text x="185" y="155" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0c8b82" text-anchor="middle">Close &amp; Truth</text>
+        <text x="185" y="168" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#075d68" text-anchor="middle">OP-FIN-009 / 010</text>
 
-        <!-- Quadrant 2: Greater Capacity (Top-Right) -->
-        <path d="M 250 250 L 250 52 A 198 198 0 0 1 390 110 Z" fill="#c7f1f0" stroke="#ffffff" stroke-width="2" />
-        <text x="315" y="145" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006062" text-anchor="middle">Greater</text>
-        <text x="315" y="158" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006062" text-anchor="middle">Capacity</text>
+        <!-- Quadrant 2: Operational Flow & Capacity (Top-Right, CBa Ice Blue) -->
+        <path d="M 250 250 L 250 52 A 198 198 0 0 1 390 110 Z" fill="#eef5f7" stroke="#ffffff" stroke-width="2" />
+        <text x="315" y="142" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0052cc" text-anchor="middle">Operational</text>
+        <text x="315" y="155" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0052cc" text-anchor="middle">Flow &amp; Capacity</text>
+        <text x="315" y="168" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#142a48" text-anchor="middle">OP-OPS-001 / CX-001</text>
 
-        <!-- Quadrant 3: Deeper Talent (Bottom-Right) -->
-        <path d="M 250 250 L 390 110 A 198 198 0 0 1 390 390 L 250 250 Z" fill="#c4e8f8" stroke="#ffffff" stroke-width="2" />
-        <text x="330" y="275" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#035380" text-anchor="middle">Deeper</text>
-        <text x="330" y="288" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#035380" text-anchor="middle">Talent</text>
+        <!-- Quadrant 3: People & Governance Architecture (Bottom-Right, CBa Seafoam) -->
+        <path d="M 250 250 L 390 110 A 198 198 0 0 1 390 390 L 250 250 Z" fill="#dff3f0" stroke="#ffffff" stroke-width="2" />
+        <text x="330" y="272" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#075d68" text-anchor="middle">People &amp; Legal</text>
+        <text x="330" y="285" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#075d68" text-anchor="middle">Architecture</text>
+        <text x="330" y="298" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#0c8b82" text-anchor="middle">OP-HR-016 / LEG-007</text>
 
-        <!-- Quadrant 4: Stronger Firm (Bottom-Left) -->
-        <path d="M 250 250 L 250 448 A 198 198 0 0 1 110 390 L 110 110 L 250 250 Z" fill="#d6e3f8" stroke="#ffffff" stroke-width="2" />
-        <text x="170" y="275" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">Stronger</text>
-        <text x="170" y="288" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">Firm</text>
+        <!-- Quadrant 4: Strategic Capital & Intelligence (Bottom-Left, CBa Navy Tint) -->
+        <path d="M 250 250 L 250 448 A 198 198 0 0 1 110 390 L 110 110 L 250 250 Z" fill="#e0ebf8" stroke="#ffffff" stroke-width="2" />
+        <text x="170" y="272" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#10253f" text-anchor="middle">Strategic Capital</text>
+        <text x="170" y="285" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#10253f" text-anchor="middle">&amp; Intelligence</text>
+        <text x="170" y="298" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#0052cc" text-anchor="middle">PR-ITG-014 / MIP</text>
 
         <!-- Middle Ring Slices (The 16 Outcomes) -->
         <circle cx="250" cy="250" r="160" fill="none" stroke="#ffffff" stroke-width="2" />
         <circle cx="250" cy="250" r="110" fill="none" stroke="#ffffff" stroke-width="2" />
 
         <!-- Central Hub -->
-        <circle cx="250" cy="250" r="62" fill="url(#hubGrad)" stroke="#ffffff" stroke-width="3" />
-        <text x="250" y="244" font-family="'Newsreader', Georgia, serif" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">The</text>
-        <text x="250" y="259" font-family="'Newsreader', Georgia, serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Amplified</text>
-        <text x="250" y="274" font-family="'Newsreader', Georgia, serif" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">Firm</text>
+        <circle cx="250" cy="250" r="62" fill="url(#cbaHubGrad)" stroke="#ffffff" stroke-width="3" />
+        <text x="250" y="240" font-family="'Newsreader', Georgia, serif" font-size="12" font-weight="600" fill="#64d4c4" text-anchor="middle">CBa Consult</text>
+        <text x="250" y="255" font-family="'Newsreader', Georgia, serif" font-size="11" font-style="italic" fill="#ffffff" text-anchor="middle">Financial Truth</text>
+        <text x="250" y="270" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#d8e4f0" letter-spacing="1" text-anchor="middle">&amp; GOVERNANCE</text>
       </svg>
     </div>
 
@@ -513,7 +552,7 @@
     <div class="implication-card">
       <div class="implication-header">I M P L I C A T I O N</div>
       <div class="implication-content">
-        Advisory firms do not scale by adding headcount; they scale by amplifying analytical capacity, institutionalizing firm know-how, and protecting partner judgement.
+        Advisory value does not scale by billing manual hours; it scales by bridging operational data directly into financial truth, institutionalizing firm know-how, and protecting fiduciary independence.
       </div>
     </div>
 
@@ -528,67 +567,67 @@
        ============================================================= -->
   <div class="sheet sheet-inner">
     <div class="page-header">
-      <span class="page-meta-tag">Pillar 01 · Sharper Work</span>
+      <span class="page-meta-tag">Pillar 01 · Financial Truth &amp; Continuous Close</span>
       <div class="page-corner-indicator">
-        <!-- Corner Breadcrumb Mini Segment -->
+        <!-- Corner Breadcrumb Mini Segment in CBa Mint -->
         <svg width="24" height="24" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="18" fill="#e5e7eb" />
-          <path d="M 20 20 L 5 5 A 18 18 0 0 1 20 2 Z" fill="#00a887" />
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 5 5 A 18 18 0 0 1 20 2 Z" fill="#0c8b82" />
         </svg>
         <span class="page-meta-tag">Section 1.1–1.4</span>
       </div>
     </div>
 
     <div class="page-title-block">
-      <div class="pillar-tag">Pillar 01 · Sharper Work</div>
-      <h2 class="page-main-heading">Protecting Time for Judgement</h2>
-      <p class="page-subheading">Shifting senior hours from manual drafting to critical pressure-testing.</p>
+      <div class="pillar-tag">Pillar 01 · Continuous Close &amp; Rate Engine</div>
+      <h2 class="page-main-heading">Bridging the 23rd Cutoff to Month-End Close</h2>
+      <p class="page-subheading">Eliminating the post-payroll reporting lag through automated accruals, rate reconciliation, and continuous truth.</p>
     </div>
 
-    <!-- The 58% / 42% Two-Column Asymmetric Grid -->
+    <!-- The 58% / 38% Two-Column Asymmetric Grid -->
     <div class="two-column-layout">
       <!-- Left Column: Analytical Narrative (58%) -->
       <div class="col-analysis">
-        <h3>1.1 Pressure-test every draft</h3>
+        <h3>1.1 The 23rd-to-3rd Visibility Void</h3>
         <p>
-          Under traditional hourly billing, an hour spent hunting down spreadsheets or consolidating interview transcripts costs the same as an hour of strategic advice on the client’s core business model. To the client, they are not worth the same.
+          In almost every European enterprise, payroll registers freeze on the <strong>23rd of the month</strong>. Yet executive P&amp;L reporting and balance sheet validation are dragged out until the <strong>3rd to 5th business day of the following month</strong>.
         </p>
         <p>
-          In lean boutique consultancies, junior leverage is limited. When junior resources are thin, senior practitioners often end up doing the operational consolidation themselves—squeezing high-value strategic judgement into whatever minutes remain at the end of the day.
+          During this 10-day visibility void, finance teams scramble across disconnected spreadsheets, manually estimating salary accruals, employer social charges, and vacation allowances. The delay is not caused by missing data—it is caused by manual reconciliation latency.
         </p>
-        <h3>1.2 The Judgement Pivot</h3>
+        <h3>1.2 Locking Financial Truth in Real Time</h3>
         <p>
-          Agentic workflows completely alter where advisory hours go. The first diagnostic synthesis takes minutes rather than days. As a result, senior advisory hours move entirely from <em>producing the synthesis</em> to <em>stress-testing and refining the conclusions</em>.
+          CBa Consult’s <strong>Continuous Close &amp; Reconciliation Bridge (`OP-FIN-009`)</strong>—built on our proprietary 2007–2008 RGP methodology—automates the sub-ledger to GL accruals during the 23rd–3rd window.
         </p>
         <p>
-          Clients don't pay consultants for hours spent typing; they pay for seasoned commercial perspective, independent audit readiness, and flawless risk navigation. When production friction collapses, quality compounds.
+          By reconciling the 7-layer policy waterfall (Statutory Taxes &rarr; CLA/CAO Rules &rarr; Flex Benefits &rarr; Contracts) into real-time Cost of Sales (`OP-FIN-010`), management secures <strong>Autonomous Accounting Readiness</strong> before statutory auditors begin their sampling.
         </p>
       </div>
 
-      <!-- Right Column: Solid Left-Border Pull-Quotes (42%) -->
+      <!-- Right Column: Solid Left-Border Pull-Quotes (38%) in CBa Teal -->
       <div class="col-quotes">
         <div class="quote-card">
           <p class="quote-text">
-            “What I measure is the quality of reasoning. We spend less time gathering raw numbers and more time validating the financial truth of the business.”
+            “The moment we bridged our 23rd payroll cutoff directly into our SAP GL accruals, our month-end close dropped from six days to four hours. The numbers were audit-ready on Day 1.”
           </p>
-          <div class="quote-author">Director of Financial Operations</div>
-          <div class="quote-affiliation">Enterprise Advisory Practice</div>
+          <div class="quote-author">Corporate Controller</div>
+          <div class="quote-affiliation">European Manufacturing Group (AEX)</div>
         </div>
 
         <div class="quote-card">
           <p class="quote-text">
-            “Previously, on a diagnostic due at 5pm, we were typing until 4:30. Now the first draft is ready at 11am. We have three clear hours to interrogate edge cases and have a high-impact strategy call with the CFO.”
+            “CBa Consult gave us what Big Four advisory couldn't: 100% conflict-free pre-assurance and real-time reconciliation without putting our statutory audit independence at risk.”
           </p>
-          <div class="quote-author">Managing Partner</div>
-          <div class="quote-affiliation">Corporate Strategy Boutique</div>
+          <div class="quote-author">Chief Financial Officer</div>
+          <div class="quote-affiliation">Mid-Market Technology Enterprise</div>
         </div>
 
         <div class="quote-card">
           <p class="quote-text">
-            “Efficiency for the work we do is a given baseline. The only thing that drives our client retention is effectiveness and fiduciary impact.”
+            “Having objective, in-tenant rate reconciliation meant our Works Council approved the new remuneration grids in one session under WOR Art. 27.”
           </p>
-          <div class="quote-author">Lead Partner</div>
-          <div class="quote-affiliation">Corporate Governance Group</div>
+          <div class="quote-author">VP Human Resources</div>
+          <div class="quote-affiliation">Dutch Logistics Operator</div>
         </div>
       </div>
     </div>
@@ -597,7 +636,7 @@
     <div class="implication-card">
       <div class="implication-header">I M P L I C A T I O N</div>
       <div class="implication-content">
-        Clients value velocity and depth. AI provides the velocity, which frees the senior practitioner’s mind to deliver superior fiduciary discernment.
+        Real-time finance is not a software buy; it is an accounting and cut-off discipline that locks financial truth before external statutory auditors begin their testing.
       </div>
     </div>
 
@@ -612,45 +651,46 @@
        ============================================================= -->
   <div class="sheet sheet-dark">
     <div class="cover-header">
-      <div class="brand-badge">CBa Consult</div>
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-category-eyebrow">Fiduciary Governance Standard</div>
     </div>
 
     <div style="margin-top: 15mm; margin-bottom: 20mm;">
-      <div style="font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: #00e5b7; font-weight: 700; margin-bottom: 8px;">
-        CONCLUSION
+      <div style="font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: var(--cba-mint-bright); font-weight: 700; margin-bottom: 8px;">
+        THE FIDUCIARY CONCLUSION
       </div>
-      <h2 style="font-family: var(--font-serif); font-size: 30pt; font-weight: 400; color: #ffffff; line-height: 1.15; margin-bottom: 15px;">
-        Build something worth amplifying.
+      <h2 style="font-family: var(--font-serif); font-size: 28pt; font-weight: 400; color: #ffffff; line-height: 1.15; margin-bottom: 12px;">
+        Bridging Operational Reality to Financial Truth.
       </h2>
-      <p style="font-family: var(--font-serif); font-size: 11pt; color: #d1d5db; line-height: 1.5; max-width: 150mm;">
-        Expertise is not the limiting factor in modern consulting—capacity and administrative drag are. AI agent orchestration is loosening the historical link between headcount and firm output.
+      <p style="font-family: var(--font-serif); font-size: 11pt; color: #cff4ee; line-height: 1.5; max-width: 155mm;">
+        Modern management consulting is not about slide generation or junior body-shopping. It is about independent discernment, conflict-free audit readiness, and governed execution.
       </p>
 
-      <!-- The Path Forward: 3 Numbered Steps -->
+      <!-- The Path Forward: 3 Numbered Steps in CBa Mint -->
       <div class="path-forward-block">
-        <div class="path-forward-title">The Path Forward for Lean Practice Leaders</div>
+        <div class="path-forward-title">The Path Forward for Fiduciary Leadership</div>
         
         <div class="step-row">
           <div class="step-num">01</div>
           <div>
-            <div class="step-title">Aim higher on client mandates.</div>
-            <div class="step-desc">Target complex diagnostic and governance audits previously reserved for 20-person teams. High-impact advisory wins market differentiation.</div>
+            <div class="step-title">Anchor on Financial Truth.</div>
+            <div class="step-desc">Move beyond operational anecdotes and disjointed spreadsheets by establishing verified, real-time sub-ledger to GL reconciliation.</div>
           </div>
         </div>
 
         <div class="step-row">
           <div class="step-num">02</div>
           <div>
-            <div class="step-title">Reinvest saved production time.</div>
-            <div class="step-desc">Be purposeful with liberated capacity. Channel hours into proprietary IP generation, client relationship depth, and robust risk control.</div>
+            <div class="step-title">Protect Fiduciary Independence.</div>
+            <div class="step-desc">Maintain zero statutory auditor conflicts under EU Reg 537/2014 &amp; Dutch Wta Art. 24b by utilizing independent pre-assurance implementation partners.</div>
           </div>
         </div>
 
         <div class="step-row">
           <div class="step-num">03</div>
           <div>
-            <div class="step-title">Institutionalize your firm’s know-how.</div>
-            <div class="step-desc">Convert every completed engagement into structured context, reusable playbooks, and verified prompt architectures that compound firm equity.</div>
+            <div class="step-title">Institutionalize Governed Knowledge.</div>
+            <div class="step-desc">Turn every completed diagnostic into reusable in-tenant context, verified prompt architectures, and enduring institutional capital that compounds firm equity.</div>
           </div>
         </div>
       </div>
