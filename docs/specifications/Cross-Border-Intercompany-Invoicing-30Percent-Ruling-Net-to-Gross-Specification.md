@@ -128,35 +128,62 @@ When expatriates transfer internationally under a guaranteed net contract, the h
 
 ```mermaid
 flowchart TD
-    NetTarget["Guaranteed Net Take-Home (EUR)"] --> Split{"Salary vs. WNT Cap (€233k)"}
-    
-    Split -->|Tier 1: Up to WNT Cap| T1["Taxable Base = 70% of Gross<br/>Tax-Free Base = 30% (Exempt)"]
-    Split -->|Tier 2: Excess over WNT| T2["Taxable Base = 100% of Gross<br/>Tax-Free Base = 0%"]
-    
-    T1 --> GrossUp1["Apply Top Bracket Rate (49.50%)<br/>Effective Rate = 70% × 49.50% = 34.65%<br/>Gross = Net ÷ (1 - 0.3465)"]
-    T2 --> GrossUp2["Apply Top Bracket Rate (49.50%)<br/>Gross = Net ÷ (1 - 0.4950)"]
-    
-    GrossUp1 --> Combined["Total Gross Taxable Wages in NL"]
-    GrossUp2 --> Combined
-    Combined --> AddOns["Add Employer Dutch Health Insurance (Zvw) +<br/>Home Social (A1) + Expat Fringe (Housing/Car)"]
-    AddOns --> TotalCoS["Total Loaded Cost of Sales (CoS)"]
+    subgraph Inputs["Expatriate Package Inputs in Foreign Currency"]
+        NetSal["Guaranteed Net Pay in Home Currency (e.g. USD, GBP, CHF)"]
+        FX["Dynamic Monthly Exchange Rate (ECB / Belastingdienst FX_m)"]
+        Benefits["Fringe Benefits: Housing, Car, Relocation in EUR"]
+        HypoTax["Hypothetical Home Country Tax (in Foreign Currency)"]
+    end
+
+    subgraph Conversion["Multi-Currency Conversion & Layer 2/7 Gross-Up"]
+        TargetEUR["Converted Monthly Net in EUR = (NetSal - HypoTax) × FX_m"]
+        Split{"WNT / Balkenende Cap Check (€233k EUR)"}
+        GrossTier1["Tier 1 (< WNT): 30% Ruling Discounted Rate (34.65%)\nGross = Net_EUR ÷ 0.6535"]
+        GrossTier2["Tier 2 (> WNT): Full Marginal Rate (49.50%)\nGross = Net_excess ÷ 0.5050"]
+    end
+
+    subgraph MonthlyBilling["Monthly Operational Engine & Intercompany Invoicing"]
+        MonthlyCoS["Burdened Monthly Labor Cost of Sales in EUR"]
+        IC_Invoice["Issue Compliant Intercompany Invoice (Cost Plus 5%–10%)\nConverted at Settlement FX"]
+        Prov_Tax["Remit Immediate Statutory Tax Liabilities to Belastingdienst"]
+    end
+
+    subgraph YearEndRecon["End of Year Multi-Currency & Tax Reconciliation"]
+        AnnualFX["Reconcile 12 Monthly FX_m vs. Final Annual Belastingdienst FX"]
+        FinalTax["Final Dutch Personal Tax Return (Aangifte IB) Assessed"]
+        TrueUp["Calculate FX Variance + Expat Equalization Settlement"]
+        IC_Memo["Issue Adjusting Intercompany Debit/Credit Memo"]
+        TieOut["Tie Out FIN-CC-10 to €0.00 Absorption Variance"]
+    end
+
+    Inputs --> Conversion
+    Conversion --> MonthlyBilling
+    MonthlyBilling --> YearEndRecon
 ```
 
-### 4.1 The Dual-Tier Net-to-Gross Formula with 30% Ruling
-Let $W_{\text{net}}$ be the guaranteed net salary, $WNT$ be the statutory cap threshold, and $T_m$ be the Dutch marginal Box 1 tax rate (49.50%).
+### 4.1 Multi-Currency Net Pay & Dynamic Monthly Exchange Rates ($FX_m$)
+In cross-border executive secondments and specialist transfers, employment contracts frequently guarantee net compensation in the employee's **Origin/Home Currency** (e.g., USD, GBP, CHF):
+- Let $W_{\text{net}}^{(\text{currency})}$ be the contractual net pay in foreign currency.
+- Dutch wage withholding tax (*loonheffing*), social premiums, and statutory reporting to the *Belastingdienst* must be computed and declared in **EUR (€)**.
+- Each month $m$, the rate engine ingests the **official European Central Bank (ECB) monthly reference rate** or the **Dutch Ministry of Finance published monthly exchange rate ($FX_m$)**:
+  $$W_{\text{net}, m}^{(\text{EUR})} = W_{\text{net}}^{(\text{currency})} \times FX_m$$
+- **The FX Volatility Effect:** Because exchange rates fluctuate each month, the EUR base requiring tax gross-up varies monthly, directly impacting monthly Cost of Sales even when foreign currency compensation is fixed.
 
-1. **For Salary Under the WNT Ceiling ($W_{\text{gross}} \le WNT$):**
+### 4.2 The Dual-Tier Net-to-Gross Formula with 30% Ruling & Currency Conversion
+Let $W_{\text{net}, m}^{(\text{EUR})}$ be the converted net salary in EUR for month $m$, $WNT$ be the statutory annual ceiling threshold, and $T_m$ be the Dutch marginal Box 1 tax rate (49.50%).
+
+1. **For Cumulative Salary Under the WNT Ceiling ($\sum W_{\text{gross}, m}^{(\text{EUR})} \le WNT$):**
    The effective tax rate on gross is discounted by the 30% ruling ($1 - 0.30 = 0.70$):
    $$T_{\text{effective}} = 0.70 \times T_m = 0.70 \times 0.4950 = 34.65\%$$
-   $$\text{Gross Wage}_{\text{Tier 1}} = \frac{W_{\text{net}}}{1 - T_{\text{effective}}} = \frac{W_{\text{net}}}{1 - 0.3465} = \frac{W_{\text{net}}}{0.6535}$$
+   $$\text{Gross Wage}_{m, \text{Tier 1}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{1 - T_{\text{effective}}} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{0.6535}$$
 
-2. **For Salary Exceeding the WNT Ceiling ($W_{\text{gross}} > WNT$):**
+2. **For Salary Exceeding the WNT Ceiling ($\sum W_{\text{gross}, m}^{(\text{EUR})} > WNT$):**
    The portion above the WNT cap receives zero 30% relief and gross-ups at the full marginal rate:
-   $$\text{Gross Wage}_{\text{Tier 2}} = \frac{W_{\text{net}}^{\text{excess}}}{1 - T_m} = \frac{W_{\text{net}}^{\text{excess}}}{1 - 0.4950} = \frac{W_{\text{net}}^{\text{excess}}}{0.5050}$$
+   $$\text{Gross Wage}_{m, \text{Tier 2}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{\text{excess}, (\text{EUR})}}{1 - T_m} = \frac{W_{\text{net}, m}^{\text{excess}, (\text{EUR})}}{0.5050}$$
 
-3. **Total Employer Labor Cost (Cost of Sales):**
-   $$\text{CoS}_{\text{labor}} = \text{Gross Wage} + \text{Dutch Employer Zvw} + \text{Origin Social Security (A1)} + \text{Expat Allowances}$$
-   This loaded cost is divided by the standard **1,500 net annual billable hours** to establish the true **Standard All-In Hourly Rate ($C_{\text{all-in}}$)** in Layer 7 of the waterfall.
+3. **Total Employer Labor Cost in EUR (Cost of Sales):**
+   $$\text{CoS}_{\text{labor}, m}^{(\text{EUR})} = \text{Gross Wage}_m^{(\text{EUR})} + \text{Dutch Employer Zvw} + \text{Origin Social Security (A1)} + \text{Expat Allowances}_m$$
+   Dividing by the monthly capacity benchmark (**125.0 net billable hours/month**) yields the dynamic **Standard All-In Hourly Rate in EUR ($C_{\text{all-in}, m}$)**.
 
 ---
 
@@ -211,42 +238,36 @@ The CBa Consult platform embeds an automated interest calculation schedule:
 
 ## 7. End-of-Year Reconciliations & Absorption Variance Tie-Out (`FIN-CC-10`)
 
-At year-end, multinational groups face the "tax true-up cliff." The CBa Consult architecture replaces this annual crisis with a continuous, closed-loop reconciliation:
+At year-end, multinational groups face a dual true-up challenge: **Tax Equalization Variance** and **Foreign Exchange (FX) Rate Volatility**. The CBa Consult architecture replaces the traditional year-end chaos with an automated, closed-loop reconciliation:
 
 ```mermaid
 flowchart TD
-    subgraph YearEnd["End of Year Reconciliation Process"]
-        Y1["Final Host & Origin Tax Returns Prepared"]
-        Y2["Calculate Actual Tax Equalization Settlement"]
-        Y3["Compare Actual Taxes vs. 12 Monthly Provisional Accruals"]
-        Y4["Finalize 30% Ruling Capping & Wage Thresholds"]
-        Y5["Calculate Final Intercompany True-Up Adjustment"]
-    end
-
-    subgraph Execution["Automated General Ledger Tie-Out"]
-        E1["Post Adjusting Intercompany Debit/Credit Memo"]
-        E2["Tie Out FIN-CC-10 Control Sheet to €0.00 Variance"]
-        E3["Generate Contemporaneous ICA Amendment & Defense Pack"]
-        E4["Lock IFRS 18 Operating Profit & Tax Disclosures"]
-    end
-
-    YearEnd --> Execution
+    Y1["Final Dutch Personal Tax Return (Aangifte IB) Filed"] --> Y2["Compare Actual Tax vs. 12 Monthly Provisional Gross-Ups"]
+    Y2 --> Y3["Calculate Expat Equalization Settlement & 30% Cap True-Up"]
+    Y3 --> Y4["Reconcile Monthly FX_m Conversions vs. Final Tax Year FX"]
+    Y4 --> Y5["Issue Adjusting Intercompany Credit/Debit Memo"]
+    Y5 --> Y6["Tie Out FIN-CC-10: Labor Absorbed - Payroll Disbursed ≡ €0.00"]
+    Y6 --> Y7["Preserve OECD Pillar Two ETR & CbCR Safe Harbours"]
 ```
 
-### 7.1 The End-of-Year Tax Settlement Statement
-For each expatriate, the engine compiles a comprehensive **Year-End Net-Gross Reconciliation Statement**:
-1. **Total Cash Compensation Delivered:** Base salary + allowances + bonuses.
-2. **Total Actual Host Taxes Paid:** Exact Dutch wage withholding tax and immediate statutory tax liabilities remitted.
-3. **Total Actual Origin Taxes Paid:** Foreign tax credits + residual home liabilities.
-4. **Hypo-Tax Deductions Recovered:** Actual theoretical tax withheld from employee.
-5. **Net Employer Settlement:** Employer net cost difference (payable to or recoverable from tax authorities or employee).
+### 7.1 The End-of-Year Multi-Currency Tax Settlement Statement
+For each expatriate, the engine compiles a comprehensive **Year-End Multi-Currency Reconciliation Statement**:
+1. **Contractual Foreign Net Pay Delivered:** $\sum_{m=1}^{12} W_{\text{net}, m}^{(\text{currency})}$ in original currency (e.g., USD, GBP, CHF).
+2. **Provisional Monthly Converted Net Pay:** $\sum_{m=1}^{12} (W_{\text{net}}^{(\text{currency})} \times FX_m)$ based on monthly ECB reference rates.
+3. **Statutory Annual Tax Conversion:** $W_{\text{net, annual}}^{(\text{currency})} \times \overline{FX}_{\text{Belastingdienst}}$ using the official annual average rate recognized by the Dutch tax administration.
+4. **Currency Variance Allocation ($\Delta FX$):**
+   $$\Delta FX = \sum_{m=1}^{12} \big( W_{\text{net}}^{(\text{currency})} \times FX_m \big) - \big( W_{\text{net, annual}}^{(\text{currency})} \times \overline{FX}_{\text{Belastingdienst}} \big)$$
+   Separates operational currency fluctuations from project labor absorption variances.
+5. **Total Actual Host Taxes Paid in NL:** Final Dutch personal income tax (*inkomstenbelasting*) liability assessed minus 12 monthly wage withholding tax (*loonheffing*) provisional payments.
+6. **30% Ruling Annual Recalibration:** Verification that actual taxable wages across all 12 months did not breach the statutory WNT ceiling (€233k+) or drop below the scarcity threshold.
+7. **Net Intercompany True-Up Credit/Debit Memo:** An adjusting invoice issued between origin and host entities reflecting the exact combined delta of ($\Delta \text{Tax} + \Delta FX + \text{Cost Plus Markup}$).
 
 ### 7.2 The `FIN-CC-10` €0.00 Absorption Variance Tie-Out
 In the General Ledger, direct labor absorbed on project work orders must tie out exactly against total payroll disbursements:
 
 $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursements} - \sum \big( H_{\text{actual}} \times C_{\text{standard}}^{\text{CoS}} \big) \equiv €0.00$$
 
-- Any variance generated by mid-year CLA indexations, bonus gross-ups, or 30% ruling adjustments is allocated proportionally across active work orders or expensed through a designated **CoS Absorption Variance Account**, ensuring that audited IFRS 18 Operating Profit reflects complete economic truth.
+- Any residual variance generated by FX exchange shifts, bonus gross-ups, or tax true-ups is cleared via the intercompany credit/debit memo and allocated to the designated **CoS Absorption Variance Account**, ensuring that audited IFRS 18 Operating Profit reflects complete economic truth.
 - **OECD Pillar Two Protection:** Because reconciliations occur monthly and tie out cleanly at year-end, the entity's recorded Effective Tax Rate (ETR) remains stable, fully preserving the **Transitional CbCR Safe Harbours** against punitive GloBE top-up taxes.
 
 ---
