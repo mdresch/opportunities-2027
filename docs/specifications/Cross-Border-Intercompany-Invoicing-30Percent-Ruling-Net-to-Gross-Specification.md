@@ -377,6 +377,62 @@ Multinational finance departments cannot expose live commercial proposals, proje
      $$\text{Variance}_{\text{FX}, m} = W_{\text{net}}^{(\text{currency})} \times (FX_m - FX_{\text{VCR}})$$
    - This variance is tracked in an automated **Currency Clearing Account**, preventing operational project managers from taking arbitrary margin hits caused by macroeconomic FX shifts.
 
+### 4.4 Consistent Employee Net Pay Delivery & Expense-Balancing Architecture (Cash Neutrality Model)
+
+In international secondments (e.g., London or US to Amsterdam), personal financial destabilization occurs when an employee's take-home pay fluctuates due to monthly exchange rate swings ($FX_m$), irregular expense reimbursements, or provisional tax withholdings. If an employee must front high-end Amsterdam rent (€4,800/mo) while maintaining an ongoing mortgage carry in London (£5,000/mo), cash flow imbalances quickly jeopardize assignment retention.
+
+The CBa Consult platform enforces an **Automated Cash Neutrality & Expense-Balancing Protocol**:
+
+```mermaid
+flowchart TD
+    subgraph Contract["1. Assignment Contract Guarantees"]
+        NetTarget["Fixed Guaranteed Net Payout\n(e.g. £8,000 GBP or $10,000 USD / month)"]
+        SplitRule["Split Payroll Instruction:\n• Home Portion: Bank Transfer in Home Currency (Mortgage)\n• Host Portion: Bank Transfer in EUR (Local Living)"]
+        HousingRule["Housing Expense Delivery:\n• Direct Corporate Lease Billing OR Fixed Advance"]
+    end
+
+    subgraph MonthlyExecution["2. Monthly Closed-Loop Cash Delivery"]
+        Disbursed["Employee Receives Exact Constant Cash Delivery\nZero Cash Out-of-Pocket Drag"]
+        BalanceCheck{"Expenses & Net Payout Balanced?"}
+        BalanceCheck -->|Yes| LivingStable["Personal Financial Stability Maintained"]
+    end
+
+    subgraph EngineAbsorption["3. Rate Engine & Employer Volatility Absorption"]
+        FX_Float["Absorb Monthly FX Fluctuation (FX_m vs. VCR)"]
+        Tax_Float["Calculate Dynamic Monthly Gross-Up (brutering)"]
+        ClearingAcct["Post Deltas to Employer Expat Clearing Account"]
+        IC_Invoice["Pass Burdened Costs to Intercompany Recharge Invoice"]
+    end
+
+    Contract --> MonthlyExecution
+    MonthlyExecution --> EngineAbsorption
+    EngineAbsorption --> YearEndTrueUp["4. Year-End Reconciliation (Settles Personal Delta Without Monthly Shock)"]
+```
+
+#### **1. The Principle of Guaranteed Monthly Cash Delivery:**
+- **Constant Net Payout:** The rate engine locks the monthly cash delivery to the employee:
+  $$\text{Disbursed Net Cash}_m \equiv \text{Contractual Target Net}$$
+- **Split-Payroll Automation:** The engine automates dual-currency bank disbursement instructions:
+  - *Home Currency Tranche:* Sent directly to the employee's home bank account to service existing home commitments (London mortgage, US student loans, home savings).
+  - *EUR Tranche:* Converted at the monthly spot rate ($FX_m$) and deposited into the employee's Dutch bank account for local living expenses.
+
+#### **2. Expense Neutrality & Housing Cash-Flow Balancing:**
+To ensure living expenses and net pay remain in perpetual equilibrium:
+- **Corporate Lease Direct Billing (Preferred):** The Dutch host entity holds the corporate lease or executes direct billing with the Amsterdam landlord. Housing costs never touch the employee's personal bank account, eliminating out-of-pocket cash fronting.
+- **Fixed Housing Allowance Advance (Alternative):** Where direct corporate billing is prohibited by local lease covenants, the engine generates an automated, tax-free **Monthly Housing Advance** on the 23rd payroll run matched exactly to the substantiated lease schedule.
+
+#### **3. The "Floating Gross" Volatility Buffer:**
+Under CBa Consult's model, the employer's payroll engine acts as an economic shock absorber:
+- The employee's net take-home is **100% insulated** from monthly FX movements, progressive tax bracket creep, and provisional shadow tax withholdings.
+- All floating liabilities—including the progressive gross-up (*gebruteerde loonheffing* up to 49.50%), social security contributions, and monthly FX deltas—are absorbed inside the **Employer's Payroll Clearing Account** and billed to the host entity via the monthly intercompany recharge invoice.
+
+#### **4. The Personal Settlement Clearing Account:**
+- Throughout the 12-month assignment year, the engine maintains an individual **Personal Expat Settlement Clearing Ledger** tracking:
+  1. Guaranteed net compensation vs. total cash disbursed.
+  2. Actual substantiated ET housing/utility invoices vs. advances paid.
+  3. Monthly hypothetical home tax (Hypo-Tax) deductions vs. host tax remittances.
+- Any residual delta (e.g., minor personal utility usage vs. business ET housing, or final tax equalization adjustments) is settled in a structured **Single-Tranche Year-End Settlement**, ensuring the employee's monthly disposable income never experiences unexpected cliffs or cash shortfalls during project delivery.
+
 ---
 
 ## 5. Compliant Intercompany Invoicing Architecture
