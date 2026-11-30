@@ -61,7 +61,7 @@ sequenceDiagram
     Host->>Employee: Exercises Direction, Control & Receives Economic Value
     Home->>Host: Issues Monthly Intercompany Recharge Invoice (Cost Plus 5%–10% + Net-Gross Tax)
     Host->>Home: Settles Intercompany Invoice (or records in Intercompany Current Account with Approved Interest)
-    Host->>TaxAuth: Submits Monthly Shadow Payroll & Withholds Host Wage Tax (incl. 30% Ruling)
+    Host->>TaxAuth: Remits Immediate Monthly Tax Liabilities & Withholds Dutch Wage Tax (incl. 30% Ruling)
     Host->>TaxAuth: Reports Real-Time Cross-Border E-Invoice under EU ViDA
 ```
 
@@ -90,7 +90,7 @@ flowchart TD
    - However, under **Article 15(2)(c)** and the **OECD Commentary on Article 15 (paragraphs 8.1–8.28)**, the exemption is disallowed if the remuneration is *borne by a permanent establishment or resident entity in the host state*.
 2. **The Economic Employer Doctrine in the Netherlands:**
    - The Dutch Supreme Court (*Hoge Raad*) and the Dutch Ministry of Finance apply the **Economic Employer test**: if the Dutch host entity gives instructions, bears the commercial risk of the work, and the labor costs are recharged (or ought to be recharged under transfer pricing rules) to the Netherlands, the Dutch entity is the employer for tax treaty purposes.
-   - Consequently, **Dutch wage withholding tax (*loonheffing*) is triggered from Day 1**, requiring an immediate host-country shadow payroll and intercompany recharge mechanism.
+   - Consequently, **Dutch wage withholding tax (*loonheffing*) is triggered from Day 1**, creating **immediate statutory tax liabilities in the Netherlands** and requiring a contemporaneous intercompany recharge mechanism.
 3. **Social Security & A1 / Certificate of Coverage:**
    - Under **EU Regulation 883/2004 (Article 12)** for intra-EU transfers, or bilateral totalization agreements (e.g., US-Netherlands, UK-Netherlands):
    - If an **A1 Certificate of Coverage** is obtained prior to transfer, the employee remains covered under origin country social security for up to 24 months.
@@ -236,7 +236,7 @@ flowchart TD
 ### 7.1 The End-of-Year Tax Settlement Statement
 For each expatriate, the engine compiles a comprehensive **Year-End Net-Gross Reconciliation Statement**:
 1. **Total Cash Compensation Delivered:** Base salary + allowances + bonuses.
-2. **Total Actual Host Taxes Paid:** Exact host wage tax + shadow payroll withholdings.
+2. **Total Actual Host Taxes Paid:** Exact Dutch wage withholding tax and immediate statutory tax liabilities remitted.
 3. **Total Actual Origin Taxes Paid:** Foreign tax credits + residual home liabilities.
 4. **Hypo-Tax Deductions Recovered:** Actual theoretical tax withheld from employee.
 5. **Net Employer Settlement:** Employer net cost difference (payable to or recoverable from tax authorities or employee).
@@ -255,7 +255,7 @@ $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursem
 
 | Sub-Module | Operational Capability | Governing Regulation / IP |
 | :--- | :--- | :--- |
-| **8.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, shadow payroll gross-up, A1 social security tracking. | OECD Art. 15 · EU Reg 883/2004 · Menno Drescher 2005–2006 IP |
+| **8.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1 social security tracking. | OECD Art. 15 · EU Reg 883/2004 · Menno Drescher 2005–2006 IP |
 | **8.2 30% Ruling Engine** | Automated WNT/Balkenende cap enforcement, 30/20/10% step-down schedules, minimum salary scarcity floor. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) |
 | **8.3 Net-to-Gross Equalization** | Progressive iterative gross-up modeling (up to 49.50%), Hypo-tax tracking, loaded expat CoS rate calculation. | International Tax Equalization Standard · Box 1 Wage Withholding |
 | **8.4 Intercompany Invoicing** | Automated Cost Plus 5%–10% recharge invoicing, EN 16931 / Peppol digital e-invoicing, Reverse Charge VAT. | OECD BEPS Action 10 · EU ViDA Directive |
