@@ -120,6 +120,46 @@ To successfully secure and operationalize the 30% ruling in the host country:
      - Months 41–60: 10% tax-free allowance (or statutory fixed rate e.g., 27% under adopted Tax Plan revisions).
    - The engine automatically shifts the tax-free percentage on the exact monthly anniversary, recalculating gross-up obligations without manual intervention.
 
+### 3.2 Impact on the All-In Hourly Cost of Sales ($C_{\text{all-in}}$)
+The engine evaluates the contractual contract structure to calibrate the true Cost of Sales:
+- **Gross Contract with 30% Ruling:** The tax-free allowance increases the employee's net take-home; the employer's direct wage disbursement remains constant, but statutory social security ceilings (*maximum premieloon*) and pension accrual bases are optimized.
+- **Guaranteed Net Contract (Tax Equalized):** The 30% ruling directly reduces the employer's tax gross-up burden, lowering the loaded hourly cost of sales ($C_{\text{all-in}}$). If the ruling expires or is revoked, the engine dynamically adjusts $C_{\text{all-in}}$ upward by 18%–25%, recalculating project tender breakevens immediately.
+
+### 3.3 The Breakeven Boundary: 30% Ruling vs. Invoiced Actual Extraterritorial Costs
+Under the Dutch Wage Tax Act (*Wet op de loonbelasting 1964* Art. 31a(2)(e)), employers and transferring employees have an annual statutory choice between:
+- **Option A (Deemed 30% Ruling Allowance):** Fixed tax-free percentage without receipt substantiation, capped at $30\% \times \text{WNT Cap} = €69,900$ (or $27\% \times €233,000 = €62,910$).
+- **Option B (Reimbursement of Invoiced Actual ET Costs):** Reimbursing 100% of actual, substantiated extraterritorial expenses (housing differential, international school fees, relocation, storage, language training) based on verified third-party invoices.
+
+```mermaid
+flowchart TD
+    Transfer["Inbound Expat Transfer to Netherlands"] --> CompData["Ingest Contract Terms: Gross Salary & Estimated ET Costs"]
+    CompData --> Calc30["Calculate 30% Ruling Cap:\nAllowance_30 = min(30% × Gross, 30% × WNT_Cap)\nMax Ceiling = €69,900 / year"]
+    CompData --> SumActual["Sum Invoiced Actual ET Costs:\nActual_ET = Housing + Schooling + Relocation + Visas"]
+    
+    Calc30 & SumActual --> Compare{"Is Invoiced Actual ET > Allowance_30?"}
+    
+    Compare -->|No: Actual < 30% Cap| OptionA["Apply Option A: 30% Ruling\n• Zero receipt audit burden\n• Higher tax-free allowance than actual costs\n• Optimal for Specialists (€80k–€180k)"]
+    
+    Compare -->|Yes: Actual > 30% Cap| OptionB["Apply Option B: Invoiced Actual Costs\n• Reimburses 100% of proven ET costs\n• Overcomes €69,900 WNT Cap limitation\n• Lowers Net-to-Gross Tax Burden\n• Optimal for High-Cost Executives (€200k+)"]
+    
+    OptionA --> Invoicing["Generate Compliant Intercompany Invoicing Structure"]
+    OptionB --> Invoicing
+```
+
+#### **The Mathematical Breakeven Equation:**
+$$\text{Breakeven Point: } \text{Invoiced Actual ET Costs} \equiv \min\Big(30\% \times W_{\text{gross}}, \, 30\% \times \text{WNT Cap}\Big)$$
+
+| Expatriate Transfer Profile | Gross Base Salary | 30% Ruling Allowance (Option A) | Invoiced Actual ET Costs (Option B) | Breakeven Variance ($\Delta$) | Recommended Statutory Choice | Cost of Sales Impact |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Profile 1: Senior Specialist** | €120,000 / yr | **€36,000** ($30\% \times €120\text{k}$) | €24,000 (Rent €2k/mo) | +€12,000 in favor of 30% | **Option A (30% Ruling)** | Deemed allowance exceeds actual costs by €12k; zero receipt compliance risk. |
+| **Profile 2: Principal Architect** | €180,000 / yr | **€54,000** ($30\% \times €180\text{k}$) | €52,000 (Rent €3k/mo + Relo) | +€2,000 in favor of 30% | **Option A (30% Ruling)** | Near breakeven boundary; Option A preferred to eliminate administrative audit overhead. |
+| **Profile 3: Practice Executive** *(With Family & Schooling)* | €250,000 / yr | **€69,900** *(Capped at WNT €233k)* | **€115,000** *(Rent €4.5k + School €50k + Relo €11k)* | **+€45,100 in favor of Actual** | **Option B (Invoiced Actual Costs)** | **Crucial Crossover:** Claiming actual costs saves the firm **€22,324.50/yr in tax gross-up** ($49.50\% \times €45,100$). |
+
+#### **Intercompany Invoicing & Markup Rules for Pass-Through ET Costs:**
+Under OECD BEPS Action 10 and international transfer pricing guidelines:
+1. **Direct Labor Base:** Recharged at burdened cost plus **Cost Plus 5%–10% markup**.
+2. **Invoiced Actual ET Costs (Option B Pass-Throughs):** Third-party costs (housing lease payments, international school tuition paid directly to schools, international moving invoices) are treated as **disbursements / pass-through expenses** and recharged at **Cost (0% markup)** or with an administrative handling fee ($\le 2\%$), preventing cross-border profit-shifting challenges by the Dutch *Belastingdienst*.
+
 ---
 
 ## 4. Net-to-Gross Taxation & Equalization Mathematical Engine
