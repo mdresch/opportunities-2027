@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBa Consult | Executive Report Template — The Amplified Advisory Standard</title>
+<style>
+  /* =====================================================================
+     CBa Consult Executive Design System
+     Modeled after Harvey / TITANS "The Amplified Firm" Design Standard
+     ===================================================================== */
+  
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap');
+
+  :root {
+    /* Color Tokens */
+    --color-abyss: #041010;
+    --color-dark-teal: #082020;
+    --color-cosmic-glow: #0a3230;
+    --color-text-dark: #111827;
+    --color-text-muted: #4b5563;
+    --color-text-light: #f3f4f6;
+    --color-border-subtle: #e5e7eb;
+    --color-bg-page: #ffffff;
+    --color-bg-offwhite: #fafafa;
+    
+    /* Pillar Accents */
+    --pillar-1-fill: #d1f2e7;
+    --pillar-1-accent: #00a887;
+    --pillar-2-fill: #c7f1f0;
+    --pillar-2-accent: #009698;
+    --pillar-3-fill: #c4e8f8;
+    --pillar-3-accent: #0284c7;
+    --pillar-4-fill: #d6e3f8;
+    --pillar-4-accent: #2563eb;
+    
+    /* Typography */
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    background-color: #eceff1;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    font-size: 10pt;
+  }
+
+  /* Document Sheet / Page Wrapper */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    margin: 20px auto;
+    background: var(--color-bg-page);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media print {
+    body { background: transparent; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      height: 297mm;
+      min-height: 297mm;
+    }
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE D: The Dark Cosmic Cover & Bookend Inversion
+     ------------------------------------------------------------- */
+  .sheet-dark {
+    background: radial-gradient(circle at 80% 20%, #0d3835 0%, #051616 50%, #020909 100%);
+    color: var(--color-text-light);
+    padding: 24mm 22mm;
+    justify-content: space-between;
+  }
+
+  /* Cosmic Background Orbital Lines */
+  .orbital-rings {
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 650px;
+    height: 650px;
+    pointer-events: none;
+  }
+
+  .orbital-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 200, 160, 0.15);
+  }
+
+  .ring-1 { width: 350px; height: 350px; top: 150px; right: 150px; }
+  .ring-2 { width: 500px; height: 500px; top: 75px; right: 75px; border-color: rgba(0, 200, 160, 0.22); }
+  .ring-3 { width: 650px; height: 650px; top: 0; right: 0; border-color: rgba(0, 200, 160, 0.1); }
+
+  .brand-badge {
+    display: inline-block;
+    border: 1.5px solid #ffffff;
+    padding: 6px 14px;
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+  }
+
+  .cover-header {
+    z-index: 2;
+  }
+
+  .cover-hero {
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 25mm;
+  }
+
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 42pt;
+    font-weight: 400;
+    line-height: 1.08;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .cover-rule {
+    width: 45px;
+    height: 2px;
+    background-color: var(--pillar-1-accent);
+    margin-bottom: 18px;
+  }
+
+  .cover-subtitle {
+    font-family: var(--font-serif);
+    font-size: 15pt;
+    font-style: italic;
+    color: #d1d5db;
+    max-width: 140mm;
+    line-height: 1.4;
+  }
+
+  .cover-footer {
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+
+  /* -------------------------------------------------------------
+     Inner Content Pages (Light Editorial Theme)
+     ------------------------------------------------------------- */
+  .sheet-inner {
+    padding: 18mm 22mm 15mm;
+    background: #ffffff;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12mm;
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding-bottom: 6px;
+  }
+
+  .page-meta-tag {
+    font-size: 7.5pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .page-corner-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .page-title-block {
+    margin-bottom: 8mm;
+  }
+
+  .pillar-tag {
+    font-size: 8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pillar-1-accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .page-main-heading {
+    font-family: var(--font-serif);
+    font-size: 26pt;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--color-text-dark);
+    letter-spacing: -0.3px;
+  }
+
+  .page-subheading {
+    font-family: var(--font-serif);
+    font-size: 11.5pt;
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE A: Asymmetric Two-Column Rhythm (58% / 42%)
+     ------------------------------------------------------------- */
+  .two-column-layout {
+    display: grid;
+    grid-template-columns: 58% 38%;
+    gap: 4%;
+    flex: 1;
+    margin-bottom: 6mm;
+  }
+
+  .col-analysis {
+    font-size: 9pt;
+    line-height: 1.62;
+    color: #27272a;
+  }
+
+  .col-analysis h3 {
+    font-family: var(--font-serif);
+    font-size: 13pt;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #09090b;
+  }
+
+  .col-analysis p {
+    margin-bottom: 12px;
+  }
+
+  .col-quotes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .quote-card {
+    border-left: 3px solid var(--pillar-1-accent);
+    padding-left: 14px;
+    margin-bottom: 6px;
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: 9.8pt;
+    line-height: 1.45;
+    color: #1f2937;
+    margin-bottom: 6px;
+  }
+
+  .quote-author {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #111827;
+  }
+
+  .quote-affiliation {
+    font-size: 7.5pt;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE C: Full-Width Bottom Implication Card
+     ------------------------------------------------------------- */
+  .implication-card {
+    background-color: #f0fdf9;
+    border: 1px solid #ccfbf1;
+    border-radius: 2px;
+    padding: 12px 18px;
+    margin-top: auto;
+  }
+
+  .implication-header {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--pillar-1-accent);
+    margin-bottom: 4px;
+  }
+
+  .implication-content {
+    font-family: var(--font-serif);
+    font-size: 9.8pt;
+    font-style: italic;
+    color: #134e4a;
+    line-height: 1.45;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    margin-top: 10px;
+    border-top: 1px solid var(--color-border-subtle);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #9ca3af;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE B: Radial Framework Wheel (Page 2)
+     ------------------------------------------------------------- */
+  .framework-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    margin: auto 0;
+  }
+
+  .radial-svg {
+    width: 175mm;
+    height: 175mm;
+  }
+
+  /* -------------------------------------------------------------
+     Conclusion & The Path Forward (Page 4 / Sheet 4)
+     ------------------------------------------------------------- */
+  .path-forward-block {
+    margin-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+  }
+
+  .path-forward-title {
+    font-size: 8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #00e5b7;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .step-row {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .step-num {
+    font-family: var(--font-serif);
+    font-size: 20pt;
+    color: #00e5b7;
+    line-height: 1;
+  }
+
+  .step-title {
+    font-family: var(--font-serif);
+    font-size: 13pt;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 8.5pt;
+    color: #9ca3af;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+  <!-- =============================================================
+       PAGE 1: COVER (DESIGN SIGNATURE D: Dark Cosmic Inversion)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <!-- Cosmic Rings Vector Elements -->
+    <div class="orbital-rings">
+      <div class="orbital-ring ring-1"></div>
+      <div class="orbital-ring ring-2"></div>
+      <div class="orbital-ring ring-3"></div>
+    </div>
+
+    <!-- Top Brand Anchor -->
+    <div class="cover-header">
+      <div class="brand-badge">CBa Consult</div>
+    </div>
+
+    <!-- Hero Title & Subtitle -->
+    <div class="cover-hero">
+      <h1 class="cover-title">The Amplified<br>Enterprise</h1>
+      <div class="cover-rule"></div>
+      <p class="cover-subtitle">
+        What AI agent orchestration, objective governance, and financial truth make possible for lean enterprise advisory.
+      </p>
+    </div>
+
+    <!-- Metadata Footer -->
+    <div class="cover-footer">
+      <span>CBa Consult Strategic Advisory</span>
+      <span>November 2026 / 2027 Executive Standard</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 2: THE FRAMEWORK WHEEL (DESIGN SIGNATURE B)
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">CBa Consult Framework Architecture</span>
+      <span class="page-meta-tag">Figure 1 · Executive Model</span>
+    </div>
+
+    <div class="page-title-block">
+      <h2 class="page-main-heading">The Amplified Operating Framework</h2>
+      <p class="page-subheading">Sixteen capabilities across four core pillars that compound institutional leverage.</p>
+    </div>
+
+    <div class="framework-container">
+      <!-- High-Fidelity SVG Radial Wheel Diagram -->
+      <svg class="radial-svg" viewBox="0 0 500 500">
+        <defs>
+          <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00a887" />
+            <stop offset="100%" stop-color="#042020" />
+          </radialGradient>
+        </defs>
+
+        <!-- Outer Boundary Environment Arc -->
+        <circle cx="250" cy="250" r="235" fill="none" stroke="#d1fae5" stroke-width="28" />
+        <circle cx="250" cy="250" r="248" fill="none" stroke="#e5e7eb" stroke-width="1" />
+        <circle cx="250" cy="250" r="221" fill="none" stroke="#e5e7eb" stroke-width="1" />
+
+        <!-- Outer Environment Labels -->
+        <path id="arc-top" d="M 90 120 A 235 235 0 0 1 410 120" fill="none" stroke="none" />
+        <text font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#065f46" letter-spacing="2">
+          <textPath href="#arc-top" startOffset="50%" text-anchor="middle">JUDGEMENT STAYS WITH THE FIDUCIARY · EVERY OUTPUT IS VERIFIED</textPath>
+        </text>
+
+        <path id="arc-bottom" d="M 410 380 A 235 235 0 0 1 90 380" fill="none" stroke="none" />
+        <text font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#065f46" letter-spacing="2">
+          <textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">LEADERS LEAD BY EXAMPLE · IN-TENANT ZERO-DUMP PRIVACY</textPath>
+        </text>
+
+        <!-- Quadrant 1: Sharper Work (Top-Left) -->
+        <path d="M 250 250 L 110 110 A 198 198 0 0 1 250 52 Z" fill="#d1f2e7" stroke="#ffffff" stroke-width="2" />
+        <text x="185" y="145" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006652" text-anchor="middle">Sharper</text>
+        <text x="185" y="158" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006652" text-anchor="middle">Work</text>
+
+        <!-- Quadrant 2: Greater Capacity (Top-Right) -->
+        <path d="M 250 250 L 250 52 A 198 198 0 0 1 390 110 Z" fill="#c7f1f0" stroke="#ffffff" stroke-width="2" />
+        <text x="315" y="145" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006062" text-anchor="middle">Greater</text>
+        <text x="315" y="158" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#006062" text-anchor="middle">Capacity</text>
+
+        <!-- Quadrant 3: Deeper Talent (Bottom-Right) -->
+        <path d="M 250 250 L 390 110 A 198 198 0 0 1 390 390 L 250 250 Z" fill="#c4e8f8" stroke="#ffffff" stroke-width="2" />
+        <text x="330" y="275" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#035380" text-anchor="middle">Deeper</text>
+        <text x="330" y="288" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#035380" text-anchor="middle">Talent</text>
+
+        <!-- Quadrant 4: Stronger Firm (Bottom-Left) -->
+        <path d="M 250 250 L 250 448 A 198 198 0 0 1 110 390 L 110 110 L 250 250 Z" fill="#d6e3f8" stroke="#ffffff" stroke-width="2" />
+        <text x="170" y="275" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">Stronger</text>
+        <text x="170" y="288" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">Firm</text>
+
+        <!-- Middle Ring Slices (The 16 Outcomes) -->
+        <circle cx="250" cy="250" r="160" fill="none" stroke="#ffffff" stroke-width="2" />
+        <circle cx="250" cy="250" r="110" fill="none" stroke="#ffffff" stroke-width="2" />
+
+        <!-- Central Hub -->
+        <circle cx="250" cy="250" r="62" fill="url(#hubGrad)" stroke="#ffffff" stroke-width="3" />
+        <text x="250" y="244" font-family="'Newsreader', Georgia, serif" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">The</text>
+        <text x="250" y="259" font-family="'Newsreader', Georgia, serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Amplified</text>
+        <text x="250" y="274" font-family="'Newsreader', Georgia, serif" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">Firm</text>
+      </svg>
+    </div>
+
+    <!-- Implication Anchor -->
+    <div class="implication-card">
+      <div class="implication-header">I M P L I C A T I O N</div>
+      <div class="implication-content">
+        Advisory firms do not scale by adding headcount; they scale by amplifying analytical capacity, institutionalizing firm know-how, and protecting partner judgement.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult · Management Consulting Architecture</span>
+      <span>Page 02</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 3: ASYMMETRIC TWO-COLUMN RHYTHM (DESIGN SIGNATURE A & C)
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">Pillar 01 · Sharper Work</span>
+      <div class="page-corner-indicator">
+        <!-- Corner Breadcrumb Mini Segment -->
+        <svg width="24" height="24" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#e5e7eb" />
+          <path d="M 20 20 L 5 5 A 18 18 0 0 1 20 2 Z" fill="#00a887" />
+        </svg>
+        <span class="page-meta-tag">Section 1.1–1.4</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">Pillar 01 · Sharper Work</div>
+      <h2 class="page-main-heading">Protecting Time for Judgement</h2>
+      <p class="page-subheading">Shifting senior hours from manual drafting to critical pressure-testing.</p>
+    </div>
+
+    <!-- The 58% / 42% Two-Column Asymmetric Grid -->
+    <div class="two-column-layout">
+      <!-- Left Column: Analytical Narrative (58%) -->
+      <div class="col-analysis">
+        <h3>1.1 Pressure-test every draft</h3>
+        <p>
+          Under traditional hourly billing, an hour spent hunting down spreadsheets or consolidating interview transcripts costs the same as an hour of strategic advice on the client’s core business model. To the client, they are not worth the same.
+        </p>
+        <p>
+          In lean boutique consultancies, junior leverage is limited. When junior resources are thin, senior practitioners often end up doing the operational consolidation themselves—squeezing high-value strategic judgement into whatever minutes remain at the end of the day.
+        </p>
+        <h3>1.2 The Judgement Pivot</h3>
+        <p>
+          Agentic workflows completely alter where advisory hours go. The first diagnostic synthesis takes minutes rather than days. As a result, senior advisory hours move entirely from <em>producing the synthesis</em> to <em>stress-testing and refining the conclusions</em>.
+        </p>
+        <p>
+          Clients don't pay consultants for hours spent typing; they pay for seasoned commercial perspective, independent audit readiness, and flawless risk navigation. When production friction collapses, quality compounds.
+        </p>
+      </div>
+
+      <!-- Right Column: Solid Left-Border Pull-Quotes (42%) -->
+      <div class="col-quotes">
+        <div class="quote-card">
+          <p class="quote-text">
+            “What I measure is the quality of reasoning. We spend less time gathering raw numbers and more time validating the financial truth of the business.”
+          </p>
+          <div class="quote-author">Director of Financial Operations</div>
+          <div class="quote-affiliation">Enterprise Advisory Practice</div>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">
+            “Previously, on a diagnostic due at 5pm, we were typing until 4:30. Now the first draft is ready at 11am. We have three clear hours to interrogate edge cases and have a high-impact strategy call with the CFO.”
+          </p>
+          <div class="quote-author">Managing Partner</div>
+          <div class="quote-affiliation">Corporate Strategy Boutique</div>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">
+            “Efficiency for the work we do is a given baseline. The only thing that drives our client retention is effectiveness and fiduciary impact.”
+          </p>
+          <div class="quote-author">Lead Partner</div>
+          <div class="quote-affiliation">Corporate Governance Group</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Signature C: Full-Width Bottom Implication Card -->
+    <div class="implication-card">
+      <div class="implication-header">I M P L I C A T I O N</div>
+      <div class="implication-content">
+        Clients value velocity and depth. AI provides the velocity, which frees the senior practitioner’s mind to deliver superior fiduciary discernment.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult · Practice Framework</span>
+      <span>Page 03</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 4: CONCLUSION (DESIGN SIGNATURE D: Dark Inversion Bookend)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="cover-header">
+      <div class="brand-badge">CBa Consult</div>
+    </div>
+
+    <div style="margin-top: 15mm; margin-bottom: 20mm;">
+      <div style="font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: #00e5b7; font-weight: 700; margin-bottom: 8px;">
+        CONCLUSION
+      </div>
+      <h2 style="font-family: var(--font-serif); font-size: 30pt; font-weight: 400; color: #ffffff; line-height: 1.15; margin-bottom: 15px;">
+        Build something worth amplifying.
+      </h2>
+      <p style="font-family: var(--font-serif); font-size: 11pt; color: #d1d5db; line-height: 1.5; max-width: 150mm;">
+        Expertise is not the limiting factor in modern consulting—capacity and administrative drag are. AI agent orchestration is loosening the historical link between headcount and firm output.
+      </p>
+
+      <!-- The Path Forward: 3 Numbered Steps -->
+      <div class="path-forward-block">
+        <div class="path-forward-title">The Path Forward for Lean Practice Leaders</div>
+        
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Aim higher on client mandates.</div>
+            <div class="step-desc">Target complex diagnostic and governance audits previously reserved for 20-person teams. High-impact advisory wins market differentiation.</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Reinvest saved production time.</div>
+            <div class="step-desc">Be purposeful with liberated capacity. Channel hours into proprietary IP generation, client relationship depth, and robust risk control.</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Institutionalize your firm’s know-how.</div>
+            <div class="step-desc">Convert every completed engagement into structured context, reusable playbooks, and verified prompt architectures that compound firm equity.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>cba-consult.com · confidential executive readout</span>
+      <span>2026–2027</span>
+    </div>
+  </div>
+
+</body>
+</html>
