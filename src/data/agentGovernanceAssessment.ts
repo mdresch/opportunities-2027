@@ -803,64 +803,260 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function ptc(cx: number, cy: number, r: number, deg: number): [number, number] {
+  const rad = (deg * Math.PI) / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function wedge(cx: number, cy: number, r_in: number, r_out: number, a0: number, a1: number): string {
+  const [p1x, p1y] = ptc(cx, cy, r_in, a0);
+  const [p2x, p2y] = ptc(cx, cy, r_out, a0);
+  const [p3x, p3y] = ptc(cx, cy, r_out, a1);
+  const [p4x, p4y] = ptc(cx, cy, r_in, a1);
+  const large = a1 - a0 > 180 ? 1 : 0;
+  return `M ${p1x.toFixed(2)} ${p1y.toFixed(2)} L ${p2x.toFixed(2)} ${p2y.toFixed(2)} A ${r_out} ${r_out} 0 ${large} 1 ${p3x.toFixed(2)} ${p3y.toFixed(2)} L ${p4x.toFixed(2)} ${p4y.toFixed(2)} A ${r_in} ${r_in} 0 ${large} 0 ${p1x.toFixed(2)} ${p1y.toFixed(2)} Z`;
+}
+
+const PILLAR_ANGLES: { id: number; a0: number; a1: number; isCrit: boolean }[] = [
+  { id: 1, a0: 270, a1: 315, isCrit: true },
+  { id: 2, a0: 315, a1: 360, isCrit: false },
+  { id: 3, a0: 0, a1: 45, isCrit: true },
+  { id: 4, a0: 45, a1: 90, isCrit: true },
+  { id: 5, a0: 90, a1: 135, isCrit: false },
+  { id: 6, a0: 135, a1: 180, isCrit: true },
+  { id: 7, a0: 180, a1: 225, isCrit: false },
+  { id: 8, a0: 225, a1: 270, isCrit: false },
+];
+
+export function build8PillarRadialWheelSvg(
+  pillarScores: { pillarId: number; average: number | null; title: string; shortName: string; auditCritical: boolean }[],
+  overallIndex: number,
+  maturityLabel: string
+): string {
+  const cx = 250;
+  const cy = 250;
+  const r_hub = 64;
+  const r_mid = 195;
+  const r_out = 228;
+
+  const scoreMap = new Map<number, number>();
+  pillarScores.forEach((p) => {
+    if (p.average !== null) scoreMap.set(p.pillarId, p.average);
+  });
+
+  const lines: string[] = [];
+  lines.push(`<svg viewBox="0 0 500 500" class="radial-framework-svg" xmlns="http://www.w3.org/2000/svg">`);
+  lines.push(`  <defs>`);
+  lines.push(`    <radialGradient id="wheelHubGrad" cx="50%" cy="50%" r="50%">`);
+  lines.push(`      <stop offset="0%" stop-color="#075d68" />`);
+  lines.push(`      <stop offset="100%" stop-color="#10253f" />`);
+  lines.push(`    </radialGradient>`);
+  lines.push(`    <filter id="wheelShadow" x="-10%" y="-10%" width="120%" height="120%">`);
+  lines.push(`      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.25"/>`);
+  lines.push(`    </filter>`);
+  lines.push(`  </defs>`);
+
+  // Outer ring boundary
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_out}" fill="#f2faf8" stroke="#dae3e9" stroke-width="1.2" />`);
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_mid}" fill="#ffffff" stroke="#dae3e9" stroke-width="1.2" />`);
+
+  // Outer boundary 4 governing environmental conditions
+  const envConditions = [
+    { text: 'Non-Human Identity & Entra Isolation', deg: 315 },
+    { text: 'Financial Segregation of Duties (SoD)', deg: 45 },
+    { text: 'Tamper-Evident Immutable Provenance', deg: 135 },
+    { text: 'FinOps Loop Breakers & Ceilings', deg: 225 },
+  ];
+  envConditions.forEach((cond) => {
+    const [tx, ty] = ptc(cx, cy, 212, cond.deg);
+    lines.push(`  <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#075d68" letter-spacing="0.3">${cond.text}</text>`);
+  });
+
+  // 8 Pillars
+  PILLAR_ANGLES.forEach(({ id, a0, a1, isCrit }) => {
+    const score = scoreMap.get(id) ?? 2.5;
+    let fill = '#0284c7';
+    let bg = '#e1f2fd';
+    if (score >= 3.8) {
+      fill = '#0c8b82';
+      bg = '#e4f8f4';
+    } else if (score >= 2.8) {
+      fill = '#009698';
+      bg = '#e1f5f6';
+    } else if (score < 2.0) {
+      fill = '#b91c1c';
+      bg = '#fef2f2';
+    }
+
+    const d_wedge = wedge(cx, cy, r_hub, r_mid, a0, a1);
+    lines.push(`  <path d="${d_wedge}" fill="${bg}" stroke="#ffffff" stroke-width="2" />`);
+
+    const r_score = r_hub + (r_mid - r_hub) * (Math.min(5.0, Math.max(0.6, score)) / 5.0);
+    const d_score = wedge(cx, cy, r_hub, r_score, a0, a1);
+    lines.push(`  <path d="${d_score}" fill="${fill}" opacity="0.32" stroke="none" />`);
+
+    const mid_a = (a0 + a1) / 2;
+    const [tx, ty] = ptc(cx, cy, 138, mid_a);
+    const critMark = isCrit ? '*' : '';
+    lines.push(`  <text x="${tx.toFixed(1)}" y="${(ty - 4).toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#10253f">P${id}${critMark}</text>`);
+    lines.push(`  <text x="${tx.toFixed(1)}" y="${(ty + 7).toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.8" font-weight="700" fill="${fill}">${score.toFixed(1)}</text>`);
+  });
+
+  // Center Hub
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_hub}" fill="url(#wheelHubGrad)" stroke="#ffffff" stroke-width="3" filter="url(#wheelShadow)" />`);
+  lines.push(`  <text x="${cx}" y="${cy - 17}" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="11" font-weight="600" fill="#64d4c4">CBa Consult</text>`);
+  lines.push(`  <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">${overallIndex.toFixed(2)}</text>`);
+  lines.push(`  <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.8" font-weight="700" letter-spacing="1" fill="#cff4ee">/ 5.00 INDEX</text>`);
+  lines.push(`  <text x="${cx}" y="${cy + 29}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.6" font-weight="700" letter-spacing="0.5" fill="#a7f3d0">${escapeHtml(maturityLabel.toUpperCase())}</text>`);
+
+  lines.push(`</svg>`);
+  return lines.join('\n');
+}
+
+export function buildMiniPillarRadialSvg(pillarId: number, score: number, isAuditCritical: boolean): string {
+  const cx = 22;
+  const cy = 22;
+  const r_hub = 8;
+  const r_out = 20;
+
+  const lines: string[] = [];
+  lines.push(`<svg viewBox="0 0 44 44" width="40" height="40" class="mini-radial-svg" xmlns="http://www.w3.org/2000/svg">`);
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_out}" fill="#f2faf8" stroke="#dae3e9" stroke-width="0.8" />`);
+
+  PILLAR_ANGLES.forEach(({ id, a0, a1 }) => {
+    if (id === pillarId) {
+      let fill = '#0284c7';
+      if (score >= 3.8) fill = '#0c8b82';
+      else if (score >= 2.8) fill = '#009698';
+      else if (score < 2.0) fill = '#b91c1c';
+      const w = wedge(cx, cy, r_hub, r_out, a0, a1);
+      lines.push(`  <path d="${w}" fill="${fill}" stroke="#ffffff" stroke-width="0.8" />`);
+    } else {
+      const w = wedge(cx, cy, r_hub, r_out, a0, a1);
+      lines.push(`  <path d="${w}" fill="#e8edf2" stroke="#ffffff" stroke-width="0.5" />`);
+    }
+  });
+
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_hub}" fill="#10253f" stroke="#ffffff" stroke-width="0.8" />`);
+  lines.push(`  <text x="${cx}" y="${cy + 2.4}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.2" font-weight="800" fill="#64d4c4">P${pillarId}</text>`);
+  lines.push(`</svg>`);
+  return lines.join('\n');
+}
+
 export function buildAgentGovernanceScorecardHtml(params: {
   organization: string;
   contactName: string;
+  email?: string;
   role: string;
   seatBand: string;
   platforms: string[];
+  mode?: AssessmentMode;
+  targetWindow?: string;
+  clientNotes?: string;
   result: AgentGovernanceResult;
   referenceId?: string;
 }): string {
-  const { organization, contactName, role, seatBand, platforms, result, referenceId } = params;
+  const {
+    organization,
+    contactName,
+    email = '',
+    role,
+    seatBand,
+    platforms,
+    mode = 'triage',
+    targetWindow = 'Q2 2027',
+    clientNotes = '',
+    result,
+    referenceId,
+  } = params;
+
   const orgLabel = escapeHtml(organization.trim() || 'Executive Self-Assessment');
-  const contactLabel = escapeHtml(
-    contactName.trim() ? `${contactName.trim()} (${role.trim() || 'Executive Sponsor'})` : role.trim() || 'Executive Sponsor'
-  );
+  const contactLabel = escapeHtml(contactName.trim() || 'Executive Sponsor');
+  const emailLabel = escapeHtml(email.trim() || 'Direct Briefing Dispatch');
+  const roleLabel = escapeHtml(role.trim() || 'CIO / CISO');
+  const windowLabel = escapeHtml(targetWindow.trim() || 'Q2 2027');
+  const notesLabel = escapeHtml(clientNotes.trim() || 'Standard Enterprise Digital Labor Governance Review');
+
   const dateStr = new Date().toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
 
-  const pillarRows = result.pillarScores
+  const modeBadge =
+    mode === 'full' || result.answeredQuestions > 10
+      ? 'FULL 40-CONTROL BENCHMARK'
+      : '5-MIN P0 RED-FLAG TRIAGE';
+
+  const overallIndex = result.hasDiagnosticInput ? result.weightedIndex : 2.5;
+  const maturityLabel = result.hasDiagnosticInput ? result.maturity.label : 'Emerging';
+  const maturityLevel = result.hasDiagnosticInput ? result.maturity.level : 2;
+
+  // Build the 8-pillar centerpiece radial SVG
+  const radialWheelSvg = build8PillarRadialWheelSvg(result.pillarScores, overallIndex, maturityLabel);
+
+  // Build pillar rows with mini-radial SVGs
+  const pillarCardsHtml = result.pillarScores
     .map((p) => {
-      const pct = p.average !== null ? Math.round((p.average / 5) * 100) : 0;
+      const score = p.average !== null ? p.average : 2.5;
       const scoreText = p.average !== null ? `${p.average.toFixed(2)} / 5.00` : 'Not scored';
-      return `<tr>
-        <td><b>${escapeHtml(p.title)}</b>${p.auditCritical ? ' <span class="pill">1.25× AUDIT-CRITICAL</span>' : ''}</td>
-        <td style="width:120px">
-          <div style="background:#e6eef2;height:7px;border-radius:3px;overflow:hidden;margin-top:3px">
-            <div style="background:${p.average !== null && p.average < 2.5 ? '#b91c1c' : '#0c8b82'};height:100%;width:${pct}%"></div>
+      const pct = p.average !== null ? Math.round((p.average / 5) * 100) : 50;
+      const miniSvg = buildMiniPillarRadialSvg(p.pillarId, score, p.auditCritical);
+      const barColor = score < 2.0 ? '#b91c1c' : score >= 3.8 ? '#0c8b82' : score >= 2.8 ? '#009698' : '#0284c7';
+      const statusPill = score >= 4.0 ? 'MANAGED' : score >= 2.8 ? 'DEFINED' : score >= 2.0 ? 'EMERGING' : 'HIGH EXPOSURE';
+      const pillClass = score < 2.0 ? 'pill-red' : score >= 3.8 ? 'pill-green' : 'pill-teal';
+
+      return `
+      <div class="pillar-card">
+        <div class="pillar-card-left">
+          ${miniSvg}
+        </div>
+        <div class="pillar-card-center">
+          <div class="pillar-title-row">
+            <span class="pillar-name">${escapeHtml(p.title)}</span>
+            ${p.auditCritical ? '<span class="pill pill-gold">1.25× AUDIT-CRITICAL</span>' : ''}
+            <span class="pill ${pillClass}">${statusPill}</span>
           </div>
-        </td>
-        <td style="text-align:right;font-weight:bold;white-space:nowrap">${scoreText}</td>
-      </tr>`;
+          <div class="pillar-progress-track">
+            <div class="pillar-progress-fill" style="width:${pct}%;background:${barColor}"></div>
+          </div>
+        </div>
+        <div class="pillar-card-right">
+          <span class="pillar-score-text">${scoreText}</span>
+        </div>
+      </div>`;
     })
     .join('');
 
-  const redFlagRows =
+  // Confirmed P0 red flags table
+  const confirmedRows =
     result.confirmedRedFlags.length > 0
       ? result.confirmedRedFlags
           .map(
             (rf) =>
-              `<tr><td><b>${escapeHtml(rf.id)}</b></td><td><b>${escapeHtml(rf.title)}</b><br><span class="small">${escapeHtml(rf.detail)}</span></td><td><span class="pill pill-red">P0 CONFIRMED</span><br><span class="small">${escapeHtml(rf.exposureArea)}</span></td></tr>`
+              `<tr>
+                <td><b>${escapeHtml(rf.id)}</b></td>
+                <td><b>${escapeHtml(rf.title)}</b><br><span class="small-desc">${escapeHtml(rf.detail)}</span></td>
+                <td><span class="pill pill-red">P0 CONFIRMED</span><br><span class="small-desc">${escapeHtml(rf.exposureArea)}</span></td>
+              </tr>`
           )
           .join('')
-      : `<tr><td colspan="3">No P0 critical red flags confirmed in self-assessment (${result.unsureRedFlags.length} flagged as unverified/unsure; ${result.controlledRedFlagsCount} reported controlled).</td></tr>`;
+      : `<tr><td colspan="3" class="empty-state">No P0 critical red flags confirmed in self-assessment.</td></tr>`;
 
-  const indexDisplay = result.hasDiagnosticInput
-    ? `${result.weightedIndex.toFixed(2)} / 5.00`
-    : 'Not scored';
-  const indexStat = result.hasDiagnosticInput
-    ? `${result.weightedIndex.toFixed(2)} / 5`
-    : '— / 5';
-  const maturitySummary = result.hasDiagnosticInput
-    ? `Maturity Classification: <strong>Level ${result.maturity.level} — ${escapeHtml(result.maturity.label)}</strong>. ${escapeHtml(result.maturity.description)}`
-    : 'Diagnostic Scorecard Template: complete the Top-10 Red-Flag Triage or 8-Pillar Controls to populate live maturity scores.';
-  const coverBadge = result.hasDiagnosticInput
-    ? `EXECUTIVE DIAGNOSTIC · ${escapeHtml(result.exposureLabel.toUpperCase())}`
-    : 'EXECUTIVE DIAGNOSTIC · UNSCORED TEMPLATE';
+  // Unverified red flags (answered 'unsure')
+  const unverifiedRows =
+    result.unsureRedFlags.length > 0
+      ? result.unsureRedFlags
+          .map(
+            (rf) =>
+              `<tr>
+                <td><b>${escapeHtml(rf.id)}</b></td>
+                <td><b>${escapeHtml(rf.title)}</b><br><span class="small-desc">${escapeHtml(rf.detail)}</span></td>
+                <td><span class="pill pill-orange">EVIDENCE REQUIRED</span><br><span class="small-desc">${escapeHtml(rf.exposureArea)}</span></td>
+              </tr>`
+          )
+          .join('')
+      : `<tr><td colspan="3" class="empty-state">All control items have documented verification status.</td></tr>`;
 
   return `<!doctype html>
 <html lang="en">
@@ -868,94 +1064,604 @@ export function buildAgentGovernanceScorecardHtml(params: {
 <meta charset="utf-8">
 <title>Enterprise AI Agent Governance Scorecard | CBa Consult</title>
 <style>
-@page{size:A4;margin:14mm 15mm 15mm}
-*{box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;color:#17243a;font-size:9pt;line-height:1.4;margin:0}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:28pt;line-height:1.08;letter-spacing:-.7px;margin:0 0 10px;color:#fff}
-h2{font-size:15.5pt;line-height:1.15;margin:0 0 8px;color:#142a48}
-h3{font-size:9.4pt;margin:0 0 4px;color:#075d68}
-p{margin:0 0 7px}
-.cover{height:262mm;background:#10253f;color:white;padding:20mm 17mm;position:relative}
-.eyebrow{color:#64d4c4;text-transform:uppercase;font-size:8.5pt;letter-spacing:2px;font-weight:bold;margin-bottom:18mm}
-.sub{font-size:14pt;line-height:1.35;color:#d8e4f0;max-width:155mm}
-.rule{height:4px;width:28mm;background:#48c5b2;margin:12mm 0}
-.covermeta{position:absolute;bottom:20mm;left:17mm;color:#c4d1df;font-size:9pt;line-height:1.6}
-.covermeta strong{color:white}
-.tag{display:inline-block;color:#133450;background:#cff4ee;padding:5px 10px;border-radius:12px;font-size:7.6pt;font-weight:bold;margin-top:10mm}
-.page{page-break-before:always;position:relative;min-height:260mm;padding-bottom:11mm}
-.kicker{font-size:7.8pt;text-transform:uppercase;color:#075d68;font-weight:bold;letter-spacing:1.4px;margin-bottom:4px}
-.lead{font-size:9.8pt;line-height:1.45;color:#40536b;margin-bottom:9px}
-.stats{display:flex;gap:8px;margin:10px 0}
-.stat{background:#eef5f7;padding:8px 10px;flex:1;border-top:3px solid #075d68}
-.stat b{display:block;font-size:15pt;color:#142a48;line-height:1.18}
-.stat span{font-size:7.4pt;color:#53667b}
-.callout{background:#f0f7f7;border-left:3px solid #075d68;padding:8px 10px;margin:8px 0;font-size:8.4pt}
-.small{font-size:7.5pt;color:#52647a;line-height:1.34}
-table{width:100%;border-collapse:collapse;font-size:7.6pt;margin:6px 0 9px}
-th{background:#163451;color:white;text-align:left;padding:5px 6.5px;font-size:7.1pt}
-td{border-bottom:1px solid #dbe4ea;padding:4.8px 6.5px;vertical-align:top}
-tr:nth-child(even) td{background:#f5f8fa}
-.pill{font-size:6.4pt;white-space:nowrap;color:#075d68;font-weight:bold;background:#dff3f0;padding:1.5px 5px;border-radius:8px;display:inline-block}
-.pill-red{color:#991b1b;background:#fee2e2}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
-.step{background:#f3f6f8;padding:8px;border-radius:4px;border-top:2px solid #075d68}
-.step b{color:#075d68;font-size:8.2pt;display:block;margin-bottom:3px}
-.footer{position:absolute;bottom:0;border-top:1px solid #d8e1e7;padding-top:4px;width:100%;font-size:6.9pt;color:#62758a;display:flex;justify-content:space-between}
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    color: #17243a;
+    background-color: #dbe4ea;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    font-size: 9pt;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  @media print {
+    body { background: transparent; }
+    .sheet { margin: 0; height: 297mm; min-height: 297mm; }
+  }
+
+  /* Theme D: Dark Cosmic Cover & Bookend */
+  .sheet-dark {
+    background: radial-gradient(circle at 85% 15%, #18385e 0%, #10253f 50%, #0b1726 100%);
+    color: #ffffff;
+    padding: 22mm 22mm 20mm;
+    justify-content: space-between;
+  }
+  .orbital-rings {
+    position: absolute;
+    top: -140px;
+    right: -140px;
+    width: 600px;
+    height: 600px;
+    pointer-events: none;
+  }
+  .orbital-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 212, 196, 0.16);
+  }
+  .ring-1 { width: 340px; height: 340px; top: 130px; right: 130px; }
+  .ring-2 { width: 480px; height: 480px; top: 60px; right: 60px; border-color: rgba(100, 212, 196, 0.22); }
+  .ring-3 { width: 600px; height: 600px; top: 0; right: 0; border-color: rgba(100, 212, 196, 0.1); }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid #64d4c4;
+    padding: 5px 12px;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+  .brand-badge span { color: #64d4c4; }
+
+  .cover-header {
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cover-eyebrow {
+    font-size: 8pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #64d4c4;
+    font-weight: 700;
+  }
+  .cover-hero {
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 22mm;
+  }
+  .cover-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 36pt;
+    font-weight: 400;
+    line-height: 1.08;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .cover-rule {
+    width: 48px;
+    height: 3px;
+    background-color: #48c5b2;
+    margin-bottom: 16px;
+  }
+  .cover-tagline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 15pt;
+    font-style: italic;
+    color: #cff4ee;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  .cover-subtitle {
+    font-size: 9pt;
+    color: #c4d1df;
+    max-width: 150mm;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .mode-pill {
+    display: inline-block;
+    background: rgba(100, 212, 196, 0.15);
+    border: 1px solid #64d4c4;
+    color: #64d4c4;
+    font-size: 7.5pt;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+  }
+
+  .cover-meta-grid {
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px;
+    font-size: 7.8pt;
+    color: #c4d1df;
+  }
+  .cover-meta-grid strong { color: #ffffff; }
+
+  /* Inner Light Sheets (Pages 2 & 3) */
+  .sheet-inner {
+    padding: 15mm 22mm 14mm;
+    background: #ffffff;
+    justify-content: space-between;
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #dae3e9;
+    padding-bottom: 5px;
+    margin-bottom: 6mm;
+  }
+  .page-meta-tag {
+    font-size: 7.5pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #1e3b5c;
+    font-weight: 700;
+  }
+  .page-title-block {
+    margin-bottom: 5mm;
+  }
+  .pillar-tag {
+    font-size: 7.8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #075d68;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .page-main-heading {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 21pt;
+    font-weight: 400;
+    color: #10253f;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .page-subheading {
+    font-size: 8.8pt;
+    color: #52647a;
+    line-height: 1.4;
+  }
+
+  .framework-centerpiece {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1mm 0 3mm;
+  }
+  .radial-framework-svg {
+    width: 146mm;
+    height: 146mm;
+    max-width: 100%;
+    filter: drop-shadow(0 4px 14px rgba(16, 37, 63, 0.08));
+  }
+
+  /* Client Context & Mandate Box */
+  .client-context-card {
+    background: #f7fafc;
+    border: 1px solid #dae3e9;
+    border-left: 3px solid #075d68;
+    padding: 8px 12px;
+    margin: 2mm 0 4mm;
+    font-size: 8pt;
+  }
+  .client-context-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #075d68;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .client-context-text {
+    color: #2a3c50;
+    line-height: 1.35;
+    font-style: italic;
+  }
+
+  /* Implication Card */
+  .implication-card {
+    background: #eef8f6;
+    border-left: 3px solid #0c8b82;
+    padding: 10px 14px;
+    margin-top: 3mm;
+  }
+  .implication-header {
+    font-size: 7pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0c8b82;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .implication-content {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 9.2pt;
+    font-style: italic;
+    color: #074b54;
+    line-height: 1.4;
+  }
+
+  .page-footer {
+    border-top: 1px solid #dae3e9;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #52647a;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  /* Pillar Cards on Page 3 */
+  .pillar-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 5mm;
+  }
+  .pillar-card {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    gap: 10px;
+  }
+  .pillar-card-left { flex-shrink: 0; }
+  .pillar-card-center { flex: 1; min-width: 0; }
+  .pillar-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .pillar-name {
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #10253f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pillar-progress-track {
+    background: #e2e8f0;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .pillar-progress-fill { height: 100%; border-radius: 3px; }
+  .pillar-card-right {
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .pillar-score-text {
+    font-size: 8.5pt;
+    font-weight: 800;
+    color: #10253f;
+    white-space: nowrap;
+  }
+
+  /* Tables on Page 3 */
+  .table-title {
+    font-size: 8.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #10253f;
+    margin: 3mm 0 2mm;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  table.findings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+    margin-bottom: 3mm;
+  }
+  table.findings-table th {
+    background: #10253f;
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 6px;
+    font-size: 7pt;
+    letter-spacing: 0.5px;
+  }
+  table.findings-table td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+  table.findings-table tr:nth-child(even) td { background: #f8fafc; }
+  .small-desc { font-size: 6.8pt; color: #52647a; line-height: 1.3; }
+  .empty-state { text-align: center; color: #52647a; font-style: italic; padding: 6px; }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 1.5px 5px;
+    border-radius: 3px;
+    font-size: 6.2pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+  .pill-orange { background: #ffedd5; color: #9a3412; }
+  .pill-teal { background: #ccfbf1; color: #0f766e; }
+  .pill-green { background: #dcfce7; color: #15803d; }
+  .pill-gold { background: #fef3c7; color: #92400e; }
+
+  /* Remediation Path (Page 4) */
+  .path-forward-block {
+    margin-top: 6mm;
+    border-top: 1px solid rgba(100, 212, 196, 0.25);
+    padding-top: 5mm;
+  }
+  .path-forward-title {
+    font-size: 8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #64d4c4;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .step-num {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 19pt;
+    color: #64d4c4;
+    line-height: 1;
+  }
+  .step-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 12pt;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+  .step-desc {
+    font-size: 8.2pt;
+    color: #c4d1df;
+    line-height: 1.45;
+  }
+  .scope-notice-box {
+    background: rgba(16, 37, 63, 0.6);
+    border: 1px solid rgba(100, 212, 196, 0.3);
+    padding: 8px 12px;
+    font-size: 7.2pt;
+    color: #9cb1c9;
+    line-height: 1.4;
+    margin-top: 6mm;
+  }
+  .scope-notice-box strong { color: #ffffff; }
 </style>
 </head>
 <body>
-<section class="cover">
-  <div class="eyebrow">CBa Consult &nbsp;&nbsp; / &nbsp;&nbsp; Diagnostic Scorecard</div>
-  <h1>Enterprise AI Agent<br>Governance Scorecard</h1>
-  <p class="sub">${orgLabel}<br>8-Pillar Maturity Index · Top-10 P0 Red-Flag Triage · Recommended 2027 Remediation Path</p>
-  <div class="rule"></div>
-  <p style="font-size:11.2pt;max-width:148mm;color:#e5edf5;line-height:1.45">Independent, vendor-neutral diagnostic benchmarked against Microsoft Entra Agent ID &amp; Agent 365, COBIT 2019, NIST AI RMF, ISO/IEC 42001, EU AI Act Annex III (Dec 2, 2027), and SOX 404 / ISA 265 ITGC controls.</p>
-  <span class="tag">${coverBadge}</span>
-  <div class="covermeta">
-    <strong>Prepared for:</strong> ${contactLabel} · ${orgLabel}<br>
-    <strong>Profile:</strong> ${escapeHtml(seatBand)} &nbsp; | &nbsp; ${escapeHtml(platforms.length > 0 ? platforms.join(', ') : 'Enterprise AI Estate')}<br>
-    <strong>Assessment Date:</strong> ${escapeHtml(dateStr)}${referenceId ? ` &nbsp; | &nbsp; <strong>Ref:</strong> ${escapeHtml(referenceId)}` : ''}<br>
-    <strong>Advisory Lead:</strong> Menno Drescher · Director, CBa Consult (100% Conflict-Free Pre-Assurance)
-  </div>
-</section>
 
-<section class="page">
-  <div class="kicker">01 / Diagnostic Readout &amp; Pillar Breakdown</div>
-  <h2>Weighted Agent Governance Index: ${indexDisplay}</h2>
-  <p class="lead">${maturitySummary}</p>
-  <div class="stats">
-    <div class="stat"><b>${indexStat}</b><span>Weighted Governance Index${result.hasDiagnosticInput && result.estimatedFromTriageOnly ? ' (Triage Est.)' : ''}</span></div>
-    <div class="stat"><b>${result.confirmedRedFlags.length} / 10</b><span>P0 Critical Red Flags confirmed</span></div>
-    <div class="stat"><b>${result.unsureRedFlags.length} / 10</b><span>Unverified controls requiring evidence</span></div>
-    <div class="stat"><b>${escapeHtml(result.recommendedTier.code)}</b><span>${escapeHtml(result.recommendedTier.investmentRange)}</span></div>
-  </div>
-  <div class="callout"><b>Recommended Engagement Path — ${escapeHtml(result.recommendedTier.title)}</b><br>${escapeHtml(result.recommendedTier.rationale)} <em>Indicative scope: ${escapeHtml(result.recommendedTier.duration)} · ${escapeHtml(result.recommendedTier.investmentRange)} (€0 new software licenses required).</em></div>
-  <h3>8-Pillar Maturity Profile (Pillars 1, 3, 4 &amp; 6 carry 1.25× audit-criticality weight)</h3>
-  <table>
-    <thead><tr><th>Governance Pillar</th><th>Readiness Bar</th><th style="text-align:right">Score</th></tr></thead>
-    <tbody>${pillarRows}</tbody>
-  </table>
-  <div class="footer"><span>ENTERPRISE AI AGENT GOVERNANCE SCORECARD</span><span>CBa Consult &nbsp; | &nbsp; 1</span></div>
-</section>
+  <!-- =============================================================
+       PAGE 1: COVER (DESIGN SIGNATURE D: Dark Cosmic Inversion)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="orbital-rings">
+      <div class="orbital-ring ring-1"></div>
+      <div class="orbital-ring ring-2"></div>
+      <div class="orbital-ring ring-3"></div>
+    </div>
 
-<section class="page">
-  <div class="kicker">02 / P0 Critical Red Flags &amp; 90-Day Action Plan</div>
-  <h2>Immediate P0 red flags requiring containment</h2>
-  <p class="lead">Controls flagged below represent immediate audit, financial, or security exposures across Non-Human Identities, Segregation of Duties, FinOps ceilings, and EU AI Act Art. 12 / Annex III accountability.</p>
-  <table>
-    <thead><tr><th style="width:52px">ID</th><th>Risk Finding &amp; Control Exposure</th><th style="width:120px">Status / Domain</th></tr></thead>
-    <tbody>${redFlagRows}</tbody>
-  </table>
-  <h3>Recommended 3-Step CBa Consult Delivery Path</h3>
-  <div class="steps">
-    <div class="step"><b>1 · 30-Min Executive Briefing</b><p class="small">Review your P0 red flags, tenant stack, and audit calendar with Menno Drescher (Director, CBa Consult). Complimentary &amp; confidential.</p></div>
-    <div class="step"><b>2 · Tier 1 Triage or Tier 2 Audit</b><p class="small">Build your 12-field Enterprise Agent Inventory Register, Entra Agent ID / SoD blueprint, and EU AI Act Annex III readiness pack in 2–10 weeks.</p></div>
-    <div class="step"><b>3 · Managed Intelligence (MIP)</b><p class="small">Sustain agent inventory hygiene, FinOps ceilings, and quarterly board evidence packs cleanly above your MSP and MSSP (€2.5k–€12k+/mo).</p></div>
+    <div class="cover-header">
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-eyebrow">Strategic Digital Labor Advisory</div>
+    </div>
+
+    <div class="cover-hero">
+      <h1 class="cover-title">Enterprise AI Agent<br>Governance Scorecard</h1>
+      <div class="cover-rule"></div>
+      <div class="cover-tagline">Bridging Operational Reality to Financial Truth.</div>
+      <p class="cover-subtitle">
+        Independent diagnostic and maturity benchmark evaluating non-human identities, segregation of duties, FinOps loop breakers, and EU AI Act Annex III readiness across your enterprise agent estate.
+      </p>
+      <span class="mode-pill">${modeBadge} · LEVEL ${maturityLevel} (${escapeHtml(maturityLabel.toUpperCase())})</span>
+    </div>
+
+    <div class="cover-meta-grid">
+      <div><strong>Prepared for:</strong> ${contactLabel} (${roleLabel})</div>
+      <div><strong>Organization:</strong> ${orgLabel}</div>
+      <div><strong>Direct Email:</strong> ${emailLabel}</div>
+      <div><strong>Target Mandate Window:</strong> ${windowLabel}</div>
+      <div><strong>Footprint Scope:</strong> ${escapeHtml(seatBand)} · ${escapeHtml(platforms.length > 0 ? platforms.join(', ') : 'Enterprise Estate')}</div>
+      <div><strong>Assessment Date:</strong> ${escapeHtml(dateStr)}${referenceId ? ` · <strong>Ref:</strong> ${escapeHtml(referenceId)}` : ''}</div>
+    </div>
   </div>
-  <div class="callout" style="margin-top:10px"><b>Scope &amp; Independence Notice</b><br>CBa Consult delivers 100% conflict-free pre-assurance and operational governance architecture on your existing stack. Assessments do not replace your statutory auditor’s formal attestation, accredited ISO/IEC 42001 certification body, MSP tenant administration, or 24/7 MSSP SOC operations.</div>
-  <div class="footer"><span>Prepared for ${orgLabel} · ${escapeHtml(dateStr)}</span><span>CBa Consult &nbsp; | &nbsp; 2</span></div>
-</section>
+
+  <!-- =============================================================
+       PAGE 2: THE 8-PILLAR CENTERPIECE RADIAL FRAMEWORK (SIGNATURE B)
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">CBa Consult Diagnostic Architecture</span>
+      <span class="page-meta-tag">Figure 1 · 8-Pillar Maturity Model</span>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">CBa Consult Signature Framework</div>
+      <h2 class="page-main-heading">The 8-Pillar AI Agent Governance Architecture</h2>
+      <p class="page-subheading">Comprehensive maturity index across Non-Human Identities, Segregation of Duties, FinOps ceilings, and statutory compliance.</p>
+    </div>
+
+    <div class="framework-centerpiece">
+      ${radialWheelSvg}
+    </div>
+
+    <!-- Client Context & Mandate Box (Capturing custom client input) -->
+    <div class="client-context-card">
+      <div class="client-context-header">
+        <span>Client Context &amp; Stated Audit Priorities</span>
+        <span>Scope: ${escapeHtml(seatBand)} · Target: ${windowLabel}</span>
+      </div>
+      <div class="client-context-text">"${notesLabel}"</div>
+    </div>
+
+    <!-- Implication Anchor -->
+    <div class="implication-card">
+      <div class="implication-header">I M P L I C A T I O N</div>
+      <div class="implication-content">
+        Autonomous agents cannot be governed with static acceptable-use policies. Without dedicated Non-Human Identities (Entra Agent ID), financial Segregation of Duties, and FinOps spending ceilings, digital labor creates unquantified balance-sheet and regulatory liability.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult · OP-ITG-013 Enterprise Governance Assessment</span>
+      <span>Page 02</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 3: PILLAR-BY-PILLAR READOUT & MINIATURE RADIALS (SIGNATURE A & B)
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">Pillar Readouts &amp; Risk Findings</span>
+      <span class="page-meta-tag">Detailed Maturity &amp; Exposure Analysis</span>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">Detailed Findings</div>
+      <h2 class="page-main-heading">Pillar Maturity Breakdown &amp; P0 Red Flags</h2>
+      <p class="page-subheading">Individual pillar gauges with confirmed critical exposures and unverified controls requiring evidence.</p>
+    </div>
+
+    <!-- 8 Pillars with Mini-Radial Badges -->
+    <div class="pillar-cards-grid">
+      ${pillarCardsHtml}
+    </div>
+
+    <!-- Confirmed P0 Red Flags -->
+    <div class="table-title">Confirmed P0 Critical Red Flags (${result.confirmedRedFlags.length} / 10)</div>
+    <table class="findings-table">
+      <thead><tr><th style="width:55px">ID</th><th>Control Finding</th><th style="width:130px">Status / Domain</th></tr></thead>
+      <tbody>${confirmedRows}</tbody>
+    </table>
+
+    <!-- Unverified Controls Requiring Evidence -->
+    <div class="table-title">Unverified Controls Requiring Evidence (${result.unsureRedFlags.length} Items)</div>
+    <table class="findings-table">
+      <thead><tr><th style="width:55px">ID</th><th>Unverified Finding</th><th style="width:130px">Status / Domain</th></tr></thead>
+      <tbody>${unverifiedRows}</tbody>
+    </table>
+
+    <div class="page-footer">
+      <span>Prepared for ${orgLabel} · ${escapeHtml(dateStr)}</span>
+      <span>Page 03</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 4: REMEDIATION PATH & COMMERCIAL PACKAGING (SIGNATURE D)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="orbital-rings">
+      <div class="orbital-ring ring-1"></div>
+      <div class="orbital-ring ring-2"></div>
+      <div class="orbital-ring ring-3"></div>
+    </div>
+
+    <div class="cover-header">
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-eyebrow">Remediation Architecture</div>
+    </div>
+
+    <div class="page-title-block" style="margin-top:auto">
+      <div class="cover-eyebrow" style="margin-bottom:8px">Recommended 2027 Engagement Path</div>
+      <h2 class="cover-title" style="font-size:28pt;margin-bottom:8px">From Agent Sprawl to Governed Digital Labor</h2>
+      <div class="cover-rule" style="margin-bottom:12px"></div>
+      <p class="cover-subtitle" style="margin-bottom:0">
+        Based on your current governance maturity (${overallIndex.toFixed(2)} / 5.00 · Level ${maturityLevel} ${escapeHtml(maturityLabel)}), CBa Consult recommends <strong>${escapeHtml(result.recommendedTier.title)}</strong> (${escapeHtml(result.recommendedTier.duration)} · ${escapeHtml(result.recommendedTier.investmentRange)}).
+      </p>
+    </div>
+
+    <div class="path-forward-block">
+      <div class="path-forward-title">The Path Forward · Recommended 3-Step Journey</div>
+
+      <div class="step-row">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">30-Min Executive Briefing &amp; Triage Readout</div>
+          <p class="step-desc">Confidential review of your P0 red flags, unverified controls, and tenant roadmap with Menno Drescher (Director, CBa Consult). Complimentary &amp; confidential.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">${escapeHtml(result.recommendedTier.title)} (${escapeHtml(result.recommendedTier.duration)})</div>
+          <p class="step-desc">${escapeHtml(result.recommendedTier.rationale)} Indicative investment: ${escapeHtml(result.recommendedTier.investmentRange)} (€0 new software spend required).</p>
+        </div>
+      </div>
+
+      <div class="step-row" style="border-bottom:none">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Managed Intelligence Provider (OP-ITG-018 Retainer)</div>
+          <p class="step-desc">Quarterly agent-fleet access and drift reviews, continuous FinOps ceiling governance, and EU AI Act / ISO 42001 audit stewardship cleanly above your MSP and MSSP (€2.5k–€12k+/mo).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scope-notice-box">
+      <strong>Scope &amp; Independence Boundary:</strong> CBa Consult delivers 100% conflict-free pre-assurance and operational governance architecture on your existing infrastructure. We do not replace your statutory auditor's formal attestation, accredited ISO/IEC 42001 certification bodies, MSP tenant administration, or 24/7 MSSP SOC operations.
+    </div>
+
+    <div class="page-footer" style="border-top:1px solid rgba(255,255,255,0.18);color:#9cb1c9">
+      <span>CBa Consult B.V. · Amsterdam</span>
+      <span>Director: Menno Drescher · Executive Advisory Standard (2027–2030)</span>
+    </div>
+  </div>
+
 </body>
 </html>`;
 }
