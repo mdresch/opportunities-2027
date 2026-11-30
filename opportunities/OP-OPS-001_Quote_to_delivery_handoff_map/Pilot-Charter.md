@@ -48,12 +48,13 @@ linked_hypotheses:
 
 ---
 
-## 3. Explicit Out-of-Scope Boundaries
+## 3. Explicit Out-of-Scope Boundaries & Data Governance
 
 1. **No CRM/CS platform implementation or paid tool procurement** (configuration guidance only, on existing stack).
 2. **No full RevOps / Quote-to-Cash enterprise diagnostic** (that is **`OP-OPS-002` / `OP-OPS-003`** after Pilot #1).
 3. **No legal contract drafting** (Sales/Legal remain accountable for contract text).
 4. **No guaranteed NRR/churn % improvement** without client baseline telemetry (we measure operational friction and leading indicators, not long-cycle churn attribution).
+5. **Mandatory PII & Confidentiality Containment:** Tracing recent deals strictly adheres to the [Client-Data-Protection-and-PII-Protocol.md](../../docs/governance/Client-Data-Protection-and-PII-Protocol.md). Pre-access Mutual NDA and GDPR Art. 28 DPA are executed prior to reviewing customer names, SOW values, or delivery staffing; all reviews are conducted in-tenant with zero offline local data dumps.
 
 ---
 

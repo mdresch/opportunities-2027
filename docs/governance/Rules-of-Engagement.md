@@ -21,6 +21,9 @@ status: binding
 | Layer | Document |
 | --- | --- |
 | **This document** | Rules of engagement (principles, multiparty gate, no shadow delivery) |
+| **Independence Attestation** | [Conflict-Free-and-Auditor-Independence-Attestation.md](Conflict-Free-and-Auditor-Independence-Attestation.md) — EU Reg 537/2014 & Dutch Wta Art. 24b statutory auditor independence certification |
+| **Data Protection & PII** | [Client-Data-Protection-and-PII-Protocol.md](Client-Data-Protection-and-PII-Protocol.md) — Pre-access NDA, GDPR Art. 28 DPA, in-tenant zero-local-dump protocol |
+| **Enterprise MSA & Liability (>€5k)** | [Master-Services-Agreement-and-Liability-Schedule.md](Master-Services-Agreement-and-Liability-Schedule.md) — Direct-rail contracts >€5,000, €2.5M/€5.0M professional indemnity & cyber liability schedule |
 | **Commercial basis** | [Commercial-Engagement-Invoicing-and-Procurement-Policy.md](../research/Commercial-Engagement-Invoicing-and-Procurement-Policy.md) — PO, invoice, no card checkout |
 | **Buyer mechanics** | [Enterprise-IT-Budget-Governance-Multinational.md](../research/Enterprise-IT-Budget-Governance-Multinational.md) — approval layers & cycles |
 | **Readiness tooling** | [`OP-SCM-003` PRMAP](../../opportunities/OP-SCM-003_Procurement_Readiness_Assessment_Portal/Ideation-Spark.md) — capture before PO |
@@ -78,9 +81,11 @@ An engagement is **approved** only when **all required parties** below have expl
 
 1. **No credit card or P-card** as substitute for formal procurement.  
 2. **Invoice** to PO against the **contracting legal entity** with finance-required fields.  
-3. **Packaged SKU and consulting** use the **same** commercial rail.  
+3. **Packaged SKU and consulting** use the **same** commercial rail (or pre-approved institutional partner rails via **RGP** or **ADP Marketplace** where enterprise MSAs are already active).  
 4. **No billable delivery** before written order covers **entity, scope, fee, and term**.  
 5. **No “expense it later”** or personal reimbursement paths.
+
+**Institutional Partner Rails (Microsoft Marketplace / RGP / ADP):** Where enterprise procurement rules prohibit adding new boutique vendors, CBa Consult engagements can be contracted under **Microsoft Commercial Marketplace (Azure Marketplace Private Offers with 100% MACC drawdown)**, **RGP’s Master Services Agreement**, or **ADP’s Partner Ecosystem**, inheriting their pre-cleared enterprise GDPR DPA, enterprise NDA, and unified vendor billing codes. Full protocol: [Client-Data-Protection-and-PII-Protocol.md §3](Client-Data-Protection-and-PII-Protocol.md).
 
 Full text: [Commercial-Engagement-Invoicing-and-Procurement-Policy.md](../research/Commercial-Engagement-Invoicing-and-Procurement-Policy.md).
 

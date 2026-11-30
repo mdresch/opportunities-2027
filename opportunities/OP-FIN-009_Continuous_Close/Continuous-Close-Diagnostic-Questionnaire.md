@@ -7,6 +7,8 @@ owner: "Menno Drescher (Director, CBa Consult)"
 
 # Continuous Close & Reconciliation Bridge Diagnostic (`OP-FIN-009`)
 
+> **Fiduciary & Privacy Notice:** All diagnostic scoring and evidence review under this questionnaire are governed by CBa Consult’s [Client-Data-Protection-and-PII-Protocol.md](../../docs/governance/Client-Data-Protection-and-PII-Protocol.md). Work is conducted in-tenant or via guided screen-share with zero local extraction of unredacted payroll or employee PII.
+
 Score each of the **25 diagnostic controls** (`1` to `5`) using verifiable close artifacts (close calendar, GL clearing aging, JE logs, BI dashboards, SoD matrices):
 
 | Score | Maturity Level | Evidence Standard |
