@@ -35,7 +35,7 @@ The HR practice bridges **people strategy, skills, and governed AI in the workfo
 
 | Segment | Buyer & posture | Typical offers |
 | --- | --- | --- |
-| **Small** | Founder, first HR hire | Starter kits, clinics, micro-L&D, onboarding templates |
+| **Small & Mid** | Founder, VP People, Head of HR | Quiet Pay-Gap Diagnostic (`OP-HR-016`, EU Pay Transparency / WOR Art. 27), starter kits, clinics, micro-L&D, onboarding templates |
 | **Medium & Large** | CHRO, HRBP lead, talent | `OP-HR-002` maturity, `OP-HR-003` HR AI governance, skills/listening (`OP-HR-010`–`012`), human+agent operating model (`OP-HR-009`) |
 | **Wedge → scale** | Post-assessment | ESS agent governance packs, HR AI FinOps, 90-day redesign sprints bundled with Organizational Intelligence |
 
