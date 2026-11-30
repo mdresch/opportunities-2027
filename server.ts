@@ -28,10 +28,7 @@ import type {
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PORT = Number(process.env.PORT) || 3000;
-const IS_PROD =
-  process.env.NODE_ENV === 'production' ||
-  (process.env.NODE_ENV !== 'development' &&
-    fs.existsSync(path.join(DIST_DIR, 'index.html')));
+const IS_PROD = process.env.NODE_ENV === 'production';
 
 const TIER_A_IDS = new Set([
   'OP-FIN-009',
