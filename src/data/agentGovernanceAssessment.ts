@@ -835,9 +835,9 @@ export function build8PillarRadialWheelSvg(
 ): string {
   const cx = 250;
   const cy = 250;
-  const r_hub = 64;
-  const r_mid = 195;
-  const r_out = 228;
+  const r_hub = 68;
+  const r_mid = 196;
+  const r_out = 236;
 
   const scoreMap = new Map<number, number>();
   pillarScores.forEach((p) => {
@@ -849,10 +849,10 @@ export function build8PillarRadialWheelSvg(
   lines.push(`  <defs>`);
   lines.push(`    <radialGradient id="wheelHubGrad" cx="50%" cy="50%" r="50%">`);
   lines.push(`      <stop offset="0%" stop-color="#075d68" />`);
-  lines.push(`      <stop offset="100%" stop-color="#10253f" />`);
+  lines.push(`      <stop offset="100%" stop-color="#0b1726" />`);
   lines.push(`    </radialGradient>`);
   lines.push(`    <filter id="wheelShadow" x="-10%" y="-10%" width="120%" height="120%">`);
-  lines.push(`      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.25"/>`);
+  lines.push(`      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.3"/>`);
   lines.push(`    </filter>`);
   lines.push(`  </defs>`);
 
@@ -860,54 +860,80 @@ export function build8PillarRadialWheelSvg(
   lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_out}" fill="#f2faf8" stroke="#dae3e9" stroke-width="1.2" />`);
   lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_mid}" fill="#ffffff" stroke="#dae3e9" stroke-width="1.2" />`);
 
-  // Outer boundary 4 governing environmental conditions
+  // Outer boundary 4 governing environmental conditions (clean 2-line centered badges)
   const envConditions = [
-    { text: 'Non-Human Identity & Entra Isolation', deg: 315 },
-    { text: 'Financial Segregation of Duties (SoD)', deg: 45 },
-    { text: 'Tamper-Evident Immutable Provenance', deg: 135 },
-    { text: 'FinOps Loop Breakers & Ceilings', deg: 225 },
+    { l1: 'Entra Agent ID', l2: 'Non-Human Identity', deg: 315 },
+    { l1: 'Segregation of Duties', l2: 'Financial SoD Gates', deg: 45 },
+    { l1: 'WORM Audit Trail', l2: 'Immutable Provenance', deg: 135 },
+    { l1: 'FinOps Ceilings', l2: 'Loop Breakers & Budget', deg: 225 },
   ];
-  envConditions.forEach((cond) => {
-    const [tx, ty] = ptc(cx, cy, 212, cond.deg);
-    lines.push(`  <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#075d68" letter-spacing="0.3">${cond.text}</text>`);
+  envConditions.forEach(({ l1, l2, deg }) => {
+    const [tx, ty] = ptc(cx, cy, 216, deg);
+    lines.push(`  <text x="${tx.toFixed(1)}" y="${(ty - 4.5).toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif">`);
+    lines.push(`    <tspan x="${tx.toFixed(1)}" dy="0" font-size="8.0" font-weight="800" fill="#075d68">${escapeHtml(l1)}</tspan>`);
+    lines.push(`    <tspan x="${tx.toFixed(1)}" dy="9.5" font-size="6.8" font-weight="600" fill="#316871">${escapeHtml(l2)}</tspan>`);
+    lines.push(`  </text>`);
   });
+
+  // Pillar metadata map for sector subtitle and labels
+  const pillarMeta: Record<number, { name: string; sub: string }> = {
+    1: { name: 'Inventory', sub: 'Discovery' },
+    2: { name: 'Owners', sub: 'Accountability' },
+    3: { name: 'Identity', sub: 'Entra Agent ID' },
+    4: { name: 'Tools & SoD', sub: 'Permissions' },
+    5: { name: 'Lifecycle', sub: 'Disposable Apps' },
+    6: { name: 'Observability', sub: 'WORM Audit' },
+    7: { name: 'FinOps', sub: 'Throttling' },
+    8: { name: 'Sovereign', sub: 'EU AI Act' },
+  };
 
   // 8 Pillars
   PILLAR_ANGLES.forEach(({ id, a0, a1, isCrit }) => {
     const score = scoreMap.get(id) ?? 2.5;
     let fill = '#0284c7';
     let bg = '#e1f2fd';
+    let textScore = '#024e75';
+
     if (score >= 3.8) {
       fill = '#0c8b82';
       bg = '#e4f8f4';
+      textScore = '#064e46';
     } else if (score >= 2.8) {
       fill = '#009698';
       bg = '#e1f5f6';
+      textScore = '#004d4f';
     } else if (score < 2.0) {
       fill = '#b91c1c';
       bg = '#fef2f2';
+      textScore = '#991b1b';
     }
 
     const d_wedge = wedge(cx, cy, r_hub, r_mid, a0, a1);
-    lines.push(`  <path d="${d_wedge}" fill="${bg}" stroke="#ffffff" stroke-width="2" />`);
+    lines.push(`  <path d="${d_wedge}" fill="${bg}" stroke="#ffffff" stroke-width="2.2" />`);
 
-    const r_score = r_hub + (r_mid - r_hub) * (Math.min(5.0, Math.max(0.6, score)) / 5.0);
+    const r_score = r_hub + (r_mid - r_hub) * (Math.min(5.0, Math.max(0.5, score)) / 5.0);
     const d_score = wedge(cx, cy, r_hub, r_score, a0, a1);
-    lines.push(`  <path d="${d_score}" fill="${fill}" opacity="0.32" stroke="none" />`);
+    lines.push(`  <path d="${d_score}" fill="${fill}" opacity="0.30" stroke="none" />`);
 
     const mid_a = (a0 + a1) / 2;
-    const [tx, ty] = ptc(cx, cy, 138, mid_a);
-    const critMark = isCrit ? '*' : '';
-    lines.push(`  <text x="${tx.toFixed(1)}" y="${(ty - 4).toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#10253f">P${id}${critMark}</text>`);
-    lines.push(`  <text x="${tx.toFixed(1)}" y="${(ty + 7).toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.8" font-weight="700" fill="${fill}">${score.toFixed(1)}</text>`);
+    const [tx, ty] = ptc(cx, cy, 142, mid_a);
+    const critMark = isCrit ? '★' : '';
+    const meta = pillarMeta[id] || { name: `Pillar ${id}`, sub: '' };
+
+    lines.push(`  <!-- Pillar ${id} -->`);
+    lines.push(`  <text x="${tx.toFixed(1)}" y="${(ty - 9).toFixed(1)}" text-anchor="middle" font-family="'Inter', sans-serif">`);
+    lines.push(`    <tspan x="${tx.toFixed(1)}" dy="0" font-size="9.6" font-weight="900" fill="#10253f">P${id} · ${escapeHtml(meta.name)}${critMark}</tspan>`);
+    lines.push(`    <tspan x="${tx.toFixed(1)}" dy="11.5" font-size="7.6" font-weight="600" fill="#40536b">${escapeHtml(meta.sub)}</tspan>`);
+    lines.push(`    <tspan x="${tx.toFixed(1)}" dy="13.5" font-size="10.8" font-weight="900" fill="${textScore}">${score.toFixed(2)} / 5</tspan>`);
+    lines.push(`  </text>`);
   });
 
   // Center Hub
-  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_hub}" fill="url(#wheelHubGrad)" stroke="#ffffff" stroke-width="3" filter="url(#wheelShadow)" />`);
-  lines.push(`  <text x="${cx}" y="${cy - 17}" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="11" font-weight="600" fill="#64d4c4">CBa Consult</text>`);
-  lines.push(`  <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">${overallIndex.toFixed(2)}</text>`);
-  lines.push(`  <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.8" font-weight="700" letter-spacing="1" fill="#cff4ee">/ 5.00 INDEX</text>`);
-  lines.push(`  <text x="${cx}" y="${cy + 29}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.6" font-weight="700" letter-spacing="0.5" fill="#a7f3d0">${escapeHtml(maturityLabel.toUpperCase())}</text>`);
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="${r_hub}" fill="url(#wheelHubGrad)" stroke="#ffffff" stroke-width="3.5" filter="url(#wheelShadow)" />`);
+  lines.push(`  <text x="${cx}" y="${cy - 18}" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="12.5" font-weight="700" fill="#64d4c4">CBa Consult</text>`);
+  lines.push(`  <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="19" font-weight="900" fill="#ffffff">${overallIndex.toFixed(2)}</text>`);
+  lines.push(`  <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.2" fill="#cff4ee">/ 5.00 INDEX</text>`);
+  lines.push(`  <text x="${cx}" y="${cy + 33}" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.2" font-weight="800" letter-spacing="0.6" fill="#a7f3d0">${escapeHtml(maturityLabel.toUpperCase())}</text>`);
 
   lines.push(`</svg>`);
   return lines.join('\n');
