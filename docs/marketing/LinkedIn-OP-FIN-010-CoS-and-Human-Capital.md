@@ -18,7 +18,7 @@ Then they wonder why their month-end close reports a €350,000 "unexplained abs
 Here is the operational reality in 2026/2027:
 
 A typical consulting or engineering squad isn't costed by a simple base salary. It sits underneath a **7-layer policy waterfall**:
-1. Global transfer pricing policy
+1. Global Operational Transfer Pricing (OTP) policy & OECD BEPS markup
 2. Country statutory tax & social security burdens
 3. Sector-specific levies & training funds
 4. Collective Labor Agreement (CLA / CAO) wage steps & mandatory indexation
@@ -97,7 +97,8 @@ They look at gross salaries, add a rough 25% overhead guess, and assume a 40% ma
 Then the month-end close lands:
 • Fleet lease reconciliations arrive in arrears.  
 • CLA/CAO step increments were forgotten.  
-• Pension transition costs skewed the entity ledger.  
+• Pension transition costs skewed the entity ledger.
+• Tax authorities challenged cross-border intercompany allocations due to missing contemporaneous documentation.  
 • The "profitable" client project actually operated at an 11% loss.
 
 We just released our latest Executive Architecture Report:  
