@@ -63,22 +63,34 @@ For enterprises with existing master vendor relationships, cloud commitments, or
 * **Pre-Assurance Alignment:** Menno Drescher’s proprietary 2007–2008 RGP continuous close and payroll-to-GL methodology (`OP-FIN-009`) flows seamlessly through RGP’s established finance & accounting advisory contracting channel.
 * **Client Advantage:** Eliminates client procurement onboarding cycles entirely; the client issues a statement of work or purchase order under their existing RGP master contract, with CBa Consult deployed as the specialized SME delivery lead under formal flow-down DPA/NDA terms.
 
-### 3.3 The ADP (ADP Marketplace / Partner Ecosystem) Contracting Rail
-* **Payroll & HRIS Integration Security:** For clients utilizing ADP for payroll (ADP Workforce Now, ADP GlobalView, ADP Celergo) where diagnostics touch the 23rd payroll cutoff (`OP-FIN-009`) or employee funds (`OP-FIN-008`):
-  - Engagement is governed by **ADP’s Partner Security & Data Processing Agreements**.
-  - Access to payroll master data and sub-ledger mapping is conducted under ADP’s secure API and partner ecosystem data privacy boundaries.
-* **Client Advantage:** Assures client HR and Payroll directors that data handling complies with ADP’s strict SOC 1 Type II, ISO 27001, and global payroll processing confidentiality rules.
+### 3.3 The HR & ERP Partner Ecosystem Rails (Visma, ADP & SAP Activate)
+For client engagements touching payroll cutoffs, employee compensation records, or core ERP ledgers (`OP-HR-016`, `OP-FIN-009`, `OP-FIN-010`, `OP-FIN-008`), CBa Consult maintains formal partner certifications and institutional integration alignments across the market's leading three tiers:
 
-### 3.4 Comparative Contracting Mechanics Across All 4 Rails
+1. **Visma Partner Ecosystem (Dutch & Nordic Mid-Market Leader):**
+   - **Market Fit:** Dominant platform across Dutch SME and Mid-Market employers (50–500 FTEs) utilizing **Visma Raet, Visma Nmbrs, and Visma Software**.
+   - **Governance & Privacy:** Diagnostics operate directly via Visma’s secure partner API connectors or in-app reports under Visma's European DPA framework.
+   - **Client Advantage:** Provides frictionless data modeling for the **Quiet Pay-Gap Diagnostic (`OP-HR-016`)** and continuous close accruals without requiring external file transfers or manual data manipulation.
 
-| Contracting Dimension | Direct Rail (< €5k Sprint) | Direct Rail (> €5k Enterprise) | Microsoft Marketplace Rail | RGP Contracting Rail | ADP Ecosystem Rail |
+2. **ADP (ADP Marketplace & Partner Ecosystem — Global Payroll Leader):**
+   - **Market Fit:** Mid-to-Large multinational enterprises running **ADP Workforce Now, ADP GlobalView, ADP iHCM, or ADP Celergo**.
+   - **Governance & Privacy:** Engagement is governed by **ADP’s Partner Security & Data Processing Agreements**, ensuring compliance with ADP’s strict SOC 1 Type II, ISO 27001, and global payroll processing confidentiality rules.
+   - **Client Advantage:** Direct alignment with client HR and Payroll directors that data handling complies with certified payroll custody and Dutch Works Council (WOR Art. 27) boundaries.
+
+3. **SAP Activate Partnership (Enterprise Tier 1 ERP & HCM Leader):**
+   - **Market Fit:** Global Tier 1 and large enterprise organizations running **SAP S/4HANA Finance, SAP SuccessFactors (Employee Central & Compensation), and SAP BTP**.
+   - **Governance & Methodology:** Built on SAP’s official **SAP Activate methodology** (Discover, Prepare, Explore, Realize, Deploy, Run) with standardized Agile/cloud delivery governance.
+   - **Client Advantage:** Seamlessly aligns with corporate enterprise architecture, SAP CoEs, and IT steering committees; enables automated ledger reconciliation and financial close bridges without disturbing corporate SAP core security configurations.
+
+### 3.4 Comparative Contracting Mechanics Across All Rails
+
+| Contracting Dimension | Direct Rail (< €5k Sprint) | Direct Rail (> €5k Enterprise) | Microsoft Marketplace Rail | RGP Contracting Rail | Visma / ADP / SAP Partner Rails |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Contract Vehicle** | 1-Page Letter of Engagement (LoE) | Master Services Agreement (MSA) + SOW | Azure Marketplace Private Offer (MCA Contract) | RGP SOW / Task Order under existing MSA | ADP Partner Agreement / Marketplace SOW |
-| **DPA & NDA** | CBa Standard GDPR DPA + Mutual NDA | Full GDPR Art. 28 DPA + Bilateral NDA | Microsoft MCA Enterprise DPA & Terms | RGP Enterprise DPA & Global NDA (Flow-down) | ADP Partner DPA & Security Framework |
-| **Liability Insurance** | Standard Professional Indemnity | **Elevated €2.5M / €5.0M Professional Indemnity + €1.0M Cyber COI** | Backed by Microsoft Corporate Framework | Backed by RGP Global Corporate Liability Insurance | Backed by ADP Global Corporate Framework |
-| **Invoicing & PO** | Direct B2B invoice (SEPA) to CBa KvK/IBAN | Direct B2B invoice to PO (SEPA Net 30) | Unified monthly **Microsoft Azure EA Invoice** | Invoiced via RGP vendor code against existing PO | Invoiced via ADP partner billing / direct corporate PO |
-| **Budget Mechanism** | Single-signatory approval (<€5k) | Dual-signatory (Budget Owner + CFO/Procurement) | **100% Azure MACC Drawdown** (pre-committed cloud spend) | Draws down against client's existing RGP budget line | Billed under client's existing ADP services umbrella |
-| **Best Used For** | Fast Phase 0 sprints (`OP-OPS-001`, `OP-FIN-009` Phase 0) | Tier A/B Full Engagements (`€5k–€75k+` direct) | Tier A Flagships (`PR-ITG-014`, `OP-ITG-013`, `OP-FIN-009`) | Mid/Large corporate finance diagnostics & audit readiness | Payroll-to-GL continuous close & payroll compliance audits |
+| **Contract Vehicle** | 1-Page Letter of Engagement (LoE) | Master Services Agreement (MSA) + SOW | Azure Marketplace Private Offer (MCA Contract) | RGP SOW / Task Order under existing MSA | Partner Ecosystem SOW / Marketplace Task Order |
+| **DPA & NDA** | CBa Standard GDPR DPA + Mutual NDA | Full GDPR Art. 28 DPA + Bilateral NDA | Microsoft MCA Enterprise DPA & Terms | RGP Enterprise DPA & Global NDA (Flow-down) | Certified Partner DPA (Visma / ADP / SAP Trust Center) |
+| **Liability Insurance** | Standard Professional Indemnity | **Elevated €2.5M / €5.0M Professional Indemnity + €1.0M Cyber COI** | Backed by Microsoft Corporate Framework | Backed by RGP Global Corporate Liability Insurance | Backed by Enterprise Partner Ecosystem Frameworks |
+| **Invoicing & PO** | Direct B2B invoice (SEPA) to CBa KvK/IBAN | Direct B2B invoice to PO (SEPA Net 30) | Unified monthly **Microsoft Azure EA Invoice** | Invoiced via RGP vendor code against existing PO | Invoiced via certified Partner billing or direct enterprise PO |
+| **Budget Mechanism** | Single-signatory approval (<€5k) | Dual-signatory (Budget Owner + CFO/Procurement) | **100% Azure MACC Drawdown** (pre-committed cloud spend) | Draws down against client's existing RGP budget line | Billed under client's existing HRIS/ERP software & advisory lines |
+| **Best Used For** | Fast Phase 0 sprints (`OP-OPS-001`, `OP-HR-016` Phase 0) | Tier A/B Full Engagements (`€5k–€75k+` direct) | Tier A Flagships (`PR-ITG-014`, `OP-ITG-013`, `OP-FIN-009`) | Mid/Large corporate finance diagnostics & audit readiness | Visma pay transparency audits, ADP payroll bridges, SAP S/4HANA & SuccessFactors close |
 
 ---
 

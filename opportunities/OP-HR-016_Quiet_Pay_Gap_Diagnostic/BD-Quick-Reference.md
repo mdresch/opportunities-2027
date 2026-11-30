@@ -2,7 +2,7 @@
 
 **Target Buyer:** CHRO, VP People, Head of HR, Reward & Compensation Director, CFO  
 **Trigger Event:** Dutch SZW Ministry's 19 Nov 2026 announcement postponing the Dutch Pay Transparency law to 1 July 2027 (transposing EU Directive 2023/970).  
-**Channel:** Direct CBa Consult (<€5k Single-Signatory Wall) or ADP Marketplace Partner Rail.
+**Channels & Platform Partnerships:** Direct CBa Consult (<€5k Single-Signatory Wall), **Visma Partner Ecosystem** (Raet / Nmbrs), **ADP Marketplace**, and **SAP Activate** (SuccessFactors / S/4HANA).
 
 ---
 

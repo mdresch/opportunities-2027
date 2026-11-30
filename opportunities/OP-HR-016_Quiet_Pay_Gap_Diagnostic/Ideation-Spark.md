@@ -35,7 +35,8 @@ A productized 2-to-3 week diagnostic sprint delivering:
 
 | Parameter | Specification |
 | :--- | :--- |
-| **Contracting Rail** | **Direct CBa Consult Rail** (<€5,000 Single-Signatory Wall) or **ADP Marketplace Rail** |
+| **Contracting Rails** | **Direct CBa Consult Rail** (<€5,000 Single-Signatory Wall) or certified partner rails via **Visma**, **ADP**, or **SAP Activate** |
+| **Partner Ecosystem Fit** | **Visma (Raet / Nmbrs)**: Dominant Dutch mid-market (50–500 FTEs)<br>**ADP (Workforce Now / GlobalView)**: Enterprise multi-country payroll<br>**SAP Activate (SuccessFactors & S/4HANA)**: Tier 1 global enterprise HCM/ERP |
 | **Pricing** | **€2,500 – €4,800 fixed fee** (100–500 FTEs); €6,500 for complex multi-CLA/CAO enterprise entities |
 | **Approval Speed** | 24–48 hours on a 1-page Letter of Engagement / Statement of Work |
 | **Data Governance** | Strictly governed by [Client-Data-Protection-and-PII-Protocol.md](../../docs/governance/Client-Data-Protection-and-PII-Protocol.md): In-tenant analysis via Power BI / Excel in client environment; **zero local offline salary dumps**; employee names and IDs hashed/anonymized. |
@@ -56,7 +57,7 @@ A productized 2-to-3 week diagnostic sprint delivering:
 * **`OP-FIN-010` (Statutory-to-Contract Rate Engine & Revenue/CoS Reconciliation):** Integrating the 7-layer CLA/CAO waterfall, benefit models (lease cars, flex schemas), and all-in hourly cost rates.
 * **`OP-HR-002` (HR Operating Model Maturity Assessment):** Deep 6-dimension HR transformation.
 * **`OP-LEG-005` (Regulatory Navigator):** Ongoing EU directive compliance roadmapping.
-* **ADP / RGP Rails:** Scaling automated payroll analytics directly within the client’s existing ADP or RGP master service agreements.
+* **Visma, ADP & SAP Activate Integration Rails:** Scaling automated payroll analytics directly within the client’s existing Visma, ADP, or SAP enterprise environments.
 
 ---
 

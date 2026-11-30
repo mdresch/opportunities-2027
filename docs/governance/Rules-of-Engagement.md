@@ -81,11 +81,11 @@ An engagement is **approved** only when **all required parties** below have expl
 
 1. **No credit card or P-card** as substitute for formal procurement.  
 2. **Invoice** to PO against the **contracting legal entity** with finance-required fields.  
-3. **Packaged SKU and consulting** use the **same** commercial rail (or pre-approved institutional partner rails via **RGP** or **ADP Marketplace** where enterprise MSAs are already active).  
+3. **Packaged SKU and consulting** use the **same** commercial rail (or pre-approved institutional partner rails via **Microsoft Marketplace**, **RGP**, **Visma**, **ADP**, or **SAP Activate** where enterprise MSAs or partner agreements are already active).  
 4. **No billable delivery** before written order covers **entity, scope, fee, and term**.  
 5. **No “expense it later”** or personal reimbursement paths.
 
-**Institutional Partner Rails (Microsoft Marketplace / RGP / ADP):** Where enterprise procurement rules prohibit adding new boutique vendors, CBa Consult engagements can be contracted under **Microsoft Commercial Marketplace (Azure Marketplace Private Offers with 100% MACC drawdown)**, **RGP’s Master Services Agreement**, or **ADP’s Partner Ecosystem**, inheriting their pre-cleared enterprise GDPR DPA, enterprise NDA, and unified vendor billing codes. Full protocol: [Client-Data-Protection-and-PII-Protocol.md §3](Client-Data-Protection-and-PII-Protocol.md).
+**Institutional Partner Rails (Microsoft / RGP / Visma / ADP / SAP Activate):** Where enterprise procurement rules prohibit adding new boutique vendors, CBa Consult engagements can be contracted under **Microsoft Commercial Marketplace (Azure Marketplace Private Offers with 100% MACC drawdown)**, **RGP’s Master Services Agreement**, or our certified partner rails across **Visma (Raet / Nmbrs)**, **ADP Marketplace**, and **SAP Activate (S/4HANA & SuccessFactors)**, inheriting their pre-cleared enterprise GDPR DPA, enterprise NDA, and unified vendor billing codes. Full protocol: [Client-Data-Protection-and-PII-Protocol.md §3](Client-Data-Protection-and-PII-Protocol.md).
 
 Full text: [Commercial-Engagement-Invoicing-and-Procurement-Policy.md](../research/Commercial-Engagement-Invoicing-and-Procurement-Policy.md).
 
