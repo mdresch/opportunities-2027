@@ -10,11 +10,18 @@
 
 ## Positioning
 
-> For **Chief Information Officers, Managing Partners, and General Counsel at law firms and corporate legal departments who need to adopt AI without risking legal privilege or client confidentiality breaches** (where accidental oversharing, cross-matter data contamination, or client AI opt-out clauses prevent rollout), the **Law Firm & Corporate Legal Purview Governance Pack** deploys Microsoft Purview, SharePoint Advanced Management, and Entra ID controls to establish automated ethical walls, privilege protections, and client-level AI exclusion boundaries.
+> For **Chief Information Officers, Managing Partners, and General Counsel at mid-sized law firms, boutique practices, and corporate legal departments who need to adopt AI without risking legal privilege or client confidentiality breaches** (where accidental oversharing, cross-matter data contamination, or client AI opt-out clauses prevent rollout), the **Law Firm & Corporate Legal Purview Governance Pack** deploys Microsoft Purview, SharePoint Advanced Management, and Entra ID controls to establish automated ethical walls, privilege protections, and client-level AI exclusion boundaries.
+>
+> **The Core Pitch:** *We don't sell legal AI tools; we build the enterprise infrastructure and governance (ethical walls, Microsoft Purview information barriers, and client-data isolation) so boutique and mid-sized firms can safely unleash tools like Harvey, CoCounsel, and Microsoft Copilot without risking malpractice or bar sanctions.*
 
 ---
 
-## What it is
+## Market Validation: The "Amplified Firm" Catalyst (Harvey AI 2026/2027)
+
+🟢 **Market Validation:** Validated by both the premier Dutch law firm case study (**Loyens & Loeff**, 1,600 employees in Microsoft *The Frontier Legal Leader*) and Harvey AI's definitive industry research report: **"The Amplified Firm: How Mid-Sized and Boutique Law Firms Use AI"**.
+* **The Asymmetric Advantage:** Mid-sized and boutique law firms capture disproportionately higher operational leverage from legal AI than mega-firms (Am Law 100 / Magic Circle), using it as an **asymmetric capacity multiplier** (30–50% matter capacity increase without linear headcount growth).
+* **The Core Adoption Blocker:** Managing Partners and Risk Committees at boutique and mid-sized firms are eager to adopt Harvey or Copilot, but are paralyzed by the fear of **confidentiality breaches, client privilege loss, and ethical wall cross-contamination**.
+* **CBa Consult’s Strategic Role:** We serve as the independent governance and infrastructure architect. We configure the tenant security boundaries, Purview legal labels, and information barriers that allow law firm partners to greenlight AI adoption with 100% fiduciary confidence.
 
 A specialized legal security and data governance implementation pack modelled on premier legal enterprise deployments (such as Loyens & Loeff): configures Microsoft Purview sensitivity labels tailored to attorney-client privilege, work product doctrine, and material non-public information (MNPI). Implements automated ethical walls and information barriers across SharePoint and Teams, establishes partitioned workspaces accommodating clients who explicitly opt out of AI processing, and configures Defender for Cloud audit trails meeting legal bar association ethics standards.
 
