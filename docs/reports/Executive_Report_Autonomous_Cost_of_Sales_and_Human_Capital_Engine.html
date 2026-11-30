@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBa Consult | Executive Architecture — Autonomous Cost of Sales & Human Capital Engine</title>
+<style>
+  /* =====================================================================
+     CBa Consult Executive Design System
+     Amplified Advisory Standard (A4 Print-Ready & Responsive)
+     ===================================================================== */
+  
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap');
+
+  :root {
+    /* CBa Consult Core Corporate Palette */
+    --cba-navy-darkest: #0a1727;
+    --cba-navy-primary: #10253f;       /* Core CBa Brand Navy */
+    --cba-navy-subhead: #142a48;
+    --cba-navy-border:  #163451;
+    --cba-text-dark:    #17243a;       /* Primary High-Contrast Dark Slate */
+    --cba-text-muted:   #40536b;       /* Secondary Muted Body Text */
+    --cba-border-subtle:#dae3e9;       /* 1px Card & Table Dividing Lines */
+    
+    /* CBa Signature Teal & Mint Accents */
+    --cba-mint-bright:  #64d4c4;       /* Eyebrow / Tag Mint */
+    --cba-mint-rule:    #48c5b2;       /* 3px Accent Rule Line */
+    --cba-teal-deep:    #075d68;       /* Deep Fiduciary Teal */
+    --cba-teal-mid:     #0c8b82;       /* Metric & Border Accent */
+    --cba-blue-accent:  #0052cc;       /* Enterprise Rail & PO Blue */
+    --cba-red-alert:    #991b1b;       /* Fiduciary Red Alert & Watermark */
+    
+    /* Functional Pillar Tints */
+    --pillar-1-fill:    #cff4ee;       /* Mint Tint (Statutory Waterfall) */
+    --pillar-1-accent:  #0c8b82;
+    --pillar-2-fill:    #eef5f7;       /* Ice Blue (Auction Agility) */
+    --pillar-2-accent:  #009698;
+    --pillar-3-fill:    #dff3f0;       /* Seafoam Tint (Fiduciary Close) */
+    --pillar-3-accent:  #0284c7;
+    --pillar-4-fill:    #e0ebf8;       /* Periwinkle/Navy Tint (IFRS 18) */
+    --pillar-4-accent:  #2563eb;
+    
+    /* Typography */
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Inter', Arial, Helvetica, sans-serif;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--cba-text-dark);
+    background-color: #dbe4ea;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    font-size: 9.3pt;
+  }
+
+  /* Document Sheet / Page Wrapper */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    margin: 20px auto;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    box-shadow: 0 10px 30px rgba(16, 37, 63, 0.12);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media print {
+    body { background: transparent; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      height: 297mm;
+      min-height: 297mm;
+    }
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE D: Dark Cosmic Bookend
+     ------------------------------------------------------------- */
+  .sheet-dark {
+    background: radial-gradient(circle at 85% 15%, #18385e 0%, var(--cba-navy-primary) 50%, var(--cba-navy-darkest) 100%);
+    color: #ffffff;
+    padding: 24mm 22mm;
+    justify-content: space-between;
+  }
+
+  /* Cosmic Background Orbital Lines */
+  .orbital-rings {
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 650px;
+    height: 650px;
+    pointer-events: none;
+  }
+
+  .orbital-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 212, 196, 0.16);
+  }
+
+  .ring-1 { width: 350px; height: 350px; top: 150px; right: 150px; }
+  .ring-2 { width: 500px; height: 500px; top: 75px; right: 75px; border-color: rgba(100, 212, 196, 0.25); }
+  .ring-3 { width: 650px; height: 650px; top: 0; right: 0; border-color: rgba(100, 212, 196, 0.12); }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--cba-mint-bright);
+    padding: 6px 14px;
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    color: #ffffff;
+  }
+
+  .brand-badge span {
+    color: var(--cba-mint-bright);
+  }
+
+  .cover-header {
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-category-eyebrow {
+    font-size: 8pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 700;
+  }
+
+  .cover-hero {
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 22mm;
+  }
+
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 36pt;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .cover-rule {
+    width: 48px;
+    height: 3px;
+    background-color: var(--cba-mint-rule);
+    margin-bottom: 18px;
+  }
+
+  .cover-tagline {
+    font-family: var(--font-serif);
+    font-size: 15pt;
+    font-style: italic;
+    color: #cff4ee;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .cover-subtitle {
+    font-size: 9.2pt;
+    color: #c4d1df;
+    max-width: 150mm;
+    line-height: 1.55;
+  }
+
+  .cover-footer {
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9cb1c9;
+  }
+
+  /* -------------------------------------------------------------
+     Inner Content Pages (CBa Light Editorial Theme)
+     ------------------------------------------------------------- */
+  .sheet-inner {
+    padding: 14mm 22mm 13mm;
+    background: #ffffff;
+    justify-content: space-between;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5mm;
+    border-bottom: 1px solid var(--cba-border-subtle);
+    padding-bottom: 4px;
+  }
+
+  .page-meta-tag {
+    font-size: 7.5pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-navy-subhead);
+    font-weight: 700;
+  }
+
+  .page-corner-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .page-title-block {
+    margin-bottom: 5mm;
+  }
+
+  .pillar-tag {
+    font-size: 7.8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .page-main-heading {
+    font-family: var(--font-serif);
+    font-size: 20pt;
+    font-weight: 600;
+    color: var(--cba-navy-primary);
+    line-height: 1.18;
+    margin-bottom: 4px;
+  }
+
+  .page-subheading {
+    font-size: 8.8pt;
+    color: var(--cba-text-muted);
+    line-height: 1.45;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE A: Asymmetric Two-Column Grid (58% / 38%)
+     ------------------------------------------------------------- */
+  .two-column-layout {
+    display: grid;
+    grid-template-columns: 58% 38%;
+    gap: 4%;
+    margin-bottom: 4mm;
+    align-items: start;
+  }
+
+  .col-analysis h3 {
+    font-family: var(--font-sans);
+    font-size: 9.8pt;
+    font-weight: 800;
+    color: var(--cba-navy-primary);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 2px;
+  }
+
+  .col-analysis p {
+    font-size: 8.6pt;
+    color: var(--cba-text-dark);
+    margin-bottom: 7px;
+    text-align: justify;
+    line-height: 1.5;
+  }
+
+  .col-analysis ul {
+    margin-left: 14px;
+    margin-bottom: 7px;
+    font-size: 8.5pt;
+    color: var(--cba-text-dark);
+  }
+
+  .col-analysis li {
+    margin-bottom: 3px;
+  }
+
+  /* Pull-Quote Cards (Right Column) */
+  .quote-card {
+    background: #f7fafc;
+    border-left: 3px solid var(--cba-teal-deep);
+    border-top: 1px solid var(--cba-border-subtle);
+    border-right: 1px solid var(--cba-border-subtle);
+    border-bottom: 1px solid var(--cba-border-subtle);
+    padding: 9px 12px;
+    margin-bottom: 7px;
+  }
+
+  .quote-card.alert-card {
+    border-left-color: var(--cba-red-alert);
+    background: #fef2f2;
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: 8.8pt;
+    font-style: italic;
+    color: var(--cba-navy-primary);
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+
+  .quote-author {
+    font-size: 7.2pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--cba-teal-deep);
+  }
+
+  .quote-author.alert-author {
+    color: var(--cba-red-alert);
+  }
+
+  .quote-affiliation {
+    font-size: 6.8pt;
+    color: var(--cba-text-muted);
+  }
+
+  /* Technical Specs & Data Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.6pt;
+    margin: 5px 0 8px;
+  }
+
+  .data-table th {
+    background: #10253f;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 5px 7px;
+    text-align: left;
+    border: 1px solid #10253f;
+  }
+
+  .data-table td {
+    padding: 4px 7px;
+    border: 1px solid var(--cba-border-subtle);
+    color: var(--cba-text-dark);
+  }
+
+  .data-table tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .data-table tr.highlight-row {
+    background: #eef8f6;
+    font-weight: 700;
+  }
+
+  .data-table tr.alert-row {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE B: Radial Framework Wheel Container
+     ------------------------------------------------------------- */
+  .framework-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1mm auto 3mm;
+  }
+
+  .radial-svg {
+    width: 154mm;
+    height: 154mm;
+    max-width: 100%;
+    filter: drop-shadow(0 4px 12px rgba(16, 37, 63, 0.08));
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE C: Full-Width Bottom Implication Card
+     ------------------------------------------------------------- */
+  .implication-card {
+    background: #f2faf8;
+    border: 1px solid #ccece6;
+    border-left: 3.5px solid var(--cba-teal-deep);
+    padding: 8px 14px;
+    margin-top: auto;
+    margin-bottom: 2mm;
+  }
+
+  .implication-header {
+    font-size: 7pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    margin-bottom: 2px;
+  }
+
+  .implication-content {
+    font-family: var(--font-serif);
+    font-size: 8.8pt;
+    font-style: italic;
+    color: #07474f;
+    line-height: 1.4;
+  }
+
+  .page-footer {
+    border-top: 1px solid var(--cba-border-subtle);
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.2pt;
+    color: var(--cba-text-muted);
+  }
+
+  /* Conclusion Path Forward */
+  .path-forward-block {
+    margin-top: 12mm;
+    border-top: 1px solid rgba(100, 212, 196, 0.3);
+    padding-top: 10mm;
+  }
+
+  .path-forward-title {
+    font-size: 8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 800;
+    margin-bottom: 8mm;
+  }
+
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 7mm;
+  }
+
+  .step-num {
+    font-size: 26pt;
+    font-weight: 800;
+    font-family: var(--font-sans);
+    color: var(--cba-mint-bright);
+    line-height: 0.9;
+    min-width: 42px;
+  }
+
+  .step-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+  }
+
+  .step-desc {
+    font-size: 8.8pt;
+    color: #c4d1df;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+  <!-- =============================================================
+       PAGE 1: COVER (DESIGN SIGNATURE D: Dark Cosmic Bookend)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="orbital-rings">
+      <div class="orbital-ring ring-1"></div>
+      <div class="orbital-ring ring-2"></div>
+      <div class="orbital-ring ring-3"></div>
+    </div>
+
+    <div class="cover-header">
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-category-eyebrow">Operating Architecture · OP-FIN-010 &amp; OP-FIN-009</div>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-rule"></div>
+      <h1 class="cover-title">The Autonomous Cost of Sales &amp; Human Capital Engine</h1>
+      <div class="cover-tagline">
+        Real-time CoS reconciliation, live auction margin calls, Days 23–3 provisional watermarking, and IFRS 18 statutory alignment.
+      </div>
+      <p class="cover-subtitle">
+        A unified management consulting operating architecture connecting statutory payroll disbursements, Collective Labor Agreement (CLA / CAO) cost structures, and autonomous agent tokenomics into cent-precision bidding agility and audited fiduciary financial truth.
+      </p>
+    </div>
+
+    <div class="cover-footer">
+      <span>CBa Consult · Management Consulting Architecture</span>
+      <span>Strategic Asset 1: Financial Truth</span>
+      <span>November 2026 / 2027 Roadmap</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 2: SIGNATURE ARCHITECTURE RADIAL FRAMEWORK WHEEL
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">CBa Consult Architecture Series · OP-FIN-010</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 5 5 A 18 18 0 0 1 35 5 Z" fill="#0c8b82" />
+        </svg>
+        <span class="page-meta-tag">Section 01 · System Wheel</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">CBa Consult Signature Framework</div>
+      <h2 class="page-main-heading">The Financial Truth &amp; Autonomous Cost Allocation Architecture</h2>
+      <p class="page-subheading">Sixteen capabilities across four core pillars bridging operational employee reality into governed financial truth.</p>
+    </div>
+
+    <div class="framework-container">
+      <svg class="radial-svg" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cbaHubGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#075d68" />
+            <stop offset="100%" stop-color="#0b1726" />
+          </radialGradient>
+          <filter id="hubShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.3"/>
+          </filter>
+        </defs>
+        <!-- 1. Outer Environment Ring: 6 Fiduciary Operating Conditions -->
+        <circle cx="320" cy="320" r="312" fill="#f2faf8" stroke="#dae3e9" stroke-width="1.2" />
+        <circle cx="320" cy="320" r="274" fill="#ffffff" stroke="#dae3e9" stroke-width="1.2" />
+        <line x1="594.00" y1="320.00" x2="632.00" y2="320.00" stroke="#9cdfd4" stroke-width="1.8" />
+        <line x1="457.00" y1="557.29" x2="476.00" y2="590.20" stroke="#9cdfd4" stroke-width="1.8" />
+        <line x1="183.00" y1="557.29" x2="164.00" y2="590.20" stroke="#9cdfd4" stroke-width="1.8" />
+        <line x1="46.00" y1="320.00" x2="8.00" y2="320.00" stroke="#9cdfd4" stroke-width="1.8" />
+        <line x1="183.00" y1="82.71" x2="164.00" y2="49.80" stroke="#9cdfd4" stroke-width="1.8" />
+        <line x1="457.00" y1="82.71" x2="476.00" y2="49.80" stroke="#9cdfd4" stroke-width="1.8" />
+        <path id="env-s1" d="M 43.27 271.20 A 281 281 0 0 0 139.38 104.74" fill="none" stroke="none" />
+        <path id="env-s2" d="M 223.89 55.95 A 281 281 0 0 0 416.11 55.95" fill="none" stroke="none" />
+        <path id="env-s3" d="M 500.62 104.74 A 281 281 0 0 0 596.73 271.20" fill="none" stroke="none" />
+        <path id="env-s4" d="M 424.32 606.61 A 305 305 0 0 1 620.37 372.96" fill="none" stroke="none" />
+        <path id="env-s5" d="M 123.95 553.64 A 305 305 0 0 1 424.32 606.61" fill="none" stroke="none" />
+        <path id="env-s6" d="M 19.63 267.04 A 305 305 0 0 1 123.95 553.64" fill="none" stroke="none" />
+        <text font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68" letter-spacing="0.3">
+          <textPath href="#env-s1" startOffset="50%" text-anchor="middle">Statutory CLA & wage floor protection</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68" letter-spacing="0.3">
+          <textPath href="#env-s2" startOffset="50%" text-anchor="middle">Automated 20% margin tender walk-away breaker</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68" letter-spacing="0.3">
+          <textPath href="#env-s3" startOffset="50%" text-anchor="middle">Cent-precision squad breakeven pricing</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68" letter-spacing="0.3">
+          <textPath href="#env-s4" startOffset="50%" text-anchor="middle">Mandatory Days 23–3 data watermarking</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68" letter-spacing="0.3">
+          <textPath href="#env-s5" startOffset="50%" text-anchor="middle">Zero-salary PII / GDPR-partitioned telemetry</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68" letter-spacing="0.3">
+          <textPath href="#env-s6" startOffset="50%" text-anchor="middle">IFRS 18 dual-ledger controller sign-off</textPath>
+        </text>
+        <!-- 2. Middle Ring: 16 Operational Outcomes -->
+        <path d="M 152.00 320.00 L 55.00 320.00 A 265 265 0 0 1 75.17 218.59 L 164.79 255.71 A 168 168 0 0 0 152.00 320.00 Z" fill="#e4f8f4" stroke="#ffffff" stroke-width="2" />
+        <path d="M 164.79 255.71 L 75.17 218.59 A 265 265 0 0 1 132.62 132.62 L 201.21 201.21 A 168 168 0 0 0 164.79 255.71 Z" fill="#e4f8f4" stroke="#ffffff" stroke-width="2" />
+        <path d="M 201.21 201.21 L 132.62 132.62 A 265 265 0 0 1 218.59 75.17 L 255.71 164.79 A 168 168 0 0 0 201.21 201.21 Z" fill="#e4f8f4" stroke="#ffffff" stroke-width="2" />
+        <path d="M 255.71 164.79 L 218.59 75.17 A 265 265 0 0 1 320.00 55.00 L 320.00 152.00 A 168 168 0 0 0 255.71 164.79 Z" fill="#e4f8f4" stroke="#ffffff" stroke-width="2" />
+        <path d="M 320.00 152.00 L 320.00 55.00 A 265 265 0 0 1 421.41 75.17 L 384.29 164.79 A 168 168 0 0 0 320.00 152.00 Z" fill="#e1f5f6" stroke="#ffffff" stroke-width="2" />
+        <path d="M 384.29 164.79 L 421.41 75.17 A 265 265 0 0 1 507.38 132.62 L 438.79 201.21 A 168 168 0 0 0 384.29 164.79 Z" fill="#e1f5f6" stroke="#ffffff" stroke-width="2" />
+        <path d="M 438.79 201.21 L 507.38 132.62 A 265 265 0 0 1 564.83 218.59 L 475.21 255.71 A 168 168 0 0 0 438.79 201.21 Z" fill="#e1f5f6" stroke="#ffffff" stroke-width="2" />
+        <path d="M 475.21 255.71 L 564.83 218.59 A 265 265 0 0 1 585.00 320.00 L 488.00 320.00 A 168 168 0 0 0 475.21 255.71 Z" fill="#e1f5f6" stroke="#ffffff" stroke-width="2" />
+        <path d="M 488.00 320.00 L 585.00 320.00 A 265 265 0 0 1 564.83 421.41 L 475.21 384.29 A 168 168 0 0 0 488.00 320.00 Z" fill="#e1f2fd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 475.21 384.29 L 564.83 421.41 A 265 265 0 0 1 507.38 507.38 L 438.79 438.79 A 168 168 0 0 0 475.21 384.29 Z" fill="#e1f2fd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 438.79 438.79 L 507.38 507.38 A 265 265 0 0 1 421.41 564.83 L 384.29 475.21 A 168 168 0 0 0 438.79 438.79 Z" fill="#e1f2fd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 384.29 475.21 L 421.41 564.83 A 265 265 0 0 1 320.00 585.00 L 320.00 488.00 A 168 168 0 0 0 384.29 475.21 Z" fill="#e1f2fd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 320.00 488.00 L 320.00 585.00 A 265 265 0 0 1 218.59 564.83 L 255.71 475.21 A 168 168 0 0 0 320.00 488.00 Z" fill="#e6effd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 255.71 475.21 L 218.59 564.83 A 265 265 0 0 1 132.62 507.38 L 201.21 438.79 A 168 168 0 0 0 255.71 475.21 Z" fill="#e6effd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 201.21 438.79 L 132.62 507.38 A 265 265 0 0 1 75.17 421.41 L 164.79 384.29 A 168 168 0 0 0 201.21 438.79 Z" fill="#e6effd" stroke="#ffffff" stroke-width="2" />
+        <path d="M 164.79 384.29 L 75.17 421.41 A 265 265 0 0 1 55.00 320.00 L 152.00 320.00 A 168 168 0 0 0 164.79 384.29 Z" fill="#e6effd" stroke="#ffffff" stroke-width="2" />
+        <!-- Outcome 1.1 -->
+        <text x="106.2" y="266.5" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="106.2" dy="0" font-size="11.2" font-weight="900" fill="#043b34">1.1</tspan>
+          <tspan x="106.2" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">7-Layer Policy</tspan>
+          <tspan x="106.2" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">Engine</tspan>
+        </text>
+        <!-- Outcome 1.2 -->
+        <text x="138.7" y="187.9" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="138.7" dy="0" font-size="11.2" font-weight="900" fill="#043b34">1.2</tspan>
+          <tspan x="138.7" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">1,500-Hour</tspan>
+          <tspan x="138.7" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">Capacity Base</tspan>
+        </text>
+        <!-- Outcome 1.3 -->
+        <text x="198.9" y="127.7" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="198.9" dy="0" font-size="11.2" font-weight="900" fill="#043b34">1.3</tspan>
+          <tspan x="198.9" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">Asset, Car &</tspan>
+          <tspan x="198.9" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">Flex Loading</tspan>
+        </text>
+        <!-- Outcome 1.4 -->
+        <text x="277.5" y="95.2" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="277.5" dy="0" font-size="11.2" font-weight="900" fill="#043b34">1.4</tspan>
+          <tspan x="277.5" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">CLA Indexation</tspan>
+          <tspan x="277.5" dy="12.2" font-size="8.8" font-weight="700" fill="#043b34">& Wtp Rules</tspan>
+        </text>
+        <!-- Outcome 2.1 -->
+        <text x="362.5" y="95.2" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="362.5" dy="0" font-size="11.2" font-weight="900" fill="#013e42">2.1</tspan>
+          <tspan x="362.5" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">Cent-Precision</tspan>
+          <tspan x="362.5" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">Breakeven Math</tspan>
+        </text>
+        <!-- Outcome 2.2 -->
+        <text x="441.1" y="127.7" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="441.1" dy="0" font-size="11.2" font-weight="900" fill="#013e42">2.2</tspan>
+          <tspan x="441.1" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">Live Margin Calls</tspan>
+          <tspan x="441.1" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">in Tender</tspan>
+        </text>
+        <!-- Outcome 2.3 -->
+        <text x="501.3" y="187.9" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="501.3" dy="0" font-size="11.2" font-weight="900" fill="#013e42">2.3</tspan>
+          <tspan x="501.3" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">Automated Walk-</tspan>
+          <tspan x="501.3" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">Away Breakers</tspan>
+        </text>
+        <!-- Outcome 2.4 -->
+        <text x="533.8" y="266.5" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="533.8" dy="0" font-size="11.2" font-weight="900" fill="#013e42">2.4</tspan>
+          <tspan x="533.8" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">Tokenized Agent</tspan>
+          <tspan x="533.8" dy="12.2" font-size="8.8" font-weight="700" fill="#013e42">FinOps Capacity</tspan>
+        </text>
+        <!-- Outcome 3.1 -->
+        <text x="533.8" y="351.5" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="533.8" dy="0" font-size="11.2" font-weight="900" fill="#023d61">3.1</tspan>
+          <tspan x="533.8" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">Days 23–3 Data</tspan>
+          <tspan x="533.8" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">Watermark Tag</tspan>
+        </text>
+        <!-- Outcome 3.2 -->
+        <text x="501.3" y="430.1" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="501.3" dy="0" font-size="11.2" font-weight="900" fill="#023d61">3.2</tspan>
+          <tspan x="501.3" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">KPI Whitelist</tspan>
+          <tspan x="501.3" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">Lock (6 Only)</tspan>
+        </text>
+        <!-- Outcome 3.3 -->
+        <text x="441.1" y="490.3" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="441.1" dy="0" font-size="11.2" font-weight="900" fill="#023d61">3.3</tspan>
+          <tspan x="441.1" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">€0.00 Absorption</tspan>
+          <tspan x="441.1" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">Variance Tie</tspan>
+        </text>
+        <!-- Outcome 3.4 -->
+        <text x="362.5" y="522.8" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="362.5" dy="0" font-size="11.2" font-weight="900" fill="#023d61">3.4</tspan>
+          <tspan x="362.5" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">WIP vs. GAAP</tspan>
+          <tspan x="362.5" dy="12.2" font-size="8.8" font-weight="700" fill="#023d61">Separation</tspan>
+        </text>
+        <!-- Outcome 4.1 -->
+        <text x="277.5" y="522.8" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="277.5" dy="0" font-size="11.2" font-weight="900" fill="#0e2b61">4.1</tspan>
+          <tspan x="277.5" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">Operating Profit</tspan>
+          <tspan x="277.5" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">Subtotal Gate</tspan>
+        </text>
+        <!-- Outcome 4.2 -->
+        <text x="198.9" y="490.3" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="198.9" dy="0" font-size="11.2" font-weight="900" fill="#0e2b61">4.2</tspan>
+          <tspan x="198.9" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">¶78–83 Nature</tspan>
+          <tspan x="198.9" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">Crosswalk Note</tspan>
+        </text>
+        <!-- Outcome 4.3 -->
+        <text x="138.7" y="430.1" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="138.7" dy="0" font-size="11.2" font-weight="900" fill="#0e2b61">4.3</tspan>
+          <tspan x="138.7" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">¶117 MPM Owner</tspan>
+          <tspan x="138.7" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">Separation</tspan>
+        </text>
+        <!-- Outcome 4.4 -->
+        <text x="106.2" y="351.5" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="106.2" dy="0" font-size="11.2" font-weight="900" fill="#0e2b61">4.4</tspan>
+          <tspan x="106.2" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">WORM Immutable</tspan>
+          <tspan x="106.2" dy="12.2" font-size="8.8" font-weight="700" fill="#0e2b61">Audit Ledger</tspan>
+        </text>
+        <!-- 3. Inner Ring: 4 Core Strategic Pillars -->
+        <path d="M 242.00 320.00 L 152.00 320.00 A 168 168 0 0 1 320.00 152.00 L 320.00 242.00 A 78 78 0 0 0 242.00 320.00 Z" fill="#0c8b82" stroke="#ffffff" stroke-width="2.5" />
+        <text x="233.7" y="226.7" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="233.7" dy="0" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">STATUTORY</tspan>
+          <tspan x="233.7" dy="17" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">WATERFALL</tspan>
+        </text>
+        <path d="M 320.00 242.00 L 320.00 152.00 A 168 168 0 0 1 488.00 320.00 L 398.00 320.00 A 78 78 0 0 0 320.00 242.00 Z" fill="#009698" stroke="#ffffff" stroke-width="2.5" />
+        <text x="406.3" y="226.7" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="406.3" dy="0" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">AUCTION</tspan>
+          <tspan x="406.3" dy="17" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">AGILITY</tspan>
+        </text>
+        <path d="M 398.00 320.00 L 488.00 320.00 A 168 168 0 0 1 320.00 488.00 L 320.00 398.00 A 78 78 0 0 0 398.00 320.00 Z" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+        <text x="406.3" y="399.3" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="406.3" dy="0" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">FIDUCIARY</tspan>
+          <tspan x="406.3" dy="17" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">CLOSE</tspan>
+        </text>
+        <path d="M 320.00 398.00 L 320.00 488.00 A 168 168 0 0 1 152.00 320.00 L 242.00 320.00 A 78 78 0 0 0 320.00 398.00 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" />
+        <text x="233.7" y="399.3" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="233.7" dy="0" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">IFRS 18</tspan>
+          <tspan x="233.7" dy="17" font-size="14.0" font-weight="900" letter-spacing="0.4" fill="#ffffff">GOVERNANCE</tspan>
+        </text>
+        <!-- 4. Center Fiduciary Hub -->
+        <circle cx="320" cy="320" r="78" fill="url(#cbaHubGrad)" stroke="#ffffff" stroke-width="3.5" filter="url(#hubShadow)" />
+        <text x="320" y="303" text-anchor="middle" font-family="'Newsreader', Georgia, serif">
+          <tspan x="320" dy="0" font-size="16.5" font-weight="700" fill="#64d4c4">CBa Consult</tspan>
+        </text>
+        <text x="320" y="324" text-anchor="middle" font-family="'Newsreader', Georgia, serif">
+          <tspan x="320" dy="0" font-size="13.5" font-style="italic" font-weight="400" fill="#ffffff">Financial Truth</tspan>
+        </text>
+        <text x="320" y="344" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="320" dy="0" font-size="7.8" font-weight="900" letter-spacing="1.4" fill="#a7f3d0">STANDARD ALL-IN CoS</tspan>
+        </text>
+      </svg>
+    </div>
+
+    <!-- Implication Anchor -->
+    <div class="implication-card">
+      <div class="implication-header">F I D U C I A R Y   I M P L I C A T I O N</div>
+      <div class="implication-content">
+        Commercial velocity does not require financial blindness: by anchoring real-time autonomous bidding to statutory CLA floors and loaded 1,500-hour rates, firms achieve unassailable auction agility while preserving audit-tested IFRS 18 Operating Profit.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult · Management Consulting Architecture</span>
+      <span>Page 02</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 3: THE OPERATIONAL ENGINE (Rate Waterfall & Auction Agility)
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">Pillar 01 &amp; 02 · Operational Engine</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 5 5 A 18 18 0 0 1 20 2 Z" fill="#0c8b82" />
+        </svg>
+        <span class="page-meta-tag">Section 1.1–2.4</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">Pillar 01 &amp; 02 · Rate Engine &amp; Auction Agility</div>
+      <h2 class="page-main-heading">From Statutory Payroll to Cent-Precision Auction Agility</h2>
+      <p class="page-subheading">How effective-dated 7-layer rate normalization and live capacity weighting power aggressive tender bidding without margin leakage.</p>
+    </div>
+
+    <div class="two-column-layout">
+      <!-- Left Column: Analytical Narrative (58%) -->
+      <div class="col-analysis">
+        <h3>1.1 The 7-Layer Statutory-to-Contract Rate Waterfall</h3>
+        <p>
+          Traditional professional services price engagements using static spreadsheet rate cards. CBa Consult’s <strong>7-Layer Waterfall (`OP-FIN-010`)</strong> decomposes every resource’s economic cost across seven versioned layers: <em>Global Policy &rarr; Country Tax/Social &rarr; Sector Levies &rarr; CLA/CAO Scales &rarr; Entity Overheads &rarr; Division Bench &rarr; Individual Contract</em>.
+        </p>
+        <p>
+          Rooted in Menno Drescher’s 2005–2006 unified-payroll baseline methodology, the engine includes company car fleet leases, hardware depreciation, study budgets, health schemes, and flex-cafeteria elections directly into the cost base. It anchors all hourly costs to <strong>1,500 net billable hours/year per FTE</strong> (~72.1% net utilization on a 2,080-hr year), neutralizing split-week calendar breaks.
+        </p>
+
+        <h3>1.2 Cent-Precision Breakeven &amp; Live Auction Calls</h3>
+        <p>
+          In live procurement auctions and competitive RFP tenders, margin compression occurs when firms guess their cost floor. The autonomous bidding engine calculates the <strong>exact mathematical breakeven price down to the cent</strong>:
+        </p>
+        <p style="background: #f7fafc; border-left: 2px solid #075d68; padding: 4px 8px; font-family: monospace; font-size: 8pt; margin: 4px 0;">
+          P_breakeven = &Sigma;(H_k &times; R_allin^CoS) + &Sigma;(T_m &times; C_token) + Surcharges
+        </p>
+        <p>
+          When competitor bids drop, the engine triggers automated walk-away breakers or executes real-time dynamic squad re-weighting—substituting routine hours with validated agentic workflows (`OP-DTX-004`) to restore gross margin to &ge;35% without raising the client bid.
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Auction Threshold Level</th>
+              <th>Formula Anchor</th>
+              <th>Autonomous Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>Optimal Commercial Target</strong></td>
+              <td>CoS &divide; (1 - 0.45)</td>
+              <td>Auto-Bid Authorized (&ge;45% Margin)</td>
+            </tr>
+            <tr>
+              <td><strong>Minimum Fiduciary Floor</strong></td>
+              <td>CoS &divide; (1 - 0.28)</td>
+              <td>Approaching Breaker (28% Margin)</td>
+            </tr>
+            <tr class="alert-row">
+              <td><strong>Hard Walk-Away Breaker</strong></td>
+              <td>CoS &divide; (1 - 0.20)</td>
+              <td>Programmatic Stop (&lt;20% Margin)</td>
+            </tr>
+            <tr class="alert-row">
+              <td><strong>Statutory / CLA Floor</strong></td>
+              <td>CoS (0% Margin)</td>
+              <td>Hard Legal Rejection (Blocked)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Column: Solid Left-Border Pull-Quotes & Cards (38%) -->
+      <div class="col-quotes">
+        <div class="quote-card">
+          <p class="quote-text">
+            “In reverse auctions, our partners used to bid on gut feel and regret it on Day 1. Now, our pricing bot has the live CLA cost floor down to the cent. We win tenders with absolute margin certainty.”
+          </p>
+          <div class="quote-author">Commercial Director</div>
+          <div class="quote-affiliation">International Advisory &amp; Engineering Practice</div>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">
+            “Incorporating company cars, pension shifts, and laptops into a standard 1,500-hour rate eliminated our €400k monthly absorption variance. P&amp;L margin is finally identical to reality.”
+          </p>
+          <div class="quote-author">Chief Financial Officer</div>
+          <div class="quote-affiliation">European Technology Services Group</div>
+        </div>
+
+        <div class="quote-card alert-card">
+          <p class="quote-text">
+            “The programmatic 20% walk-away breaker stopped a rogue partner from committing us to a loss-making multi-year framework. Fiduciary guardrails protect the firm’s equity.”
+          </p>
+          <div class="quote-author alert-author">Managing Partner</div>
+          <div class="quote-affiliation">Mid-Market Professional Firm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Implication Anchor -->
+    <div class="implication-card">
+      <div class="implication-header">O P E R A T I O N A L   I M P L I C A T I O N</div>
+      <div class="implication-content">
+        When commercial dealmakers know their statutory cost floor down to the cent, negotiations shift from speculative discounting to mathematical certainty.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult · Practice Framework</span>
+      <span>Page 03</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 4: FIDUCIARY CLOSE & IFRS 18 STATUTORY ALIGNMENT
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">Pillar 03 &amp; 04 · Fiduciary Close &amp; IFRS 18</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 35 5 A 18 18 0 0 1 35 35 Z" fill="#0284c7" />
+        </svg>
+        <span class="page-meta-tag">Section 3.1–4.4</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">Pillar 03 &amp; 04 · Fiduciary Close &amp; Statutory Governance</div>
+      <h2 class="page-main-heading">Days 23–3 Watermarking &amp; IFRS 18 Operating Profit Alignment</h2>
+      <p class="page-subheading">Mandatory visual watermarking, the 6 whitelisted real-time KPIs, and IFRS 18 ¶78–83 Nature-to-Function audit reconciliations.</p>
+    </div>
+
+    <div class="two-column-layout">
+      <!-- Left Column: Analytical Narrative (58%) -->
+      <div class="col-analysis">
+        <h3>3.1 Days 23–3 Provisional Watermarking &amp; The KPI Whitelist</h3>
+        <p>
+          Under the CBa Consult continuous close model (`OP-FIN-009`), payroll locks on the <strong>23rd of the month</strong>, while GL sub-ledgers close on the <strong>3rd business day</strong>. During this window, all data is legally unclosed.
+        </p>
+        <p>
+          Every report, dashboard, and API endpoint generated between Day 23 and Day 3+ is programmatically watermarked: <strong><code>PROVISIONAL — DAYS 23–3 UNATTESTED</code></strong>. To protect fiduciary truth, only <strong>six deterministic, bank-settled, or locked metrics</strong> qualify as Official Real-Time KPIs before the 3rd:
+        </p>
+        <ul style="font-size: 8pt; line-height: 1.4; margin-bottom: 5px;">
+          <li><strong>1. Cleared Cash &amp; Runway:</strong> Daily reconciled bank balance.</li>
+          <li><strong>2. Collected Cash Receipts:</strong> Bank-settled cash-basis AR.</li>
+          <li><strong>3. Locked Payroll Cost:</strong> Payroll system locked on the 23rd.</li>
+          <li><strong>4. Committed PO Spend:</strong> Approved ERP commitments.</li>
+          <li><strong>5. Billable Hours &amp; Utilization:</strong> Logged HRIS unit counts.</li>
+          <li><strong>6. Close Match Readiness %:</strong> Process tie-out score (`FIN-CC-10`).</li>
+        </ul>
+        <p style="font-size: 8pt; color: #991b1b; font-weight: 700; margin-bottom: 6px;">
+          ⛔ Accrued Revenue, Gross Margin, and Operating Profit remain strictly Flash/Provisional until post-3rd Controller sign-off.
+        </p>
+
+        <h3>3.2 IFRS 18 Operating Profit &amp; ¶78–83 Nature Tie-Out</h3>
+        <p>
+          Effective 1 January 2027, <strong>IFRS 18</strong> mandates an official <strong>Operating Profit subtotal</strong> and requires entities reporting by Function to disclose an operating expense analysis by <strong>Nature</strong> in a single note (&para;78–83):
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nature of Expense (&para;78–83)</th>
+              <th>Function: CoS</th>
+              <th>Function: SG&amp;A</th>
+              <th>Total Operating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gross Wages &amp; CLA Accruals</td>
+              <td>&euro;2,450,000</td>
+              <td>&euro;620,000</td>
+              <td>&euro;3,070,000</td>
+            </tr>
+            <tr>
+              <td>Statutory Social Security</td>
+              <td>&euro;485,000</td>
+              <td>&euro;122,000</td>
+              <td>&euro;607,000</td>
+            </tr>
+            <tr>
+              <td>Pension Premiums (Wtp Tier)</td>
+              <td>&euro;312,000</td>
+              <td>&euro;78,000</td>
+              <td>&euro;390,000</td>
+            </tr>
+            <tr>
+              <td>Fleet Lease &amp; Mobility Load</td>
+              <td>&euro;215,000</td>
+              <td>&euro;45,000</td>
+              <td>&euro;260,000</td>
+            </tr>
+            <tr>
+              <td>Hardware/Tool Depreciation</td>
+              <td>&euro;84,000</td>
+              <td>&euro;36,000</td>
+              <td>&euro;120,000</td>
+            </tr>
+            <tr>
+              <td>Cloud Compute &amp; AI Tokens</td>
+              <td>&euro;46,000</td>
+              <td>&euro;18,000</td>
+              <td>&euro;64,000</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>TOTAL OPERATING EXPENSES</strong></td>
+              <td><strong>&euro;3,592,000</strong></td>
+              <td><strong>&euro;919,000</strong></td>
+              <td><strong>&euro;4,511,000</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Column: Solid Left-Border Pull-Quotes & Controls (38%) -->
+      <div class="col-quotes">
+        <div class="quote-card">
+          <p class="quote-text">
+            “Watermarking provisional views between the 23rd and the 3rd stopped executives from presenting flash numbers to lenders. Our financial governance is now iron-clad.”
+          </p>
+          <div class="quote-author">Head of Internal Audit</div>
+          <div class="quote-affiliation">AEX Listed Financial Services Group</div>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">
+            “IFRS 18 &para;117 owner separation resolved our biggest reporting friction: commercial leads run operational margin calls, but the Controller owns the statutory Operating Profit reconciliation.”
+          </p>
+          <div class="quote-author">Group Financial Controller</div>
+          <div class="quote-affiliation">European Advisory Network</div>
+        </div>
+
+        <!-- IFRS 18 MPM Governance Card -->
+        <div class="quote-card" style="border-left-color: #2563eb; background: #f0f4ff;">
+          <div style="font-size: 7.2pt; font-weight: 800; text-transform: uppercase; color: #2563eb; margin-bottom: 3px;">
+            IFRS 18 &para;117 MPM Owner Separation
+          </div>
+          <p style="font-size: 8pt; color: #1e3a8a; line-height: 1.35; margin-bottom: 4px;">
+            <strong>Commercial Lead:</strong> Owns operational MPMs (Real-Time Gross Margin, Squad Contribution).<br>
+            <strong>Fiduciary Controller:</strong> Owns statutory Operating Profit &amp; official IFRS reconciliation.<br>
+            <em>Zero cross-posting or unauthorized GL manipulation permitted.</em>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Implication Anchor -->
+    <div class="implication-card">
+      <div class="implication-header">S T A T U T O R Y   I M P L I C A T I O N</div>
+      <div class="implication-content">
+        Operational metrics drive agility; statutory controls protect equity. By separating operational MPMs from audited IFRS 18 Operating Profit, firms achieve speed without regulatory exposure.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult · Practice Framework</span>
+      <span>Page 04</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 5: CONCLUSION (DESIGN SIGNATURE D: Dark Inversion Bookend)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="cover-header">
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-category-eyebrow">Fiduciary Governance Standard</div>
+    </div>
+
+    <div style="margin-top: 10mm; margin-bottom: 15mm;">
+      <div style="font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: var(--cba-mint-bright); font-weight: 700; margin-bottom: 8px;">
+        THE FIDUCIARY CONCLUSION
+      </div>
+      <h2 style="font-family: var(--font-serif); font-size: 26pt; font-weight: 400; color: #ffffff; line-height: 1.15; margin-bottom: 10px;">
+        Bridging Operational Reality to Financial Truth.
+      </h2>
+      <p style="font-family: var(--font-serif); font-size: 10.5pt; color: #cff4ee; line-height: 1.45; max-width: 155mm;">
+        Real-time autonomous accounting is not speculative automation. It is the rigorous alignment of statutory payroll, Collective Labor Agreements, live auction guardrails, and IFRS 18 compliance into a single source of financial truth.
+      </p>
+
+      <!-- The Path Forward: 3 Numbered Steps in CBa Mint -->
+      <div class="path-forward-block">
+        <div class="path-forward-title">The Path Forward for Executive Leadership</div>
+        
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Calibrate the 7-Layer Rate Waterfall.</div>
+            <div class="step-desc">Replace outdated blended rate sheets with an effective-dated All-In CoS Rate Register anchored to 1,500 net billable hours, incorporating fleet leases, pension shifts, and CLA wage scales.</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Enforce Live Auction Walk-Away Breakers.</div>
+            <div class="step-desc">Equip bidding squads and autonomous pricing bots with cent-precision breakeven models and programmatic 20% margin breakers to win tenders aggressively without margin destruction.</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Lock Days 23–3 Watermarking &amp; IFRS 18 Controls.</div>
+            <div class="step-desc">Establish strict dual-ledger owner separation: empower commercial leaders with operational MPMs while the Controller enforces the &para;78–83 Nature tie-out and statutory Operating Profit integrity.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>cba-consult.com · confidential executive readout</span>
+      <span>Strategic Asset 1: Financial Truth · 2026–2027</span>
+    </div>
+  </div>
+
+</body>
+</html>
