@@ -57,6 +57,16 @@ opportunities:
       - Build on Compensation and Benefits Practice
       - Financial Models
 
+  OP-FIN-014_Finance_AI_FinOps:
+    id: OP-FIN-014
+    folders:
+      - Financial Models
+      - Build Shared Servcies Operations
+      - Build a CoPilot Demo
+    notes:
+      - "Activated candidate from Microsoft The Frontier Finance Leader eBook."
+      - "Bridges Azure OpenAI / Copilot consumption metrics to CFO unit costing and IAS 38."
+
   OP-HR-002_HR_Operating_Model_Maturity:
     id: OP-HR-002
     folders:

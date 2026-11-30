@@ -161,6 +161,7 @@ A gauge against a quota:
 - `percent`: a value between -1 and 1 reads as a ratio (0.807 reads 80.7%), a larger value reads as a percentage already (80.7 reads 80.7%). Return one or the other consistently in a tile, never a mix.
 - `currency`: put the currency symbol in `unit`, for example `unit: "€"`.
 - `duration-h`: hours, for time spent (calendar hours, resolution time).
+- `duration`: seconds read as minutes and seconds (83 reads 1m 23s), for time on a page or per user.
 
 `unit` is an optional suffix after the number for every other format ("tickets", "ms").
 
@@ -243,6 +244,13 @@ The project's PandaOS board. No `ref`. Collection `tickets` with fields `list`, 
 
 - **Calendar** (`kind: "calendar"`): prefer the `events` collection when offered, with `hours` and `attendees` as numeric metrics and `start` as the time field. The named measures `hours` (hours in timed events), `events` (how many) and `event_list` (a table) still work, each with an optional calendar.
 - **Sheets** (`kind: "sheets"`): `table`, `row_count` or `column_sum` over a spreadsheet link and a range like `Signups!A1:D`. The first row is the header. Sheets ignore the dashboard range.
+
+### Google Analytics and Search Console
+
+Both appear only when the app is connected and Experimental Features is on. `ref` is the GA4 property (`properties/123`) or the Search Console site (`sc-domain:example.com`) that `dashboard_sources` returns, and both follow the dashboard range.
+
+- **Google Analytics** (`kind: "ga4"`): `metric` takes `params.metric` (a number tile, or a line or area chart per day); `breakdown` takes `params.dimension` and `params.metric`, plus `params.metrics` for extra table columns; `realtime` reads the last 30 minutes, optionally by `params.dimension`. Engagement time uses `format: "duration"`, rates `percent`.
+- **Search Console** (`kind: "search-console"`): the same `metric` and `breakdown` measures over clicks, impressions, CTR and average position, broken down by search term, page, country, device or search appearance. A lower average position reads as good on its own, so it needs no `goodDirection`. Its data arrives about two days late.
 
 ### Other connected app collections
 

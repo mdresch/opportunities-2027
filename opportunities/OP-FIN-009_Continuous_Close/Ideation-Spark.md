@@ -33,16 +33,17 @@ Bridge the 23rd-payroll close (when real-time payroll data becomes available) to
 
 ## Market Validation
 
-🟢🟢 Proprietary provenance (2007–2008 RGP) + market-validated by 2027 Gartner FCCS & BlackLine Agentic Financial Operations trends. See the [Real-Time Finance Companion](../../inventory-of-ideas.md#real-time-finance-approach--official-kpi-candidates-op-fin-009-companion) for the detailed KPI/approach companion section.
+🟢🟢 Proprietary provenance (2007–2008 RGP) + market-validated by 2027 Gartner FCCS & BlackLine Agentic Financial Operations trends. Validated as Use Case 01 (*Compress Monthly Close & Explain Variance*) in Microsoft's [*The Frontier Finance Leader*](file:///c:/Users/menno/Projects/oppurtunities-2027/docs/crosswalk/Microsoft-Frontier-Finance-Leader-eBook-Finance-Map.md) whitepaper (SRGCM17234). See the [Real-Time Finance Companion](../../inventory-of-ideas.md#real-time-finance-approach--official-kpi-candidates-op-fin-009-companion) for the detailed KPI/approach companion section.
 
 ## Existing Assets to Draw On
 
 - 2007–2008 RGP baseline P&L & Balance Sheet specification and payroll-closure methodology (personal IP, not yet written up as a standalone asset file — first task of Tier 2 research is to get this documented).
 - [One_Pager_OP-FIN-009_Continuous_Close.md](One_Pager_OP-FIN-009_Continuous_Close.md) — client-facing one-pager already drafted.
+- [Microsoft Frontier Finance Leader Crosswalk](file:///c:/Users/menno/Projects/oppurtunities-2027/docs/crosswalk/Microsoft-Frontier-Finance-Leader-eBook-Finance-Map.md) — Mapping to Copilot/Dynamics 365 close package assembly and subledger automation.
 
 ## Related Opportunities
 
-`OP-FIN-001`, `OP-FIN-002`, `OP-FIN-008` (absorbed into the bridge) · `OP-FIN-010` (next layer: rate engine) · `OP-STR-004`/`OP-STR-005` (M&A/PMI financial harmonization)
+`OP-FIN-001`, `OP-FIN-002`, `OP-FIN-008` (absorbed into the bridge) · `OP-FIN-010` (next layer: rate engine) · `OP-FIN-013` (AI-in-ICFR audit readiness) · `OP-FIN-014` (Finance AI FinOps & capacity economics) · `OP-STR-004`/`OP-STR-005` (M&A/PMI financial harmonization)
 
 ## Next Steps (Tier 2 → Pilot Gate)
 

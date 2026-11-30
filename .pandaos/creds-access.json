@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "files": {
+    ".env.example": {
+      "PORT": "no-access",
+      "NODE_ENV": "no-access",
+      "ADMIN_USERNAME": "no-access",
+      "ADMIN_PASSWORD": "no-access",
+      "RESEND_API_KEY": "no-access",
+      "RESEND_FROM_EMAIL": "no-access",
+      "SCOPING_NOTIFY_EMAIL": "no-access",
+      "SCOPING_WEBHOOK_URL": "no-access",
+      "SCOPING_WEBHOOK_SECRET": "no-access"
+    }
+  }
+}

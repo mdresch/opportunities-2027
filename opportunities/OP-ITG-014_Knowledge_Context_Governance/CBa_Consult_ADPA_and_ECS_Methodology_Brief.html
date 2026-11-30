@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBa Consult — ADPA &amp; ECS Methodologies One-Pager</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 7.5mm 9.5mm;
+    }
+
+    :root {
+      --navy-dark: #0D1B2A;
+      --navy-primary: #1F4E79;
+      --cyan-accent: #00A8E8;
+      --teal: #0C8B82;
+      --amber: #D97706;
+      --slate-bg: #F2F5F9;
+      --slate-border: #CBD5E1;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: #FFFFFF;
+      font-size: 7.9pt;
+      line-height: 1.27;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-frame {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .header-bar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 9px 14px;
+      border-bottom: 3px solid var(--cyan-accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .kicker {
+      font-size: 6.7pt;
+      font-weight: 700;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-size: 13.8pt;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 7.8pt;
+      color: #E2E8F0;
+      margin-top: 2px;
+    }
+
+    .meta-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(0, 168, 232, 0.18);
+      border: 1px solid var(--cyan-accent);
+      color: #E0F2FE;
+      font-size: 6.7pt;
+      font-weight: 700;
+      padding: 2.5px 7px;
+      border-radius: 3px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .meta-author {
+      font-size: 6.9pt;
+      color: #CBD5E1;
+      line-height: 1.25;
+    }
+
+    /* Thesis Box */
+    .thesis-box {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-left: 4px solid var(--cyan-accent);
+      border-radius: 4px;
+      padding: 5.5px 10px;
+      margin-bottom: 6px;
+      font-size: 7.6pt;
+    }
+
+    .thesis-box strong {
+      color: var(--navy-dark);
+    }
+
+    /* Section Headings */
+    .sec-hdr {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      border-bottom: 1.5px solid var(--cyan-accent);
+      padding-bottom: 1.5px;
+      margin: 5.5px 0 4.5px 0;
+    }
+
+    /* 6-Layer Architecture Stack */
+    .stack-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-border);
+      border-radius: 4px;
+      padding: 6px 7px;
+      margin-bottom: 6px;
+    }
+
+    .stack-steps {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .stack-node {
+      flex: 1;
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-radius: 3.5px;
+      padding: 4px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stack-node.adpa {
+      background: #F0F9FF;
+      border: 1.2px solid var(--cyan-accent);
+    }
+
+    .stack-node.ecs {
+      background: #F0FDFA;
+      border: 1.2px solid var(--teal);
+    }
+
+    .stack-node.assure {
+      background: #FFFBEB;
+      border: 1.2px solid var(--amber);
+    }
+
+    .sn-title {
+      font-size: 7.1pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .sn-sub {
+      font-size: 6.2pt;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      color: var(--navy-primary);
+      font-size: 8.5pt;
+    }
+
+    .synth-note {
+      margin-top: 4.5px;
+      font-size: 7.0pt;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-left: 3px solid var(--navy-primary);
+      padding: 3px 7px;
+      border-radius: 2px;
+    }
+
+    /* Two-column Methodologies */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-radius: 4px;
+      padding: 6px 8.5px;
+    }
+
+    .card.adpa-card { border-top: 3px solid var(--cyan-accent); }
+    .card.ecs-card { border-top: 3px solid var(--teal); }
+
+    .card-title {
+      font-size: 8.1pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 3px;
+    }
+
+    .card-sub {
+      font-size: 6.9pt;
+      font-weight: 600;
+      color: var(--navy-primary);
+      margin-bottom: 3px;
+    }
+
+    .card ul {
+      padding-left: 12px;
+      margin: 0;
+    }
+
+    .card li {
+      font-size: 7.1pt;
+      margin-bottom: 2.5px;
+      color: var(--text-main);
+    }
+
+    /* Contradiction Engine Bar */
+    .engine-box {
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-left: 4px solid var(--teal);
+      border-radius: 4px;
+      padding: 5px 9px;
+      margin-bottom: 6px;
+    }
+
+    .engine-title {
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 3px;
+    }
+
+    .pipe {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      font-size: 6.7pt;
+      font-weight: 600;
+    }
+
+    .pipe-step {
+      flex: 1;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid #CCFBF1;
+      border-radius: 3px;
+      padding: 3px 3px;
+      color: var(--navy-dark);
+    }
+
+    .pipe-step.final {
+      background: #FEF3C7;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    /* 5-Tile Context Capital Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4.5px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-tile {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-top: 2.5px solid var(--navy-primary);
+      border-radius: 3.5px;
+      padding: 4.5px 5px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    .kpi-lbl {
+      font-size: 6.7pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-top: 1px;
+    }
+
+    .kpi-sub {
+      font-size: 6.1pt;
+      color: var(--text-muted);
+    }
+
+    /* Comparison Table */
+    table.comp {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--navy-primary);
+      margin-bottom: 5.5px;
+    }
+
+    table.comp th {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      font-size: 7.0pt;
+      font-weight: 700;
+      text-align: left;
+      padding: 4px 6.5px;
+      border-bottom: 2px solid var(--cyan-accent);
+    }
+
+    table.comp td {
+      font-size: 7.0pt;
+      padding: 4px 6.5px;
+      border-bottom: 1px solid var(--slate-border);
+      vertical-align: top;
+    }
+
+    table.comp tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .dim-col {
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    /* Formula & Footer */
+    .formula-bar {
+      background: var(--navy-dark);
+      color: #E2E8F0;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 7.2pt;
+      text-align: center;
+      margin-bottom: 5.5px;
+      border-left: 4px solid var(--teal);
+    }
+
+    .formula-bar strong {
+      color: var(--cyan-accent);
+    }
+
+    .cta-bar {
+      background: var(--navy-primary);
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 6px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--cyan-accent);
+    }
+
+    .cta-main {
+      font-size: 7.7pt;
+      font-weight: 700;
+    }
+
+    .cta-sub {
+      font-size: 6.7pt;
+      color: #E2E8F0;
+      margin-top: 1px;
+    }
+
+    .cta-contact {
+      text-align: right;
+      font-size: 7.1pt;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .cta-contact span {
+      display: block;
+      color: #BAE6FD;
+      font-weight: 400;
+      font-size: 6.6pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Banner -->
+    <header class="header-bar">
+      <div>
+        <div class="kicker">CBa Consult Proprietary Methodology Brief &bull; Enterprise Intelligence Architecture</div>
+        <div class="title">ADPA &amp; ECS Methodologies</div>
+        <div class="subtitle">From Document Governance to Knowledge Graphs, Semantic Meaning-Drift, Context Capital &amp; Agent Decision Assurance</div>
+      </div>
+      <div class="meta-col">
+        <div class="pill">Methodology One-Pager</div>
+        <div class="meta-author">Menno Drescher, Director<br />CBa Consult &bull; Nov 2026</div>
+      </div>
+    </header>
+
+    <!-- Executive Thesis -->
+    <div class="thesis-box">
+      <strong>Why Document Governance Alone Is Not Enough:</strong> Clean search indexing prevents stale files from surfacing, yet agents still fail when enterprises cannot synthesize rules across contracts, SOPs, and HR policies&mdash;or prove why a decision was trusted. <strong>ADPA</strong> and <strong>ECS</strong> elevate AI programs from basic retrieval hygiene to <strong>auditable Enterprise Intelligence &amp; Decision Assurance</strong>.
+    </div>
+
+    <!-- 6-Layer Stack -->
+    <div class="sec-hdr">1. The 6-Layer ADPA + ECS Enterprise Intelligence Stack</div>
+    <div class="stack-wrap">
+      <div class="stack-steps">
+        <div class="stack-node">
+          <div class="sn-title">1. Docs &amp; Chunks</div>
+          <div class="sn-sub">SharePoint &bull; Indexes</div>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="stack-node adpa">
+          <div class="sn-title">2. Entities (ADPA)</div>
+          <div class="sn-sub">Taxonomy &amp; Ontology</div>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="stack-node ecs">
+          <div class="sn-title">3. Evidence Graph</div>
+          <div class="sn-sub">Claims &amp; Lineage (ECS)</div>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="stack-node ecs">
+          <div class="sn-title">4. Conflict &amp; Drift</div>
+          <div class="sn-sub">Authority &amp; Meaning Drift</div>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="stack-node">
+          <div class="sn-title">5. Context Capital</div>
+          <div class="sn-sub">Quality &amp; Value KPIs</div>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="stack-node assure">
+          <div class="sn-title">6. Agent Assurance</div>
+          <div class="sn-sub">Decision Compliance</div>
+        </div>
+      </div>
+      <div class="synth-note">
+        <strong>Synthesis Shift:</strong> Moves enterprise Q&amp;A from single-file lookup (<em>"What does SOP-001 say?"</em>) to authoritative cross-corpus synthesis (<em>"What is our binding policy across contracts, HR rules &amp; regulatory guidance today?"</em>).
+      </div>
+    </div>
+
+    <!-- Dual Methodology Cards -->
+    <div class="sec-hdr">2. Core Methodology Pillars: ADPA &amp; ECS</div>
+    <div class="two-col">
+      <div class="card adpa-card">
+        <div class="card-title">ADPA &mdash; Advanced Documents Processing &amp; Analytics</div>
+        <div class="card-sub">Semantic Structure, Design/Execution Split &amp; Baseline Drift</div>
+        <ul>
+          <li><strong>Canonical Ontology Modeling:</strong> Connects enterprise entities (<em>Customer, Contract, Policy, Control, System</em>) across SharePoint, Confluence, and ERP/CRM records.</li>
+          <li><strong>Design vs. Execution Split:</strong> Separates authored target specifications (<code>design_time</code>) from verified operational actuals (<code>execution</code>) to block circular AI self-citation.</li>
+          <li><strong>Semantic Meaning-Drift Engine:</strong> Monitors five baseline deviations beyond mere search-index lag: <em>Policy Drift, Procedure Drift, Regulatory Drift, Competency Drift,</em> and <em>Operating-Model Drift</em>.</li>
+          <li><strong>Reusable Corpus Governance Kit:</strong> Accelerates corpus inventories, MDM rules, and metadata standards with zero platform lock-in.</li>
+        </ul>
+      </div>
+      <div class="card ecs-card">
+        <div class="card-title">ECS &mdash; Evidence Chain &amp; Context Scoring</div>
+        <div class="card-sub">5-Point Provenance Rubric &amp; Epistemic Trust Scoring</div>
+        <ul>
+          <li><strong>1. Authority Hierarchy:</strong> Ranks System-of-Record precedence and executive/SME accountability across competing sources.</li>
+          <li><strong>2. Human vs. AI Origin Split:</strong> Distinguishes human-attested compliance artifacts from machine-generated summaries.</li>
+          <li><strong>3. Split-Clock Temporal Validity:</strong> Aligns GDPR erasure clocks vs. immutable WORM audit retention and effective-date expiry.</li>
+          <li><strong>4. Contradiction Status:</strong> Flags conflicting clauses and SOP deltas before retrieval surfaces confident hallucinations.</li>
+          <li><strong>5. Chain-of-Custody Auditability:</strong> Binds retrieved context, simulation runs, and human SME sign-offs into inspection-ready evidence.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contradiction Engine -->
+    <div class="engine-box">
+      <div class="engine-title">ECS Structured Contradiction Resolution Flow (Pre-Scoring Before SME Review)</div>
+      <div class="pipe">
+        <div class="pipe-step">Conflict Detected</div>
+        <div class="arrow">&rarr;</div>
+        <div class="pipe-step">Authority Rank</div>
+        <div class="arrow">&rarr;</div>
+        <div class="pipe-step">Recency Check</div>
+        <div class="arrow">&rarr;</div>
+        <div class="pipe-step">Jurisdiction</div>
+        <div class="arrow">&rarr;</div>
+        <div class="pipe-step">Confidence Score</div>
+        <div class="arrow">&rarr;</div>
+        <div class="pipe-step">Recommended Fix</div>
+        <div class="arrow">&rarr;</div>
+        <div class="pipe-step final">Human SME Sign-Off</div>
+      </div>
+    </div>
+
+    <!-- Context Capital KPIs -->
+    <div class="sec-hdr">3. Context Capital Telemetry (SIDPA Bridge &mdash; Illustrative Target Benchmarks)</div>
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-val">92 / 100</div>
+        <div class="kpi-lbl">Context Quality Score</div>
+        <div class="kpi-sub">Taxonomy &amp; provenance target</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-val">&le; 2.5%</div>
+        <div class="kpi-lbl">Contradiction Rate</div>
+        <div class="kpi-sub">Unresolved cross-doc delta</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-val">&ge; 97%</div>
+        <div class="kpi-lbl">Evidence Freshness</div>
+        <div class="kpi-sub">Within SME review SLA</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-val">&ge; 94%</div>
+        <div class="kpi-lbl">Agent Trust Score</div>
+        <div class="kpi-sub">Policy &amp; authority compliant</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-val">&euro; Capital</div>
+        <div class="kpi-lbl">Context Capital Value</div>
+        <div class="kpi-sub">Reuse yield &amp; risk avoided</div>
+      </div>
+    </div>
+
+    <!-- Evolution Comparison Table -->
+    <table class="comp">
+      <thead>
+        <tr>
+          <th style="width: 20%;">Capability Dimension</th>
+          <th style="width: 38%;">Standard Document-Centric RAG Governance</th>
+          <th style="width: 42%;">CBa Consult ADPA + ECS Architecture</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim-col">Governing Unit</td>
+          <td>Documents, SharePoint folders &amp; vector chunks</td>
+          <td><strong>Entities, Knowledge Graphs, Claims, Evidence &amp; Decisions</strong></td>
+        </tr>
+        <tr>
+          <td class="dim-col">Conflict Handling</td>
+          <td>Flags duplicate/conflicting files &rarr; manual SME triage</td>
+          <td><strong>Authority / Recency / Jurisdiction scoring &rarr; guided SME approval</strong></td>
+        </tr>
+        <tr>
+          <td class="dim-col">Drift Detection</td>
+          <td><em>Index Drift:</em> vector store lags source file deletes/edits</td>
+          <td><strong><em>Meaning Drift:</em></strong> policy, SOP, regulatory &amp; operating-model baseline deltas</td>
+        </tr>
+        <tr>
+          <td class="dim-col">Assurance Scope</td>
+          <td>Retrieval hygiene + basic citation links</td>
+          <td><strong>Audit-defensible Agent Decision Assurance</strong> (ISO 42001, EU AI Act, ICFR)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Equation + CTA -->
+    <div class="formula-bar">
+      <strong>Agent Assurance Formula:</strong> Document &amp; Index Assurance + Grounding &amp; Semantic Assurance (<em>ADPA + ECS</em>) + Decision Compliance = <strong>Audit-Defensible Agents</strong>
+    </div>
+
+    <footer class="cta-bar">
+      <div>
+        <div class="cta-main">Ready for Joint Partner Co-Sell or Regulated Enterprise Readiness Audits</div>
+        <div class="cta-sub">Software-agnostic methodology pairing cleanly with Microsoft Purview, Azure AI Search, and runtime lifecycle control planes.</div>
+      </div>
+      <div class="cta-contact">
+        Menno Drescher &mdash; CBa Consult
+        <span>Director &bull; Context, AI Governance &amp; Pre-Assurance</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

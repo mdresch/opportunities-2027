@@ -50,6 +50,7 @@ Mid-to-large enterprises deploying Microsoft 365 Copilot, internal RAG pipelines
 | `IP-Readiness-and-ADPA-ECS-Audit.md` | Verified Sibling | Audits ADPA, ECS, and 10 ADPA `.docx` governance specs | [IP-Readiness-and-ADPA-ECS-Audit.md](IP-Readiness-and-ADPA-ECS-Audit.md) |
 | `Source-Documents.md` | Verified Sibling | Indexes 10 assigned ADPA governance/data-quality `.docx` templates | [Source-Documents.md](Source-Documents.md) |
 | `Delivery-Playbook-and-SOW.md` & `Pilot-Charter.md` | Ready for Gate | Operational SOW, workshop agenda, and pilot governance pack | [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) |
+| `Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md` | Internal Working Draft (2026-11-28) | Non-published partner evaluation mapping M365 AI knowledge lifecycle gate (`axmirror.ai`) | [Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md](Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md) |
 | `One_Pager_OP-ITG-014_Knowledge_Context_Governance.md` | GTM Ready | Executive one-pager paired with LinkedIn GTM and prospect tracker | [One_Pager_OP-ITG-014_Knowledge_Context_Governance.md](One_Pager_OP-ITG-014_Knowledge_Context_Governance.md) |
 
 ## 5. Explicit Negative Scope Boundaries & Stage 1b Gate

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBa Consult x AxMirror — Strategic Partnership &amp; Co-Sell Brief</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 7.5mm 9.5mm;
+    }
+
+    :root {
+      --navy-dark: #0D1B2A;
+      --navy-primary: #1F4E79;
+      --cyan-accent: #00A8E8;
+      --teal: #0C8B82;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --slate-bg: #F2F5F9;
+      --slate-border: #CBD5E1;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: #FFFFFF;
+      font-size: 8.0pt;
+      line-height: 1.28;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-frame {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .header-bar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 9px 14px;
+      border-bottom: 3px solid var(--cyan-accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .kicker {
+      font-size: 6.7pt;
+      font-weight: 700;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: var(--cyan-accent);
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-size: 13.8pt;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 7.8pt;
+      color: #E2E8F0;
+      margin-top: 2px;
+    }
+
+    .meta-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(0, 168, 232, 0.18);
+      border: 1px solid var(--cyan-accent);
+      color: #E0F2FE;
+      font-size: 6.7pt;
+      font-weight: 700;
+      padding: 2.5px 7px;
+      border-radius: 3px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .meta-author {
+      font-size: 6.9pt;
+      color: #CBD5E1;
+      line-height: 1.25;
+    }
+
+    /* Thesis Strip */
+    .thesis-box {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-left: 4px solid var(--cyan-accent);
+      border-radius: 4px;
+      padding: 5.5px 10px;
+      margin-bottom: 6px;
+      font-size: 7.7pt;
+    }
+
+    .thesis-box strong {
+      color: var(--navy-dark);
+    }
+
+    /* Section Heading */
+    .sec-hdr {
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      border-bottom: 1.5px solid var(--cyan-accent);
+      padding-bottom: 1.5px;
+      margin: 5.5px 0 4.5px 0;
+    }
+
+    /* Architecture Flow Strip */
+    .flow-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 5.5px;
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .flow-node {
+      flex: 1;
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-radius: 3.5px;
+      padding: 4px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flow-node.gate {
+      background: #E6F4FA;
+      border: 1.5px solid var(--cyan-accent);
+    }
+
+    .flow-node.ecs {
+      background: #F0FDFA;
+      border: 1.5px solid var(--teal);
+    }
+
+    .flow-node-title {
+      font-size: 7.3pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .flow-node-sub {
+      font-size: 6.4pt;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      color: var(--navy-primary);
+      font-size: 9pt;
+    }
+
+    .ownership-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .own-card {
+      border-radius: 3.5px;
+      padding: 4.5px 7.5px;
+      font-size: 7.1pt;
+      border: 1px solid var(--slate-border);
+    }
+
+    .own-cba {
+      background: #F8FAFC;
+      border-left: 3.5px solid var(--navy-primary);
+    }
+
+    .own-ax {
+      background: #F0FDFA;
+      border-left: 3.5px solid var(--teal);
+    }
+
+    .own-title {
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 1.5px;
+      font-size: 7.4pt;
+    }
+
+    /* Intelligence Progression Strip */
+    .prog-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 5.5px;
+    }
+
+    .prog-step {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-top: 2.5px solid var(--navy-primary);
+      border-radius: 3px;
+      padding: 4px 6px;
+      font-size: 6.8pt;
+    }
+
+    .prog-step.ax { border-top-color: var(--cyan-accent); background: #F0F9FF; }
+    .prog-step.ecs { border-top-color: var(--teal); background: #F0FDFA; }
+
+    .prog-step strong {
+      display: block;
+      font-size: 7.1pt;
+      color: var(--navy-dark);
+      margin-bottom: 1px;
+    }
+
+    .formula-bar {
+      background: var(--navy-dark);
+      color: #E2E8F0;
+      border-radius: 3.5px;
+      padding: 4px 9px;
+      font-size: 7.2pt;
+      text-align: center;
+      margin-bottom: 5.5px;
+      border-left: 3.5px solid var(--teal);
+    }
+
+    .formula-bar strong {
+      color: var(--cyan-accent);
+    }
+
+    /* Two-column Acceleration Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 5.5px;
+    }
+
+    .card {
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      border-radius: 4px;
+      padding: 5px 8px;
+    }
+
+    .card-title {
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 2.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-navy { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--navy-primary); display: inline-block; }
+    .dot-teal { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--teal); display: inline-block; }
+
+    .card ul {
+      padding-left: 12px;
+      margin: 0;
+    }
+
+    .card li {
+      font-size: 7.1pt;
+      margin-bottom: 2px;
+      color: var(--text-main);
+    }
+
+    /* Co-Sell Plays Table */
+    table.plays {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--navy-primary);
+      margin-bottom: 5.5px;
+    }
+
+    table.plays th {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      font-size: 7.0pt;
+      font-weight: 700;
+      text-align: left;
+      padding: 4px 6.5px;
+      border-bottom: 2px solid var(--cyan-accent);
+    }
+
+    table.plays td {
+      font-size: 7.1pt;
+      padding: 4.5px 6.5px;
+      border-bottom: 1px solid var(--slate-border);
+      vertical-align: top;
+    }
+
+    table.plays tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .play-name {
+      font-weight: 700;
+      color: var(--navy-primary);
+      display: block;
+    }
+
+    .play-tag {
+      display: inline-block;
+      margin-top: 2px;
+      background: #E6F4FA;
+      color: var(--navy-dark);
+      border: 1px solid #BAE6FD;
+      border-radius: 2px;
+      padding: 0.5px 4px;
+      font-size: 6.4pt;
+      font-weight: 600;
+    }
+
+    /* Alignment Loop Strip */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3.5px;
+      margin-bottom: 5.5px;
+    }
+
+    .loop-item {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-border);
+      border-top: 2.5px solid var(--teal);
+      border-radius: 3px;
+      padding: 3.5px 5px;
+      font-size: 6.7pt;
+    }
+
+    .loop-item strong {
+      display: block;
+      color: var(--navy-dark);
+      font-size: 7.0pt;
+      margin-bottom: 1px;
+    }
+
+    /* Referral & CTA Footer */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 5.5px;
+    }
+
+    .ref-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 3.5px solid var(--amber);
+      border-radius: 4px;
+      padding: 4.5px 7.5px;
+      font-size: 7.0pt;
+    }
+
+    .ref-card.blue {
+      background: #F0F9FF;
+      border-color: #BAE6FD;
+      border-left-color: var(--navy-primary);
+    }
+
+    .cta-bar {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 6.5px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid var(--cyan-accent);
+    }
+
+    .cta-main {
+      font-size: 7.8pt;
+      font-weight: 700;
+    }
+
+    .cta-sub {
+      font-size: 6.8pt;
+      color: #CBD5E1;
+      margin-top: 1px;
+    }
+
+    .cta-contact {
+      text-align: right;
+      font-size: 7.2pt;
+      color: var(--cyan-accent);
+      font-weight: 700;
+    }
+
+    .cta-contact span {
+      display: block;
+      color: #E2E8F0;
+      font-weight: 400;
+      font-size: 6.6pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Banner -->
+    <header class="header-bar">
+      <div>
+        <div class="kicker">Strategic Partnership &amp; Co-Sell Brief &bull; M365 Knowledge Control Plane + Enterprise Intelligence Layer</div>
+        <div class="title">CBa Consult &times; AxMirror (<span style="color:#00A8E8;">axmirror.ai</span>)</div>
+        <div class="subtitle">Connecting Runtime SharePoint Publish/Retire Governance with ECS Ontology, Authority Resolution &amp; Agent Assurance</div>
+      </div>
+      <div class="meta-col">
+        <div class="pill">Partner Discussion Draft</div>
+        <div class="meta-author">Menno Drescher, Director<br />CBa Consult &bull; Nov 2026</div>
+      </div>
+    </header>
+
+    <!-- Thesis -->
+    <div class="thesis-box">
+      <strong>Shared Architecture Reality:</strong> Enterprise AI rarely fails on model quality&mdash;it fails because <strong>expired policies, superseded SOPs, and conflicting contracts stay searchable</strong> inside Azure AI Search, and because RAG lacks an entity, authority, and decision-assurance backbone. <strong>AxMirror</strong> enforces the document &amp; chunk publish/retire gate inside M365; <strong>CBa Consult (ECS)</strong> adds upstream entity/knowledge graphs, authority-ranked conflict logic, semantic drift, and audit-grade decision assurance.
+    </div>
+
+    <!-- Architecture & Ownership -->
+    <div class="sec-hdr">1. Complementary Architecture Stack &amp; Zero-Overlap Boundary</div>
+    <div class="flow-wrap">
+      <div class="flow-steps">
+        <div class="flow-node">
+          <div class="flow-node-title">Entra &amp; SharePoint</div>
+          <div class="flow-node-sub">Source Sites &amp; Identity</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node gate">
+          <div class="flow-node-title">AxMirror Control Gate</div>
+          <div class="flow-node-sub">Freshness &bull; Chunks &bull; Retire</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node ecs">
+          <div class="flow-node-title">ECS Intelligence Layer</div>
+          <div class="flow-node-sub">Entities &bull; Authority &bull; Drift</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">
+          <div class="flow-node-title">Azure AI Search</div>
+          <div class="flow-node-sub">Governed Grounding Index</div>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">
+          <div class="flow-node-title">Copilot &amp; Agents</div>
+          <div class="flow-node-sub">Decision-Assured Actions</div>
+        </div>
+      </div>
+      <div class="ownership-split">
+        <div class="own-card own-ax">
+          <div class="own-title">AxMirror Owns (In-Tenant Document &amp; Chunk Control Plane)</div>
+          Freshness lifecycle, cross-doc contradiction surfacing, visual chunk editor, Teams approval chain (<code>Draft &rarr; SME &rarr; Gov &rarr; Published &rarr; Retired</code>), Purview label sync, grounding simulations &amp; Search index retirement.
+        </div>
+        <div class="own-card own-cba">
+          <div class="own-title">CBa Consult Owns (ECS Knowledge, Intelligence &amp; Agent Assurance)</div>
+          Entity/Evidence Graph ontologies, <strong>Authority &rarr; Recency &rarr; Jurisdiction</strong> conflict scoring, ADPA <strong>meaning drift</strong> vs. baseline, Context Capital KPIs, Teams SME rollout &amp; ISO 42001 / EU AI Act / DORA / ICFR readiness.
+        </div>
+      </div>
+    </div>
+
+    <!-- Evolution Progression + Agent Assurance Formula -->
+    <div class="sec-hdr">2. Moving Beyond Document Governance: The Full Intelligence Progression</div>
+    <div class="prog-bar">
+      <div class="prog-step ax"><strong>Stage 1: Document Gov.</strong>AxMirror enforces corpus owners, Teams gates &amp; Azure AI Search retirement.</div>
+      <div class="prog-step ecs"><strong>Stage 2: Knowledge Gov.</strong>CBa structures entities, Evidence Graphs &amp; multi-doc synthesis rules.</div>
+      <div class="prog-step ecs"><strong>Stage 3: Intelligence Gov.</strong>Authority/recency conflict scoring, ADPA meaning drift &amp; Context Capital KPIs.</div>
+      <div class="prog-step"><strong>Stage 4: Agent Assurance</strong>Full auditability of source quality, policy compliance &amp; agent decision proof.</div>
+    </div>
+    <div class="formula-bar">
+      <strong>Agent Assurance Equation:</strong> Document &amp; Index Assurance (<em>AxMirror</em>) + Grounding, Authority &amp; Drift Assurance (<em>CBa ECS</em>) + Decision Compliance = <strong>Audit-Defensible Agents</strong>
+    </div>
+
+    <!-- Mutual Acceleration -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title"><span class="dot-teal"></span> How CBa Consult Accelerates AxMirror Deals</div>
+        <ul>
+          <li><strong>Solves "Unowned Sprawl" Upfront:</strong> Structures corpus owners, entity taxonomy &amp; authority precedence before PoC so AxMirror proves value in &lt;30 days.</li>
+          <li><strong>Turns Conflict Flags into Decisions:</strong> Adds <em>Authority &rarr; Recency &rarr; Jurisdiction</em> confidence ranking before SMEs review collisions in Teams.</li>
+          <li><strong>Unlocks C-Suite &amp; Risk Budgets:</strong> Connects Context Quality, Freshness % &amp; Context Capital KPIs directly to ISO 42001, EU AI Act &amp; ICFR audits.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot-navy"></span> How AxMirror Completes CBa Consult Advisory</div>
+        <ul>
+          <li><strong>Provides the Runtime M365 Enforcement Gate:</strong> Clients regularly ask what executes publish/retire rules into Azure AI Search without bespoke scripts.</li>
+          <li><strong>Delivers Archived Grounding Simulations:</strong> Proves <em>"Which policy version grounded this answer?"</em> alongside human SME approval history.</li>
+          <li><strong>Feeds Telemetry for Drift &amp; Retainers:</strong> Index drift &amp; approval queue logs power CBa Consult's monthly Fractional Context Governance reviews.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5-Stage Loop Mapping -->
+    <div class="loop-grid">
+      <div class="loop-item"><strong>1. Govern</strong>AxMirror binds labels &amp; owners; CBa maps entities &amp; authority order.</div>
+      <div class="loop-item"><strong>2. Validate</strong>AxMirror spots doc conflicts; ECS scores authority &amp; recency rank.</div>
+      <div class="loop-item"><strong>3. Publish</strong>AxMirror runs Teams SME gates; CBa drives frontline SME adoption.</div>
+      <div class="loop-item"><strong>4. Monitor</strong>AxMirror flags <em>Index Drift</em>; ADPA/ECS checks <em>Meaning Drift</em> vs. baseline.</div>
+      <div class="loop-item"><strong>5. Retire &amp; Assure</strong>AxMirror purges Search chunks; CBa certifies Context Capital &amp; Agent Trust.</div>
+    </div>
+
+    <!-- Co-Sell Plays -->
+    <div class="sec-hdr">3. Three Joint Co-Sell Plays (Aligned to AxMirror's Starter Corpora)</div>
+    <table class="plays">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Joint Play &amp; Horizon</th>
+          <th style="width: 39%;">CBa Consult Scope (Ontology, ECS &amp; Enablement)</th>
+          <th style="width: 37%;">AxMirror Activation &amp; Commercial Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="play-name">Play 1: "First 3 Corpora" Onboarding Sprint</span>
+            <span class="play-tag">3&ndash;4 Weeks &bull; Fast Wedge</span>
+          </td>
+          <td>Structure ownership, entity taxonomy &amp; authority rules across <strong>(1) Contracts &amp; Compliance</strong>, <strong>(2) HR/Security Policy</strong>, and <strong>(3) Delivery SOPs</strong>.</td>
+          <td>Eliminates SharePoint chaos upfront so AxMirror deploys across all three high-risk corpora into Azure AI Search in <strong>&lt;30 days</strong>.</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="play-name">Play 2: ECS Intelligence &amp; Audit Safe-Harbor</span>
+            <span class="play-tag">6&ndash;10 Weeks &bull; Enterprise</span>
+          </td>
+          <td>Deliver Evidence Graph Blueprint, Authority/Recency conflict rubric, Teams SME Adoption Playbook &amp; <strong>ISO 42001 / EU AI Act / DORA / ICFR</strong> controls.</td>
+          <td>Operationalizes Visual Chunk Editor, Purview label sync &amp; archived Grounding Simulations for full <strong>Agent Decision Assurance</strong>.</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="play-name">Play 3: Fractional Context Capital Steward</span>
+            <span class="play-tag">Ongoing Monthly Retainer</span>
+          </td>
+          <td>CBa serves as Fractional Context Steward&mdash;running monthly conflict arbitration, meaning-drift audits &amp; executive <strong>Context Capital KPIs</strong> (Trust, Freshness, Value).</td>
+          <td>Drives multi-department AxMirror expansion while converting single-corpus pilots into sticky enterprise governance retainers.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Referral & Next Step -->
+    <div class="ref-grid">
+      <div class="ref-card blue">
+        <strong>CBa &rarr; AxMirror Referral Trigger:</strong> M365 client completing Context or Agent Governance diagnostic needs an in-tenant gate between SharePoint and Azure AI Search without bespoke engineering.
+      </div>
+      <div class="ref-card">
+        <strong>AxMirror &rarr; CBa Referral Trigger:</strong> Regulated prospect wants AxMirror but stalls on SharePoint sprawl, cross-doc conflict hierarchy, Teams SME adoption, or ISO 42001 / EU AI Act proof.
+      </div>
+    </div>
+
+    <footer class="cta-bar">
+      <div>
+        <div class="cta-main">Proposed Next Step: 25-Minute Architecture &amp; Co-Sell Alignment Call</div>
+        <div class="cta-sub">Align M365/Purview prerequisites, validate a "First 3 Corpora" onboarding checklist, and test how ECS &amp; AxMirror pair for regulated pilots.</div>
+      </div>
+      <div class="cta-contact">
+        Menno Drescher &mdash; CBa Consult
+        <span>Director &bull; Context, AI Governance &amp; Pre-Assurance</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

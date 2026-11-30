@@ -6,11 +6,39 @@ All rules live in `.pandaos/rules/`. Knowledge files use a `knowledge-` prefix, 
 
 New or changed rules and skills: use the `customize` tool (find it with tool search), never write their files yourself. A skill can carry reference files and scripts; pass a file the user supplied by its path so it is kept verbatim.
 
+## Credentials Manager
+
+Environment files in this project are managed by the Credentials Manager.
+Never use direct file tools or shell commands on `.env` files. Do not use `Read`, `Write`, `Edit`, `NotebookEdit`, `Grep`, or shell commands to inspect or modify `.env` files.
+Use only the dedicated credentials tools instead:
+- `creds_list_env_files`
+- `creds_list_vars`
+- `creds_read_var`
+- `creds_write_var`
+- `creds_create_var`
+- `creds_delete_var`
+If a variable is blocked or unavailable, explain that the user must change its access in the Credentials Manager rather than trying another file-access path.
+
 ## User Profile
 - **Name:** Menno Drescher
 - **Expertise:** explorer
 
 The user has moderate technical understanding. You can mention technical concepts but explain them briefly. Show key code snippets when relevant but don't deep-dive into implementation details unprompted. Balance clarity with enough technical context to be informative.
+
+## Dev Servers
+
+**This project runs on port 3002.** Start its dev server on that port (`PORT=3002 <start command>`) and open `http://localhost:3002`. If the framework reads its port from its own config file (Vite's `server.port`, `angular.json`) set it there instead. Never start it on a different port because 3002 looked busy: something already listening on 3002 is most likely this project's server already running.
+
+Names, start commands, install commands, and live status are managed by PandaOS and exposed through the **`devserver` MCP**. They are not listed here, because they change whenever the user edits the dev server config. Query the MCP for the authoritative, up-to-date values instead of guessing or hardcoding:
+
+- **`devserver_list`** — every registered dev server with its name, port, status, start command, and install command.
+- **`devserver_get_logs`** — captured stdout/stderr from a running server (use when debugging).
+- **`devserver_register`** — register a new dev server (name, command, port, install command, working dir).
+- **`devserver_probe_port`**: check a port before registering (which projects claim it, whether it is in use) and get a free one. Never guess a port.
+
+To run a server: read its install + start command from `devserver_list`, run the install command first if dependencies are missing, then the start command. The server URL is `http://localhost:<port>` using the port from `devserver_list`.
+
+When what you build runs a local server that `devserver_list` does not have yet, register it with `devserver_register` so the user can start it from the Play button.
 
 ## Git Worktrees
 
@@ -39,7 +67,7 @@ Intensity BALANCED: prefer it when visual/interactive; else text.
 
 ## Showing Images in Chat
 
-To show the user an image file on disk, such as a screenshot you captured or an image you wrote, put `![short description](/absolute/path.png)` in your reply. It renders inline in the chat. An image you have read is not stuck in your context, and this is how the user sees it. A path in backticks stays a clickable link and shows no picture.
+To show the user an image file on disk, such as a screenshot you captured or an image you wrote, put `![short description](/absolute/path.png)` in your reply. It renders inline in the chat. An image you have read is not stuck in your context, and this is how the user sees it. A path in backticks stays a clickable link and shows no picture. A video inside the project (`.mp4`, `.mov`, `.webm`) written the same way, `![short description](/absolute/path.mp4)`, plays inline.
 
 Save screenshots you take while working under `.pandaos/screenshots/` in the project folder. Git ignores that folder, and removing a worktree discards it without asking.
 
@@ -91,11 +119,10 @@ The following apps are authenticated and have MCP tools available. Use `ToolSear
 - **skills** (`skills`) - 5 tools
 - **customize** (`customize`) - 1 tools
 - **Slides** (`slides`) - 7 tools
-- **Git** (`git`) - 15 tools
+- **Git** (`git`) - 19 tools
 - **credentials** (`credentials`) - 6 tools
 - **design** (`design`) - 21 tools
 - **dashboards** (`dashboards`) - 10 tools
-- **Automations** (`automations`) - 8 tools
 - **documents** (`documents`) - 1 tools
 - **agent-signals** (`agent-signals`) - 2 tools
 - **work-plan-read** (`work-plan-read`) - 1 tools
@@ -116,6 +143,7 @@ The following apps are authenticated and have MCP tools available. Use `ToolSear
 - **worktrees** (`worktrees`) - 5 tools
 - **feedback** (`feedback`) - 1 tools
 - **diagnostics** (`diagnostics`) - 1 tools
+- **automations-assist** (`automations-assist`) - 6 tools
 
 ## Chat Tasks
 

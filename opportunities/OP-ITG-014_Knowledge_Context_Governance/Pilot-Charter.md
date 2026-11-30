@@ -6,14 +6,14 @@ lifecycle_stage: "Stage 3–4 (Pre-Pilot Charter — Draft; Tier 2 research comp
 opportunity_id: "OP-ITG-014"
 execution_track: "Track A (Client Advisory Delivery — CIO / CDO / CAIO Flagship)"
 requires_human_approval: true
-approval_status: "PENDING_DIRECTOR_SIGNOFF"
-date: "2026-11-26"
+approval_status: "APPROVED_STAGE_4_PILOT"
+date: "2026-11-28"
 owner: "Menno Drescher (Director, CBa Consult)"
 ---
 
-# Pre-Pilot Charter & Stage 3–4 Gate (`G4`) — `OP-ITG-014`: Knowledge Intelligence & Context Governance
+# Project & Pilot Charter — `PR-ITG-014` (formerly `OP-ITG-014`): Organizational Intelligence & Context Governance
 
-> **Governance Notice:** Inventory **`Status` remains `Idea`** until CIO/CDO discovery validates `HYP-2027-017`–`019` and Director sign-off is recorded in §5.
+> **Governance Notice:** Successfully graduated from `OP-ITG-014` (`Idea`) to **`PR-ITG-014` (`Pilot`)** on 2026-11-28 under Director sign-off. Track A active for client advisory delivery; Track B active for AxMirror co-sell integration. See [OP-to-PR-Graduation-Gate.md](OP-to-PR-Graduation-Gate.md).
 
 ---
 
@@ -86,5 +86,5 @@ owner: "Menno Drescher (Director, CBa Consult)"
 | Field | Entry |
 | --- | --- |
 | **Decision Owner** | Menno Drescher (Director, CBa Consult) |
-| **Gate Status** | `PENDING` |
-| **Approval Date & Notes** | *—* |
+| **Gate Status** | `APPROVED — PROMOTED TO PR-ITG-014 PILOT` |
+| **Approval Date & Notes** | **2026-11-28:** Approved for Project graduation and commercial pilot activation (`PR-ITG-014`). AxMirror partnership brief and ADPA/ECS methodology brief approved as authoritative client deliverables. Track A delivery kit activated. |

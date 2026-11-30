@@ -60,6 +60,13 @@ AWS/Azure partner training, MPN fundamentals, Retail/Surface/Food Truck/Bentley 
 
 ---
 
+## External Leadership Paper Crosswalks
+
+- **Human Resources:** [Microsoft Frontier HR Leader Crosswalk](file:///c:/Users/menno/Projects/oppurtunities-2027/docs/crosswalk/Microsoft-Frontier-HR-Leader-eBook-HR-Map.md) — Strategic mapping of Microsoft's *The Frontier HR Leader* to `OP-HR-*`, `OP-CHG-*`, and `OP-ITG-*`.
+- **Finance & Controlling:** [Microsoft Frontier Finance Leader Crosswalk](file:///c:/Users/menno/Projects/oppurtunities-2027/docs/crosswalk/Microsoft-Frontier-Finance-Leader-eBook-Finance-Map.md) — Strategic mapping of Microsoft's *The Frontier Finance Leader* to `OP-FIN-*` (`OP-FIN-009`, `OP-FIN-013`, `OP-FIN-014`), `OP-ITG-014`, and `OP-RSK-004/005`.
+
+---
+
 ## Maintenance
 
 ```bash

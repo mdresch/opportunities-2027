@@ -55,6 +55,7 @@ Enterprises shifted from “which LLM?” to **“which context is trustworthy?�
 | Player | Entry | Strength | Gap CBa closes |
 | --- | --- | --- | --- |
 | **Microsoft (Purview, SharePoint, Copilot, Fabric IQ)** | Existing M365 estate | Native labels, DLP, Copilot admin controls | **Operating model:** which sites are authoritative, taxonomy/ontology design, RAG golden sets, oversharing remediation **without** a 12-month data platform program |
+| **AI Knowledge Lifecycle Control Planes** *(e.g., **AxMirror** — `axmirror.ai`, internal partner evaluation draft)* | Azure / M365 runtime gate | Enforces `SharePoint → Azure AI Search` freshness, conflict detection, Teams SME approval (`Draft → Retired`) & grounding-simulation evidence | **Complementary co-sell fit (no product overlap):** AxMirror explicitly does not design taxonomy, corpus ownership, or org change — CBa Consult supplies the upstream Play 1/Tier 2 context blueprint and SME governance (`OP-CHG-001`) |
 | **Enterprise search / “work AI” (e.g. Glean-class)** | SaaS overlay | Unified search across SaaS | Does not replace **taxonomy, SoT, lifecycle, or ERP–document entity linking**; enterprise pricing |
 | **SI / data fabric boutiques** | Fabric/Lakehouse programs | Deep engineering | **€150k+ / 9–12 months** — overkill for “make SharePoint safe for Copilot” |
 | **M365 licensing partners** | Seat rollout + training | Speed to Copilot toggle | Little semantic architecture or conflict resolution |
@@ -135,3 +136,4 @@ Before `G4` Director sign-off, quantify via discovery (see [Hypothesis-Register.
 - Gartner: **AI Context Platforms** category and data-readiness for agentic AI (client slides should cite retrieved report IDs).
 - Portfolio: [market-analysis-2027.md](../../market-analysis-2027.md), [Tier_A_Executive_Summary_2027.md](../../Tier_A_Executive_Summary_2027.md) §3.
 - ADPA assigned list: [Source-Documents.md](Source-Documents.md) · register `OP-ITG-014` cluster (10 templates).
+- Partner evaluation *(internal draft — not client-published)*: [Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md](Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md) (`axmirror.ai` M365 lifecycle control-plane mapping).
