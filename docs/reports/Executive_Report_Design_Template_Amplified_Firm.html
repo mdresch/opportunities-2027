@@ -379,13 +379,18 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px 0;
+    padding: 2px 0;
     margin: auto 0;
   }
 
   .radial-svg {
-    width: 175mm;
-    height: 175mm;
+    width: 178mm;
+    height: 178mm;
+    filter: drop-shadow(0 4px 12px rgba(16, 37, 63, 0.08));
+  }
+
+  .radial-svg text {
+    user-select: none;
   }
 
   /* -------------------------------------------------------------
@@ -487,64 +492,204 @@
     </div>
 
     <div class="framework-container">
-      <!-- High-Fidelity SVG Radial Wheel Diagram in CBa Colors -->
-      <svg class="radial-svg" viewBox="0 0 500 500">
+      <!-- High-Fidelity Fine-Tuned Radial Framework Wheel Diagram (Maximum Legibility) -->
+      <svg class="radial-svg" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="cbaHubGrad" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#075d68" />
             <stop offset="100%" stop-color="#10253f" />
           </radialGradient>
+          <filter id="hubShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.25"/>
+          </filter>
         </defs>
 
-        <!-- Outer Boundary Environment Arc (CBa Teal/Mint) -->
-        <circle cx="250" cy="250" r="235" fill="none" stroke="#dff3f0" stroke-width="28" />
-        <circle cx="250" cy="250" r="248" fill="none" stroke="#dae3e9" stroke-width="1" />
-        <circle cx="250" cy="250" r="221" fill="none" stroke="#dae3e9" stroke-width="1" />
+        <!-- 1. Outer Environment Ring (Radius 274 to 312) -->
+        <circle cx="320" cy="320" r="312" fill="#f2faf8" stroke="#dae3e9" stroke-width="1.2" />
+        <circle cx="320" cy="320" r="274" fill="#ffffff" stroke="#dae3e9" stroke-width="1.2" />
+        <line x1="594.00" y1="320.00" x2="632.00" y2="320.00" stroke="#a3ded3" stroke-width="1.5" />
+        <line x1="457.00" y1="557.29" x2="476.00" y2="590.20" stroke="#a3ded3" stroke-width="1.5" />
+        <line x1="183.00" y1="557.29" x2="164.00" y2="590.20" stroke="#a3ded3" stroke-width="1.5" />
+        <line x1="46.00" y1="320.00" x2="8.00" y2="320.00" stroke="#a3ded3" stroke-width="1.5" />
+        <line x1="183.00" y1="82.71" x2="164.00" y2="49.80" stroke="#a3ded3" stroke-width="1.5" />
+        <line x1="457.00" y1="82.71" x2="476.00" y2="49.80" stroke="#a3ded3" stroke-width="1.5" />
 
-        <!-- Outer Environment Labels -->
-        <path id="cba-arc-top" d="M 90 120 A 235 235 0 0 1 410 120" fill="none" stroke="none" />
-        <text font-family="'Inter', sans-serif" font-size="7.2" font-weight="700" fill="#075d68" letter-spacing="1.8">
-          <textPath href="#cba-arc-top" startOffset="50%" text-anchor="middle">INDEPENDENT FIDUCIARY DISCERNMENT · ZERO-DUMP DATA CONTAINMENT</textPath>
+        <!-- Environment Arcs & Text Paths -->
+        <path id="env-top-left" d="M 28.11 294.46 A 293 293 0 0 1 151.94 79.99" fill="none" stroke="none" />
+        <path id="env-top" d="M 196.17 54.45 A 293 293 0 0 1 443.83 54.45" fill="none" stroke="none" />
+        <path id="env-top-right" d="M 488.06 79.99 A 293 293 0 0 1 611.89 294.46" fill="none" stroke="none" />
+        <path id="env-bot-right" d="M 488.06 560.01 A 293 293 0 0 0 611.89 345.54" fill="none" stroke="none" />
+        <path id="env-bot" d="M 196.17 585.55 A 293 293 0 0 0 443.83 585.55" fill="none" stroke="none" />
+        <path id="env-bot-left" d="M 28.11 345.54 A 293 293 0 0 0 151.94 560.01" fill="none" stroke="none" />
+
+        <text font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#075d68" letter-spacing="0.4">
+          <textPath href="#env-top-left" startOffset="50%" text-anchor="middle">Seniors lead by example</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#075d68" letter-spacing="0.4">
+          <textPath href="#env-top" startOffset="50%" text-anchor="middle">Judgement stays with the fiduciary</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#075d68" letter-spacing="0.4">
+          <textPath href="#env-top-right" startOffset="50%" text-anchor="middle">Every output is verified</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#075d68" letter-spacing="0.4">
+          <textPath href="#env-bot-right" startOffset="50%" text-anchor="middle">In-tenant zero-dump privacy</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#075d68" letter-spacing="0.4">
+          <textPath href="#env-bot" startOffset="50%" text-anchor="middle">Works Council transparency (WOR 27)</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#075d68" letter-spacing="0.4">
+          <textPath href="#env-bot-left" startOffset="50%" text-anchor="middle">100% statutory independence</textPath>
         </text>
 
-        <path id="cba-arc-bottom" d="M 410 380 A 235 235 0 0 1 90 380" fill="none" stroke="none" />
-        <text font-family="'Inter', sans-serif" font-size="7.2" font-weight="700" fill="#075d68" letter-spacing="1.8">
-          <textPath href="#cba-arc-bottom" startOffset="50%" text-anchor="middle">IN-TENANT EXECUTION · CONFLICT-FREE STATUTORY GOVERNANCE</textPath>
+        <!-- 2. Middle Ring: 16 Outcomes (4 per Quadrant, All Horizontal Legible Text) -->
+        <path d="M 152.00 320.00 L 55.00 320.00 A 265 265 0 0 1 75.17 218.59 L 164.79 255.71 A 168 168 0 0 0 152.00 320.00 Z" fill="#d6f5ee" stroke="#ffffff" stroke-width="2" />
+        <path d="M 164.79 255.71 L 75.17 218.59 A 265 265 0 0 1 132.62 132.62 L 201.21 201.21 A 168 168 0 0 0 164.79 255.71 Z" fill="#d6f5ee" stroke="#ffffff" stroke-width="2" />
+        <path d="M 201.21 201.21 L 132.62 132.62 A 265 265 0 0 1 218.59 75.17 L 255.71 164.79 A 168 168 0 0 0 201.21 201.21 Z" fill="#d6f5ee" stroke="#ffffff" stroke-width="2" />
+        <path d="M 255.71 164.79 L 218.59 75.17 A 265 265 0 0 1 320.00 55.00 L 320.00 152.00 A 168 168 0 0 0 255.71 164.79 Z" fill="#d6f5ee" stroke="#ffffff" stroke-width="2" />
+        <path d="M 320.00 152.00 L 320.00 55.00 A 265 265 0 0 1 421.41 75.17 L 384.29 164.79 A 168 168 0 0 0 320.00 152.00 Z" fill="#d3f2f1" stroke="#ffffff" stroke-width="2" />
+        <path d="M 384.29 164.79 L 421.41 75.17 A 265 265 0 0 1 507.38 132.62 L 438.79 201.21 A 168 168 0 0 0 384.29 164.79 Z" fill="#d3f2f1" stroke="#ffffff" stroke-width="2" />
+        <path d="M 438.79 201.21 L 507.38 132.62 A 265 265 0 0 1 564.83 218.59 L 475.21 255.71 A 168 168 0 0 0 438.79 201.21 Z" fill="#d3f2f1" stroke="#ffffff" stroke-width="2" />
+        <path d="M 475.21 255.71 L 564.83 218.59 A 265 265 0 0 1 585.00 320.00 L 488.00 320.00 A 168 168 0 0 0 475.21 255.71 Z" fill="#d3f2f1" stroke="#ffffff" stroke-width="2" />
+        <path d="M 488.00 320.00 L 585.00 320.00 A 265 265 0 0 1 564.83 421.41 L 475.21 384.29 A 168 168 0 0 0 488.00 320.00 Z" fill="#d0edf9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 475.21 384.29 L 564.83 421.41 A 265 265 0 0 1 507.38 507.38 L 438.79 438.79 A 168 168 0 0 0 475.21 384.29 Z" fill="#d0edf9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 438.79 438.79 L 507.38 507.38 A 265 265 0 0 1 421.41 564.83 L 384.29 475.21 A 168 168 0 0 0 438.79 438.79 Z" fill="#d0edf9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 384.29 475.21 L 421.41 564.83 A 265 265 0 0 1 320.00 585.00 L 320.00 488.00 A 168 168 0 0 0 384.29 475.21 Z" fill="#d0edf9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 320.00 488.00 L 320.00 585.00 A 265 265 0 0 1 218.59 564.83 L 255.71 475.21 A 168 168 0 0 0 320.00 488.00 Z" fill="#dae7f9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 255.71 475.21 L 218.59 564.83 A 265 265 0 0 1 132.62 507.38 L 201.21 438.79 A 168 168 0 0 0 255.71 475.21 Z" fill="#dae7f9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 201.21 438.79 L 132.62 507.38 A 265 265 0 0 1 75.17 421.41 L 164.79 384.29 A 168 168 0 0 0 201.21 438.79 Z" fill="#dae7f9" stroke="#ffffff" stroke-width="2" />
+        <path d="M 164.79 384.29 L 75.17 421.41 A 265 265 0 0 1 55.00 320.00 L 152.00 320.00 A 168 168 0 0 0 164.79 384.29 Z" fill="#dae7f9" stroke="#ffffff" stroke-width="2" />
+
+        <!-- Outcome 1.1 -->
+        <text x="107.2" y="267.3" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="107.2" dy="0" font-size="10.2" font-weight="800" fill="#08483f">1.1</tspan>
+          <tspan x="107.2" dy="11" font-size="8.4" font-weight="600" fill="#08483f">Pressure-test</tspan>
+          <tspan x="107.2" dy="11" font-size="8.4" font-weight="600" fill="#08483f">every draft</tspan>
+        </text>
+        <!-- Outcome 1.2 -->
+        <text x="139.6" y="189.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="139.6" dy="0" font-size="10.2" font-weight="800" fill="#08483f">1.2</tspan>
+          <tspan x="139.6" dy="11" font-size="8.4" font-weight="600" fill="#08483f">Protect time for</tspan>
+          <tspan x="139.6" dy="11" font-size="8.4" font-weight="600" fill="#08483f">judgement</tspan>
+        </text>
+        <!-- Outcome 1.3 -->
+        <text x="199.4" y="129.2" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="199.4" dy="0" font-size="10.2" font-weight="800" fill="#08483f">1.3</tspan>
+          <tspan x="199.4" dy="11" font-size="8.4" font-weight="600" fill="#08483f">Review the</tspan>
+          <tspan x="199.4" dy="11" font-size="8.4" font-weight="600" fill="#08483f">full record</tspan>
+        </text>
+        <!-- Outcome 1.4 -->
+        <text x="277.7" y="96.8" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="277.7" dy="0" font-size="10.2" font-weight="800" fill="#08483f">1.4</tspan>
+          <tspan x="277.7" dy="11" font-size="8.4" font-weight="600" fill="#08483f">Hold a consistent</tspan>
+          <tspan x="277.7" dy="11" font-size="8.4" font-weight="600" fill="#08483f">standard</tspan>
+        </text>
+        <!-- Outcome 2.1 -->
+        <text x="362.3" y="96.8" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="362.3" dy="0" font-size="10.2" font-weight="800" fill="#004d4f">2.1</tspan>
+          <tspan x="362.3" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">Take on more</tspan>
+          <tspan x="362.3" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">matters</tspan>
+        </text>
+        <!-- Outcome 2.2 -->
+        <text x="440.6" y="129.2" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="440.6" dy="0" font-size="10.2" font-weight="800" fill="#004d4f">2.2</tspan>
+          <tspan x="440.6" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">Absorb peaks</tspan>
+          <tspan x="440.6" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">&amp; deadlines</tspan>
+        </text>
+        <!-- Outcome 2.3 -->
+        <text x="500.4" y="189.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="500.4" dy="0" font-size="10.2" font-weight="800" fill="#004d4f">2.3</tspan>
+          <tspan x="500.4" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">Take on larger</tspan>
+          <tspan x="500.4" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">mandates</tspan>
+        </text>
+        <!-- Outcome 2.4 -->
+        <text x="532.8" y="267.3" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="532.8" dy="0" font-size="10.2" font-weight="800" fill="#004d4f">2.4</tspan>
+          <tspan x="532.8" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">Take admin off</tspan>
+          <tspan x="532.8" dy="11" font-size="8.4" font-weight="600" fill="#004d4f">fee-earners</tspan>
+        </text>
+        <!-- Outcome 3.1 -->
+        <text x="532.8" y="351.9" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="532.8" dy="0" font-size="10.2" font-weight="800" fill="#024e75">3.1</tspan>
+          <tspan x="532.8" dy="11" font-size="8.4" font-weight="600" fill="#024e75">Develop juniors</tspan>
+          <tspan x="532.8" dy="11" font-size="8.4" font-weight="600" fill="#024e75">deliberately</tspan>
+        </text>
+        <!-- Outcome 3.2 -->
+        <text x="500.4" y="430.2" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="500.4" dy="0" font-size="10.2" font-weight="800" fill="#024e75">3.2</tspan>
+          <tspan x="500.4" dy="11" font-size="8.4" font-weight="600" fill="#024e75">Bigger roles,</tspan>
+          <tspan x="500.4" dy="11" font-size="8.4" font-weight="600" fill="#024e75">sooner</tspan>
+        </text>
+        <!-- Outcome 3.3 -->
+        <text x="440.6" y="490.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="440.6" dy="0" font-size="10.2" font-weight="800" fill="#024e75">3.3</tspan>
+          <tspan x="440.6" dy="11" font-size="8.4" font-weight="600" fill="#024e75">Move people to</tspan>
+          <tspan x="440.6" dy="11" font-size="8.4" font-weight="600" fill="#024e75">higher value</tspan>
+        </text>
+        <!-- Outcome 3.4 -->
+        <text x="362.3" y="522.4" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="362.3" dy="0" font-size="10.2" font-weight="800" fill="#024e75">3.4</tspan>
+          <tspan x="362.3" dy="11" font-size="8.4" font-weight="600" fill="#024e75">Attract and keep</tspan>
+          <tspan x="362.3" dy="11" font-size="8.4" font-weight="600" fill="#024e75">good talent</tspan>
+        </text>
+        <!-- Outcome 4.1 -->
+        <text x="277.7" y="522.4" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="277.7" dy="0" font-size="10.2" font-weight="800" fill="#15397a">4.1</tspan>
+          <tspan x="277.7" dy="11" font-size="8.4" font-weight="600" fill="#15397a">Find and win</tspan>
+          <tspan x="277.7" dy="11" font-size="8.4" font-weight="600" fill="#15397a">new work</tspan>
+        </text>
+        <!-- Outcome 4.2 -->
+        <text x="199.4" y="490.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="199.4" dy="0" font-size="10.2" font-weight="800" fill="#15397a">4.2</tspan>
+          <tspan x="199.4" dy="11" font-size="8.4" font-weight="600" fill="#15397a">Lead the client</tspan>
+          <tspan x="199.4" dy="11" font-size="8.4" font-weight="600" fill="#15397a">conversation</tspan>
+        </text>
+        <!-- Outcome 4.3 -->
+        <text x="139.6" y="430.2" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="139.6" dy="0" font-size="10.2" font-weight="800" fill="#15397a">4.3</tspan>
+          <tspan x="139.6" dy="11" font-size="8.4" font-weight="600" fill="#15397a">Hire for direction,</tspan>
+          <tspan x="139.6" dy="11" font-size="8.4" font-weight="600" fill="#15397a">not capacity</tspan>
+        </text>
+        <!-- Outcome 4.4 -->
+        <text x="107.2" y="351.9" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="107.2" dy="0" font-size="10.2" font-weight="800" fill="#15397a">4.4</tspan>
+          <tspan x="107.2" dy="11" font-size="8.4" font-weight="600" fill="#15397a">Turn know-how</tspan>
+          <tspan x="107.2" dy="11" font-size="8.4" font-weight="600" fill="#15397a">into firm assets</tspan>
         </text>
 
-        <!-- Quadrant 1: Financial Truth & Continuous Close (Top-Left, CBa Mint) -->
-        <path d="M 250 250 L 110 110 A 198 198 0 0 1 250 52 Z" fill="#cff4ee" stroke="#ffffff" stroke-width="2" />
-        <text x="185" y="142" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0c8b82" text-anchor="middle">Continuous</text>
-        <text x="185" y="155" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0c8b82" text-anchor="middle">Close &amp; Truth</text>
-        <text x="185" y="168" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#075d68" text-anchor="middle">OP-FIN-009 / 010</text>
+        <!-- 3. Inner Ring: 4 Core Pillars -->
+        <path d="M 242.00 320.00 L 152.00 320.00 A 168 168 0 0 1 320.00 152.00 L 320.00 242.00 A 78 78 0 0 0 242.00 320.00 Z" fill="#0c8b82" stroke="#ffffff" stroke-width="2.5" />
+        <text x="233.0" y="227.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="233.0" dy="0" font-size="13.5" font-weight="700" fill="#ffffff">Sharper</tspan>
+          <tspan x="233.0" dy="16" font-size="13.5" font-weight="700" fill="#ffffff">work</tspan>
+        </text>
+        <path d="M 320.00 242.00 L 320.00 152.00 A 168 168 0 0 1 488.00 320.00 L 398.00 320.00 A 78 78 0 0 0 320.00 242.00 Z" fill="#009698" stroke="#ffffff" stroke-width="2.5" />
+        <text x="407.0" y="227.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="407.0" dy="0" font-size="13.5" font-weight="700" fill="#ffffff">Greater</tspan>
+          <tspan x="407.0" dy="16" font-size="13.5" font-weight="700" fill="#ffffff">capacity</tspan>
+        </text>
+        <path d="M 398.00 320.00 L 488.00 320.00 A 168 168 0 0 1 320.00 488.00 L 320.00 398.00 A 78 78 0 0 0 398.00 320.00 Z" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+        <text x="407.0" y="401.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="407.0" dy="0" font-size="13.5" font-weight="700" fill="#ffffff">Deeper</tspan>
+          <tspan x="407.0" dy="16" font-size="13.5" font-weight="700" fill="#ffffff">talent</tspan>
+        </text>
+        <path d="M 320.00 398.00 L 320.00 488.00 A 168 168 0 0 1 152.00 320.00 L 242.00 320.00 A 78 78 0 0 0 320.00 398.00 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" />
+        <text x="233.0" y="401.0" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="233.0" dy="0" font-size="13.5" font-weight="700" fill="#ffffff">Stronger</tspan>
+          <tspan x="233.0" dy="16" font-size="13.5" font-weight="700" fill="#ffffff">firm</tspan>
+        </text>
 
-        <!-- Quadrant 2: Operational Flow & Capacity (Top-Right, CBa Ice Blue) -->
-        <path d="M 250 250 L 250 52 A 198 198 0 0 1 390 110 Z" fill="#eef5f7" stroke="#ffffff" stroke-width="2" />
-        <text x="315" y="142" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0052cc" text-anchor="middle">Operational</text>
-        <text x="315" y="155" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#0052cc" text-anchor="middle">Flow &amp; Capacity</text>
-        <text x="315" y="168" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#142a48" text-anchor="middle">OP-OPS-001 / CX-001</text>
-
-        <!-- Quadrant 3: People & Governance Architecture (Bottom-Right, CBa Seafoam) -->
-        <path d="M 250 250 L 390 110 A 198 198 0 0 1 390 390 L 250 250 Z" fill="#dff3f0" stroke="#ffffff" stroke-width="2" />
-        <text x="330" y="272" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#075d68" text-anchor="middle">People &amp; Legal</text>
-        <text x="330" y="285" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#075d68" text-anchor="middle">Architecture</text>
-        <text x="330" y="298" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#0c8b82" text-anchor="middle">OP-HR-016 / LEG-007</text>
-
-        <!-- Quadrant 4: Strategic Capital & Intelligence (Bottom-Left, CBa Navy Tint) -->
-        <path d="M 250 250 L 250 448 A 198 198 0 0 1 110 390 L 110 110 L 250 250 Z" fill="#e0ebf8" stroke="#ffffff" stroke-width="2" />
-        <text x="170" y="272" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#10253f" text-anchor="middle">Strategic Capital</text>
-        <text x="170" y="285" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#10253f" text-anchor="middle">&amp; Intelligence</text>
-        <text x="170" y="298" font-family="'Inter', sans-serif" font-size="7" font-weight="600" fill="#0052cc" text-anchor="middle">PR-ITG-014 / MIP</text>
-
-        <!-- Middle Ring Slices (The 16 Outcomes) -->
-        <circle cx="250" cy="250" r="160" fill="none" stroke="#ffffff" stroke-width="2" />
-        <circle cx="250" cy="250" r="110" fill="none" stroke="#ffffff" stroke-width="2" />
-
-        <!-- Central Hub -->
-        <circle cx="250" cy="250" r="62" fill="url(#cbaHubGrad)" stroke="#ffffff" stroke-width="3" />
-        <text x="250" y="240" font-family="'Newsreader', Georgia, serif" font-size="12" font-weight="600" fill="#64d4c4" text-anchor="middle">CBa Consult</text>
-        <text x="250" y="255" font-family="'Newsreader', Georgia, serif" font-size="11" font-style="italic" fill="#ffffff" text-anchor="middle">Financial Truth</text>
-        <text x="250" y="270" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#d8e4f0" letter-spacing="1" text-anchor="middle">&amp; GOVERNANCE</text>
+        <!-- 4. Center Hub -->
+        <circle cx="320" cy="320" r="78" fill="url(#cbaHubGrad)" stroke="#ffffff" stroke-width="3.5" filter="url(#hubShadow)" />
+        <text x="320" y="304" text-anchor="middle" font-family="'Newsreader', Georgia, serif">
+          <tspan x="320" dy="0" font-size="15" font-weight="600" fill="#64d4c4">CBa Consult</tspan>
+        </text>
+        <text x="320" y="325" text-anchor="middle" font-family="'Newsreader', Georgia, serif">
+          <tspan x="320" dy="0" font-size="13.5" font-style="italic" font-weight="400" fill="#ffffff">The Amplified</tspan>
+          <tspan x="320" dy="16" font-size="13.5" font-style="italic" font-weight="400" fill="#ffffff">Practice</tspan>
+        </text>
+        <text x="320" y="362" text-anchor="middle" font-family="'Inter', sans-serif">
+          <tspan x="320" dy="0" font-size="7.5" font-weight="700" letter-spacing="1.5" fill="#a7f3d0">FIDUCIARY STANDARD</tspan>
+        </text>
       </svg>
     </div>
 
