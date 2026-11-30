@@ -162,6 +162,45 @@ Under OECD BEPS Action 10 and international transfer pricing guidelines:
 
 ---
 
+### 3.4 Temporal Boundaries: Applicable Years, Step-Down Trajectories & The Annual Election Window (Years 1 to 5+)
+
+The interaction between the 30% ruling and invoiced actual ET costs is governed by strict **temporal boundaries** under Dutch tax law (*Wet op de loonbelasting 1964* Art. 31a(2)(e) and Art. 10ed *Uitvoeringsbesluit loonbelasting 1965*):
+
+```mermaid
+timeline
+    title 5-Year Expatriate Lifecycle & Breakeven Crossover Timeline
+    Year 1 (Months 1–12) : 30% Ruling Active (Cap €69,900) : Option A favored for Specialists : Jan Election Lock
+    Year 2 (Months 13–20) : 30% Ruling Active (Cap €69,900) : High-cost families reach crossover : Annual Jan Review
+    Year 2–3 (Months 21–40) : Step-Down to 20% (Cap drops to €46,600) : Breakeven Boundary shifts downward : Strategic Switch to Option B (Actual)
+    Year 4–5 (Months 41–60) : Step-Down to 10% (Cap drops to €23,300) : Option B (Actual) superior for 85%+ of expats : Annual Jan Election Window
+    Year 6+ (Post-Month 60) : 30% Ruling Permanently Lapses : Employee deemed locally settled : ET allowances become 100% taxable wages
+```
+
+#### **1. The 5-Year Maximum Duration Boundary (60-Month Cap):**
+- The statutory lifespan of the 30% ruling is strictly limited to **5 years (60 calendar months)** from the first day of employment in the Netherlands.
+- **Prior Stay Deduction (*Kortingsregeling*):** Any periods during which the employee resided, studied, or worked within 150 km of the Dutch border during the preceding 25 years are deducted month-for-month from the 60-month eligibility clock.
+
+#### **2. The Annual Election Window Boundary (The "January Lock"):**
+- Under Dutch wage tax regulations, an employer and employee **cannot alternate between the 30% ruling (Option A) and invoiced actual costs (Option B) on a monthly basis**.
+- **Statutory Window:** The election must be made in the **first payroll declaration of the calendar year (January pay run)**, or in the initial payroll run upon commencing employment.
+- **12-Month Irrevocability:** Once selected in January, the chosen regime is **legally binding for the entire calendar year**. Any switch to the alternate method can only be executed in the subsequent January payroll.
+
+#### **3. The Step-Down Crossover Dynamic (Shifting the Breakeven Boundary):**
+Under the 30/20/10% step-down rules, the annual tax-free cap degrades significantly over the 5-year lifecycle, causing the breakeven boundary to shift downward each period:
+
+| Lifecycle Phase | Months Active | Statutory Tax-Free % | Maximum Annual Tax-Free Cap (WNT €233k) | Typical Invoiced Actual ET Costs | Optimal Operational Strategy |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Phase 1: Arrival** | Months 1–20 | **30%** | **€69,900 / year** | €30,000 – €55,000 / year | **Option A (30% Ruling):** Deemed allowance exceeds actual costs for most specialists; zero receipt audit friction. |
+| **Phase 2: Mid-Term** | Months 21–40 | **20%** | **€46,600 / year** | €40,000 – €65,000 / year | **The Crossover Zone:** Deemed cap drops by €23,300. Invoiced rent + schooling regularly exceeds €46.6k, triggering a **switch to Option B in January**. |
+| **Phase 3: Mature** | Months 41–60 | **10%** | **€23,300 / year** | €40,000 – €65,000 / year | **Option B (Actual Costs) Dominates:** Capped allowance (€23.3k) covers only a fraction of living costs. Switching to Option B saves **€10k–€20k/yr in gross-up**. |
+
+#### **4. Post-5-Year Expiration Boundary (Year 6+ and Beyond):**
+- **Permanent Expiration:** After Month 60, the 30% ruling terminates permanently.
+- **Taxable Settlement Rule:** The Dutch *Belastingdienst* presumes that an individual residing in the Netherlands for over 5 years is permanently integrated. Consequently, continuing to pay double housing, cost of living differentials, or general expatriate allowances is reclassified as **100% taxable compensation subject to top-bracket Dutch gross-up (49.50%)**.
+- **Exception for International Schooling:** Direct reimbursement of international school fees may continue under narrow, pre-approved expatriate agreements if the employer demonstrates that international schooling remains strictly job-requisite and temporary, requiring advance tax inspector confirmation.
+
+---
+
 ## 4. Net-to-Gross Taxation & Equalization Mathematical Engine
 
 When expatriates transfer internationally under a guaranteed net contract, the host country employer must execute an iterative gross-up (*brutering* under *Wet op de loonbelasting 1964* Art. 31) because paying the employee's tax liability represents taxable wages.
