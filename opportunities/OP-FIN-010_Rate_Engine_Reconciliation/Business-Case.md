@@ -15,7 +15,7 @@ owner: "Menno Drescher (Director, CBa Consult)"
 
 # Business Case — `OP-FIN-010`: Operational Transfer Pricing (OTP) & Statutory-to-Contract Rate Engine
 
-> **Governance SSOT:** Governed by [Tailored-Hybrid-SIDPA-Governance.md](../../docs/governance/Tailored-Hybrid-SIDPA-Governance.md), [inventory-of-ideas.md](../../inventory-of-ideas.md), and [Tier_A_Executive_Summary_2027.md](../../Tier_A_Executive_Summary_2027.md). Sibling workspace files: [Ideation-Spark.md](Ideation-Spark.md), [Source-Documents.md](Source-Documents.md), [BD-Quick-Reference.md](BD-Quick-Reference.md), and [Why-Operational-Transfer-Pricing-OTP-Is-Ignored-By-Accountants-and-Consultants.md](../../docs/research/Why-Operational-Transfer-Pricing-OTP-Is-Ignored-By-Accountants-and-Consultants.md).
+> **Governance SSOT:** Governed by [Tailored-Hybrid-SIDPA-Governance.md](../../docs/governance/Tailored-Hybrid-SIDPA-Governance.md), [inventory-of-ideas.md](../../inventory-of-ideas.md), and [Tier_A_Executive_Summary_2027.md](../../Tier_A_Executive_Summary_2027.md). Sibling workspace files: [Ideation-Spark.md](Ideation-Spark.md), [Source-Documents.md](Source-Documents.md), [BD-Quick-Reference.md](BD-Quick-Reference.md), [Why-Operational-Transfer-Pricing-OTP-Is-Ignored-By-Accountants-and-Consultants.md](../../docs/research/Why-Operational-Transfer-Pricing-OTP-Is-Ignored-By-Accountants-and-Consultants.md), and [Cross-Border-Intercompany-Invoicing-30Percent-Ruling-Net-to-Gross-Specification.md](../../docs/specifications/Cross-Border-Intercompany-Invoicing-30Percent-Ruling-Net-to-Gross-Specification.md).
 
 ## 1. Executive Summary
 

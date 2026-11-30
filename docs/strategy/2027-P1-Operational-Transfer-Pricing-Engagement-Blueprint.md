@@ -122,6 +122,67 @@ Integrated into the engine is the real-time tender breakeven and live bidding wa
 $$P_{\text{breakeven}} = \frac{C_{\text{all-in}}}{1 - M_{\text{target}}}$$
 Where bids dropping below an operating margin threshold ($M < 20\%$) trigger an automated commercial breaker, protecting the firm against loss-making contracts.
 
+### 4.2 Application of the 30% Ruling & Net-to-Gross Tax Equalization
+
+Cross-border professional services and multinational shared service centers frequently deploy foreign specialists under expatriate agreements. The Rate Engine models these complex statutory arrangements in Layer 2 (Country Tax & Social Security) and Layer 7 (Contractual Terms):
+
+```mermaid
+flowchart TD
+    Contract["Expat Contract Structure<br/>(Gross vs. Net Guaranteed)"] --> Decision{"Contract Type"}
+    
+    Decision -->|Gross + 30% Ruling| G30["30% Ruling Application<br/>• Up to 30% Tax-Free Allowance (ET-Costs)<br/>• WNT / Balkenende Cap Enforcement<br/>• Step-Down Schedule (30/20/10% or 27%)<br/>• Max Premieloon Social Cap"]
+    
+    Decision -->|Net Guaranteed / Tax Equalization| NetG["Net-to-Gross Brutering Engine<br/>• Hypothetical Tax (Hypo-Tax) Deduction<br/>• Iterative Progressive Gross-Up (up to 49.5%)<br/>• True Employer Tax Burden Embedded<br/>• Fringe Benefit & Expat Allowances"]
+    
+    G30 --> Waterfall["Layer 1–7 All-In Hourly Rate (C_all-in)"]
+    NetG --> Waterfall
+    Waterfall --> Monthly["Monthly Continuous Close (OP-FIN-009)"]
+```
+
+1. **Dutch 30% Expat Ruling (*30%-regeling* — Wet op de loonbelasting 1964 Art. 31a(2)(e)):**
+   - **Capping & Step-Down Rules:** The engine parameters enforce statutory salary thresholds and the **WNT / Balkenende standard ceiling** (capping the 30% tax-free reimbursement base), as well as legislative step-downs (30%-20%-10% / 27% rules).
+   - **Rate Calibration:** Models whether extraterritorial tax savings accrue to the employee or reduce employer Cost of Sales.
+   - **Expiration & Audit Protection:** Versioned effective-dating tracks 5-year expiry limits and Dutch *Belastingdienst* approval certificates, preventing sudden 15%–25% labor cost spikes or retroactive tax claims upon audit.
+
+2. **Net-to-Gross Taxation (*Netto-Bruto Brutering*) & Tax Equalization:**
+   - **The Gross-Up Math:** Where international assignees receive a guaranteed net salary, the employer pays all host-country wage taxes. Under Dutch and international tax law, paying an employee's tax constitutes a taxable benefit in kind requiring iterative gross-up:
+     $$\text{Gross Wage} = \frac{\text{Net Guaranteed Wage} - \text{Tax Credits}}{1 - \text{Marginal Tax Rate}}$$
+     In top progressive tax brackets (49.50% in the Netherlands), every €1.00 of net salary increase costs the employer ~€1.98 gross!
+   - **Hypo-Tax vs. Actual Equalization:** The engine separates the employee's baseline hypothetical home tax deduction from the actual host statutory liability, calculating the true loaded cost of employment into the 1,500-hour rate ($C_{\text{all-in}}$) so cross-border projects are never underpriced.
+
+---
+
+### 4.3 Year-End Reconciliation & Arm's-Length Interest Rates Approval
+
+Two severe vulnerabilities that routinely trigger corporate tax penalties and auditor adjustments are eliminated by CBa Consult's operating architecture:
+
+```mermaid
+flowchart LR
+    subgraph MonthlyAccrual["Monthly Engine Run (23rd-3rd)"]
+        Prov["Provisional Hypo-Tax &<br/>Gross-Up Accrual"]
+        IC_Charge["Cost Plus 5-10%<br/>Cross-Charge Billed"]
+        IC_Bal["Intercompany Current<br/>Account (RC) Balance"]
+    end
+    
+    subgraph Controls["Continuous Fiduciary Controls"]
+        YE_Recon["Year-End Reconciliation<br/>• Final Tax Return Tie-Out<br/>• €0.00 Absorption Variance (FIN-CC-10)<br/>• Pillar Two Safe Harbour Protection"]
+        Interest["Arm's-Length Interest Approval<br/>• OECD Chapter X Benchmarking<br/>• Belastingdienst Safe Harbour Rate<br/>• Zero Deemed Dividend (Verkapte Winst)"]
+    end
+    
+    Prov --> YE_Recon
+    IC_Charge --> YE_Recon
+    IC_Bal --> Interest
+```
+
+1. **Year-End Net-Gross Reconciliation (*Eindejaarsreconciliatie* / Tax Equalization Settlement):**
+   - **The True-Up Trap:** Traditionally, companies calculate net-gross tax equalization and final 30% ruling true-ups once a year in December or Q1. This produces massive, unexpected absorption variances, delays statutory close, and invalidates **OECD Pillar Two Transitional CbCR Safe Harbours**.
+   - **Continuous Monthly Alignment:** Integrated with `OP-FIN-009`, the rate engine dynamically matches provisional monthly accruals against actual payroll reality, achieving `€0.00` unexplained absorption variance (`FIN-CC-10`) at year-end.
+
+2. **Arm's-Length Intercompany Interest Rates Approval (*Rentepercentage Goedkeuring*):**
+   - **The Intercompany Current Account (RC) Trap:** When centralized payroll or parent entities disburse expat compensation and cross-charge operating subsidiaries, large balances accumulate on **Intercompany Current Accounts (*rekening-courant verhoudingen*)**.
+   - **OECD Chapter X & Belastingdienst Safe Harbours:** Tax authorities strictly require that intercompany balances carry an **approved arm's-length interest rate** (EURIBOR/SOFR plus credit spread, or national tax authority published safe-harbour interest rates).
+   - **Deemed Dividend Defense:** Carrying interest-free or non-arm's length balances across borders is recharacterized by inspectors as **deemed profit distributions (*verkapte winstuitdeling*)** or informal capital contributions, triggering immediate dividend withholding tax (15%) and non-deductible interest penalties. CBa Consult embeds automated interest calculation and documentation approval into the intercompany ledger.
+
 ---
 
 ## 5. Client Outreach & Executive Dialogue Script

@@ -33,9 +33,11 @@ Anchored to a **real-time Standard All-In Hourly CoS Rate calibrated to `1,500` 
    - **Dutch Wtp (Wet toekomst pensioenen):** Jan 2028 hard deadline requires statutory-to-contract labor modeling in 2027.
 2. **The Wedge (Pain)** — Multi-country payroll/tax/CLA/flex-benefit rules create a 7-layer waterfall that companies manage via disconnected static Excel sheets. Retrospective year-end adjustments create massive tax audit penalties, double taxation, and margin leakage.
 3. **Deliverable & Existing IP** — Grounded in Menno Drescher's proprietary 2005–2006 unified-payroll baseline methodology (initiating company-car inclusion into payroll to secure social-security premiums), unified with 2007–2008 RGP continuous close methodology. Delivers:
-   - Layer 1 Global OTP & Intercompany Cross-Charge Policy Map.
-   - Automated 1,500-Hour All-In CoS Baseline.
+   - Layer 1 Global OTP & Intercompany Cross-Charge Policy Map (OECD BEPS Action 10 / Cost Plus 5%–10%).
+   - Layer 2 & 7 Expat Architecture: Dutch 30% Ruling (WNT cap, step-downs) & Net-to-Gross Tax Equalization Gross-Up Engine (*gebruteerd loon*).
+   - Automated 1,500-Hour All-In CoS Baseline (Payroll + CLA + Benefits).
    - Real-Time Intercompany Cross-Charge Ledger & Contemporaneous ICA Generator.
+   - Year-End Net-Gross Reconciliation & Arm's-Length Interest Rates Approval (OECD Chapter X / Belastingdienst RC safe harbour).
    - Tax Authority Digital Defense Pack (Belastingdienst / HMRC / IRS ready).
 4. **Sweat-Equity Feasibility** — Phase 0 Diagnostic: 2–3 weeks at 6–8 hrs/wk (€3,500–€5,000). Engine Build: 6–8 weeks at 8–10 hrs/wk (€8,500–€18,000). Fits cleanly within the 10–15 hrs/wk capacity cap.
 5. **Outcome & Proof** — Real-time all-in cost rates per employee/role, `€0.00` absorption variance, and instantaneous generation of signed contemporaneous intercompany documentation for tax authorities.
