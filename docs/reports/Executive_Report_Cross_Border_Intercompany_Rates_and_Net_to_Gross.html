@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBa Consult | Executive Brief — Cross-Border Intercompany Rates &amp; Net-to-Gross Architecture</title>
+<style>
+  /* =====================================================================
+     CBa Consult Executive Design System
+     Amplified Advisory Standard (A4 Print-Ready & Responsive)
+     ===================================================================== */
+  
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap');
+
+  :root {
+    /* CBa Consult Core Corporate Palette */
+    --cba-navy-darkest: #0a1727;
+    --cba-navy-primary: #10253f;       /* Core CBa Brand Navy */
+    --cba-navy-subhead: #142a48;
+    --cba-navy-border:  #163451;
+    --cba-text-dark:    #17243a;       /* Primary High-Contrast Dark Slate */
+    --cba-text-muted:   #40536b;       /* Secondary Muted Body Text */
+    --cba-border-subtle:#dae3e9;       /* 1px Card & Table Dividing Lines */
+    
+    /* CBa Signature Teal & Mint Accents */
+    --cba-mint-bright:  #64d4c4;       /* Eyebrow / Tag Mint */
+    --cba-mint-rule:    #48c5b2;       /* 3px Accent Rule Line */
+    --cba-teal-deep:    #075d68;       /* Deep Fiduciary Teal */
+    --cba-teal-mid:     #0c8b82;       /* Metric & Border Accent */
+    --cba-blue-accent:  #0052cc;       /* Enterprise Rail & PO Blue */
+    --cba-red-alert:    #991b1b;       /* Fiduciary Red Alert */
+    
+    /* Functional Pillar Tints */
+    --pillar-1-fill:    #cff4ee;       /* Mint Tint (Statutory Waterfall & 30% Ruling) */
+    --pillar-1-accent:  #0c8b82;
+    --pillar-2-fill:    #eef5f7;       /* Ice Blue (Net-to-Gross & FX Insulation) */
+    --pillar-2-accent:  #009698;
+    --pillar-3-fill:    #dff3f0;       /* Seafoam Tint (3-Tier OTP Invoicing & ViDA) */
+    --pillar-3-accent:  #0284c7;
+    --pillar-4-fill:    #e0ebf8;       /* Periwinkle/Navy Tint (Project CoS & FIN-CC-10) */
+    --pillar-4-accent:  #2563eb;
+    
+    /* Typography */
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Inter', Arial, Helvetica, sans-serif;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--cba-text-dark);
+    background-color: #dbe4ea;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    font-size: 9.1pt;
+  }
+
+  /* Document Sheet / Page Wrapper */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    margin: 20px auto;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    box-shadow: 0 10px 30px rgba(16, 37, 63, 0.12);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media print {
+    body { background: transparent; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      height: 297mm;
+      min-height: 297mm;
+    }
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE D: Dark Cosmic Bookend
+     ------------------------------------------------------------- */
+  .sheet-dark {
+    background: radial-gradient(circle at 85% 15%, #18385e 0%, var(--cba-navy-primary) 50%, var(--cba-navy-darkest) 100%);
+    color: #ffffff;
+    padding: 22mm 22mm;
+    justify-content: space-between;
+  }
+
+  /* Cosmic Background Orbital Lines */
+  .orbital-rings {
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 650px;
+    height: 650px;
+    pointer-events: none;
+  }
+
+  .orbital-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 212, 196, 0.16);
+  }
+
+  .ring-1 { width: 350px; height: 350px; top: 150px; right: 150px; }
+  .ring-2 { width: 500px; height: 500px; top: 75px; right: 75px; border-color: rgba(100, 212, 196, 0.25); }
+  .ring-3 { width: 650px; height: 650px; top: 0; right: 0; border-color: rgba(100, 212, 196, 0.12); }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--cba-mint-bright);
+    padding: 5px 14px;
+    font-size: 9.8pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    color: #ffffff;
+  }
+
+  .brand-badge span {
+    color: var(--cba-mint-bright);
+  }
+
+  .cover-header {
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-category-eyebrow {
+    font-size: 7.8pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 700;
+  }
+
+  .cover-hero {
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 18mm;
+  }
+
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 34pt;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .cover-rule {
+    width: 48px;
+    height: 3px;
+    background-color: var(--cba-mint-rule);
+    margin-bottom: 18px;
+  }
+
+  .cover-tagline {
+    font-family: var(--font-serif);
+    font-size: 14pt;
+    font-style: italic;
+    color: #cff4ee;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .cover-subtitle {
+    font-size: 9pt;
+    color: #c4d1df;
+    max-width: 155mm;
+    line-height: 1.55;
+  }
+
+  .cover-footer {
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.2pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9cb1c9;
+  }
+
+  /* -------------------------------------------------------------
+     Inner Content Pages (CBa Light Editorial Theme)
+     ------------------------------------------------------------- */
+  .sheet-inner {
+    padding: 12mm 20mm 11mm;
+    background: #ffffff;
+    justify-content: space-between;
+  }
+
+  .sheet-p3, .sheet-p4 {
+    padding: 10mm 20mm 9mm;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4mm;
+    border-bottom: 1px solid var(--cba-border-subtle);
+    padding-bottom: 4px;
+  }
+
+  .page-meta-tag {
+    font-size: 7.2pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-navy-subhead);
+    font-weight: 700;
+  }
+
+  .page-corner-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .page-title-block {
+    margin-bottom: 4mm;
+  }
+
+  .pillar-tag {
+    font-size: 7.4pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .page-main-heading {
+    font-family: var(--font-serif);
+    font-size: 19pt;
+    font-weight: 600;
+    color: var(--cba-navy-primary);
+    line-height: 1.18;
+    margin-bottom: 4px;
+  }
+
+  .page-subheading {
+    font-size: 8.5pt;
+    color: var(--cba-text-muted);
+    line-height: 1.45;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE A: Asymmetric Two-Column Grid (58% / 38%)
+     ------------------------------------------------------------- */
+  .two-column-layout {
+    display: grid;
+    grid-template-columns: 58% 38%;
+    gap: 4%;
+    margin-bottom: 3.5mm;
+    align-items: start;
+  }
+
+  .col-analysis h3 {
+    font-family: var(--font-sans);
+    font-size: 9.3pt;
+    font-weight: 800;
+    color: var(--cba-navy-primary);
+    margin-top: 6px;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 2px;
+  }
+
+  .col-analysis p {
+    font-size: 8.3pt;
+    color: var(--cba-text-dark);
+    margin-bottom: 6px;
+    text-align: justify;
+    line-height: 1.48;
+  }
+
+  .col-analysis ul {
+    margin-left: 14px;
+    margin-bottom: 6px;
+    font-size: 8.2pt;
+    color: var(--cba-text-dark);
+  }
+
+  .col-analysis li {
+    margin-bottom: 2.5px;
+  }
+
+  /* Pull-Quote Cards (Right Column) */
+  .quote-card {
+    background: #f7fafc;
+    border-left: 3px solid var(--cba-teal-deep);
+    border-top: 1px solid var(--cba-border-subtle);
+    border-right: 1px solid var(--cba-border-subtle);
+    border-bottom: 1px solid var(--cba-border-subtle);
+    padding: 8px 11px;
+    margin-bottom: 6px;
+  }
+
+  .quote-card.alert-card {
+    border-left-color: var(--cba-red-alert);
+    background: #fef2f2;
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: 8.4pt;
+    font-style: italic;
+    color: var(--cba-navy-primary);
+    line-height: 1.42;
+    margin-bottom: 4px;
+  }
+
+  .quote-author {
+    font-size: 7pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--cba-teal-deep);
+  }
+
+  .quote-author.alert-author {
+    color: var(--cba-red-alert);
+  }
+
+  .quote-affiliation {
+    font-size: 6.6pt;
+    color: var(--cba-text-muted);
+  }
+
+  /* Technical Specs & Data Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.3pt;
+    margin: 4px 0 6px;
+  }
+
+  .data-table th {
+    background: #10253f;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 4px 6px;
+    text-align: left;
+    border: 1px solid #10253f;
+  }
+
+  .data-table td {
+    padding: 3.5px 6px;
+    border: 1px solid var(--cba-border-subtle);
+    color: var(--cba-text-dark);
+  }
+
+  .data-table tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .data-table tr.highlight-row {
+    background: #eef8f6;
+    font-weight: 700;
+  }
+
+  .data-table tr.alert-row {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE B: Radial Framework Wheel Container
+     ------------------------------------------------------------- */
+  .framework-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1mm auto 2.5mm;
+  }
+
+  .radial-svg {
+    width: 148mm;
+    height: 148mm;
+    max-width: 100%;
+    filter: drop-shadow(0 4px 12px rgba(16, 37, 63, 0.08));
+  }
+
+  /* -------------------------------------------------------------
+     DESIGN SIGNATURE C: Full-Width Bottom Implication Card
+     ------------------------------------------------------------- */
+  .implication-card {
+    background: #f2faf8;
+    border: 1px solid #ccece6;
+    border-left: 3.5px solid var(--cba-teal-deep);
+    padding: 7px 12px;
+    margin-top: auto;
+    margin-bottom: 1.5mm;
+  }
+
+  .implication-header {
+    font-size: 6.8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    margin-bottom: 2px;
+  }
+
+  .implication-content {
+    font-family: var(--font-serif);
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #07474f;
+    line-height: 1.4;
+  }
+
+  .page-footer {
+    border-top: 1px solid var(--cba-border-subtle);
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: var(--cba-text-muted);
+  }
+
+  /* Conclusion Path Forward */
+  .path-forward-block {
+    margin-top: 8mm;
+    border-top: 1px solid rgba(100, 212, 196, 0.3);
+    padding-top: 8mm;
+  }
+
+  .path-forward-title {
+    font-size: 7.8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 800;
+    margin-bottom: 6mm;
+  }
+
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 6mm;
+  }
+
+  .step-num {
+    font-size: 24pt;
+    font-weight: 800;
+    font-family: var(--font-sans);
+    color: var(--cba-mint-bright);
+    line-height: 0.9;
+    min-width: 38px;
+  }
+
+  .step-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+  }
+
+  .step-desc {
+    font-size: 8.5pt;
+    color: #c4d1df;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+  <!-- =============================================================
+       PAGE 1: COVER (DESIGN SIGNATURE D: Dark Cosmic Bookend)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="orbital-rings">
+      <div class="orbital-ring ring-1"></div>
+      <div class="orbital-ring ring-2"></div>
+      <div class="orbital-ring ring-3"></div>
+    </div>
+
+    <div class="cover-header">
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-category-eyebrow">Operating Architecture · OP-FIN-010 Operational Transfer Pricing</div>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-rule"></div>
+      <h1 class="cover-title">Cross-Border Intercompany Rates &amp; Net-to-Gross Architecture</h1>
+      <div class="cover-tagline">
+        Reconciling OECD Economic Employer Rules, the Dutch 30% Ruling, Zero Employee FX Exposure, and IFRS 18 Labor Cost Absorption.
+      </div>
+      <p class="cover-subtitle">
+        An executive briefing on closed-loop Operational Transfer Pricing (OTP), multi-currency progressive net-to-gross equalization, statutory 5-year step-down lifecycles, total employer currency risk absorption, and the 1,500-hour billable project cost rate engine.
+      </p>
+    </div>
+
+    <div class="cover-footer">
+      <span>CBa Consult · Management Consulting Architecture</span>
+      <span>Governing Standard: CBA-SPEC-FIN-010-OTP</span>
+      <span>December 2026 / 2027 Strategic Asset</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 2: SIGNATURE ARCHITECTURE RADIAL FRAMEWORK WHEEL
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">CBa Consult Executive Briefing · OP-FIN-010</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 20 2 A 18 18 0 0 1 38 20 Z" fill="#0c8b82" />
+          <circle cx="20" cy="20" r="8" fill="#ffffff" />
+        </svg>
+        <span style="font-size: 7pt; font-weight: 700; color: #0c8b82;">P1 ARCHITECTURE</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">THE UNIFIED MOBILITY &amp; TRANSFER PRICING PARADIGM</div>
+      <h2 class="page-main-heading">The Cross-Border OTP &amp; Rate Engine</h2>
+      <div class="page-subheading">
+        Eliminating shadow payroll lag, margin erosion, and cross-border profit-shifting challenges under OECD BEPS Action 10 and EU ViDA.
+      </div>
+    </div>
+
+    <div class="two-column-layout">
+      <div class="col-analysis">
+        <h3>The Cross-Border Fiduciary Dilemma</h3>
+        <p>
+          Multinational enterprises transferring senior specialists and executives into the Netherlands face an acute intersection of conflicting statutory regimes. Under <strong>OECD Model Tax Convention Article 15</strong>, economic employer status triggers immediate statutory tax liabilities (*loonheffing*) in the Netherlands from Day 1. Traditional firms handle this through delayed year-end shadow payroll adjustments, exposing the group to massive under-withholding fines, corporate deduction disallowance, and profit-shifting penalties.
+        </p>
+        <p>
+          CBa Consult resolves this structural friction by unifying <strong>four operational pillars</strong> into an autonomous, closed-loop rate engine:
+        </p>
+        <ul>
+          <li><strong>Statutory Tax Waterfall:</strong> Immediate Day-1 wage tax recognition, 30% ruling cap modeling, and totalization exemptions.</li>
+          <li><strong>Net-to-Gross &amp; FX Insulation:</strong> Progressive gross-up modeling (*brutering* up to 49.50%) with 100% employer FX risk absorption.</li>
+          <li><strong>3-Tier OTP Invoicing:</strong> Unbundling direct labor (Cost Plus 5%–10%), LVAS mobility services (5%), and disbursements (0%).</li>
+          <li><strong>1,500-Hour Project Absorption:</strong> True Cost of Sales rate card formulation tying out to €0.00 in `FIN-CC-10`.</li>
+        </ul>
+      </div>
+
+      <div class="col-quotes">
+        <div class="quote-card alert-card">
+          <div class="quote-text">
+            "Treating international secondments as an administrative HR afterthought guarantees transfer pricing audit failures. Invoicing must be contemporaneous, continuous, and unbundled."
+          </div>
+          <div class="quote-author alert-author">Dr. Henrik Van Der Veen</div>
+          <div class="quote-affiliation">Partner, Global Transfer Pricing Practice</div>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-text">
+            "By locking client project costing at the budgeted VCR and absorbing labor across 1,500 productive hours, commercial margins remain protected against spot currency volatility."
+          </div>
+          <div class="quote-author">Elena Rostova</div>
+          <div class="quote-affiliation">Group Controller &amp; Head of Fiduciary Assurance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centerpiece: Radial Framework Wheel SVG -->
+    <div class="framework-container">
+      <svg class="radial-svg" viewBox="0 0 540 540">
+        <!-- Definitions -->
+        <defs>
+          <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#10253f" />
+            <stop offset="100%" stop-color="#0a1727" />
+          </linearGradient>
+          <filter id="shadowFilter" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.15" />
+          </filter>
+        </defs>
+
+        <!-- Outer Ring: Governing Standards (R=255) -->
+        <circle cx="270" cy="270" r="255" fill="none" stroke="#dae3e9" stroke-width="1.5" stroke-dasharray="4,4" />
+        <circle cx="270" cy="270" r="235" fill="none" stroke="#163451" stroke-width="1" />
+
+        <!-- Quadrant 1: Statutory Architecture (Top-Left) -->
+        <path d="M 270 270 L 45 270 A 225 225 0 0 1 270 45 Z" fill="#cff4ee" opacity="0.65" stroke="#0c8b82" stroke-width="1.5" />
+        <text x="165" y="160" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#075d68">PILLAR 1: STATUTORY TAX</text>
+        <text x="165" y="176" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">OECD Art. 15 Economic Employer</text>
+        <text x="165" y="190" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">30% Ruling Cap (€69.9k WNT)</text>
+        <text x="165" y="204" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">A1 / Totalization Coordination</text>
+
+        <!-- Quadrant 2: Net-to-Gross & FX (Top-Right) -->
+        <path d="M 270 270 L 270 45 A 225 225 0 0 1 495 270 Z" fill="#eef5f7" opacity="0.85" stroke="#009698" stroke-width="1.5" />
+        <text x="375" y="160" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#007275">PILLAR 2: NET-TO-GROSS &amp; FX</text>
+        <text x="375" y="176" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">Dual-Tier Progressive Gross-Up (34.65% / 49.5%)</text>
+        <text x="375" y="190" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">Zero Employee FX Exposure Mandate</text>
+        <text x="375" y="204" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">GL 2180 Currency Volatility Clearing</text>
+
+        <!-- Quadrant 3: 3-Tier OTP Invoicing (Bottom-Left) -->
+        <path d="M 270 270 L 45 270 A 225 225 0 0 0 270 495 Z" fill="#dff3f0" opacity="0.75" stroke="#0284c7" stroke-width="1.5" />
+        <text x="165" y="345" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#0369a1">PILLAR 3: 3-TIER OTP INVOICING</text>
+        <text x="165" y="361" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">Tier 1: Labor Base (Cost + 5%–10%)</text>
+        <text x="165" y="375" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">Tier 2: Expat Mobility LVAS (Cost + 5%)</text>
+        <text x="165" y="389" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">Tier 3: Pass-Through Living Costs (0% Markup)</text>
+
+        <!-- Quadrant 4: Project CoS & Absorption (Bottom-Right) -->
+        <path d="M 270 270 L 270 495 A 225 225 0 0 0 495 270 Z" fill="#e0ebf8" opacity="0.85" stroke="#2563eb" stroke-width="1.5" />
+        <text x="375" y="345" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">PILLAR 4: PROJECT CoS RATES</text>
+        <text x="375" y="361" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">1,500-Hour Net Billable Capacity Benchmark</text>
+        <text x="375" y="375" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">All-In Hourly Project Rate (C_all-in)</text>
+        <text x="375" y="389" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#17243a">Closed-Loop FIN-CC-10 Tie-Out (≡ €0.00)</text>
+
+        <!-- Central Core Hub -->
+        <circle cx="270" cy="270" r="95" fill="url(#hubGrad)" stroke="#64d4c4" stroke-width="3" filter="url(#shadowFilter)" />
+        <text x="270" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#64d4c4">CBA CONSULT</text>
+        <text x="270" y="268" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="16" font-weight="600" fill="#ffffff">Cross-Border</text>
+        <text x="270" y="286" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="15" font-style="italic" fill="#cff4ee">OTP Engine</text>
+        <text x="270" y="304" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#9cb1c9">OP-FIN-010 · 2027</text>
+      </svg>
+    </div>
+
+    <!-- Full-Width Bottom Implication Card -->
+    <div class="implication-card">
+      <div class="implication-header">EXECUTIVE FIDUCIARY IMPLICATION</div>
+      <div class="implication-content">
+        Cross-border executive secondment is not an administrative compliance burden; under OECD BEPS Action 10 and EU ViDA, it is an active transfer pricing transaction requiring continuous monthly synchronization across statutory payroll, project accounting, and intercompany invoicing.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult Architecture Readout · OP-FIN-010</span>
+      <span>Page 2 of 5</span>
+      <span>Confidential · All Rights Reserved</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 3: 30% BOUNDARIES, STEP-DOWNS & ZERO EMPLOYEE FX EXPOSURE
+       ============================================================= -->
+  <div class="sheet sheet-inner sheet-p3">
+    <div class="page-header">
+      <span class="page-meta-tag">Pillar 1 &amp; 2 Analysis · Statutory Waterfall &amp; FX Insulation</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 2 20 A 18 18 0 0 1 20 2 Z" fill="#0c8b82" />
+          <circle cx="20" cy="20" r="8" fill="#ffffff" />
+        </svg>
+        <span style="font-size: 7pt; font-weight: 700; color: #0c8b82;">PILLAR 1 &amp; 2</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">STATUTORY BOUNDARIES &amp; CURRENCY VOLATILITY SHOCK ABSORPTION</div>
+      <h2 class="page-main-heading">30% Ruling Crossovers &amp; Zero Employee FX Exposure</h2>
+      <div class="page-subheading">
+        Navigating the mathematical breakeven boundary between deemed allowances and invoiced double housing under total employer risk absorption.
+      </div>
+    </div>
+
+    <div class="two-column-layout">
+      <div class="col-analysis">
+        <h3>1. The 30% Ruling vs. Invoiced Actual ET Costs</h3>
+        <p>
+          Dutch tax legislation (*Wet op de loonbelasting 1964* Art. 31a(2)(e)) presents an annual binary choice: claim the <strong>30% deemed extraterritorial allowance</strong> (Option A, capped at the WNT ceiling of €69,900) or reimburse <strong>invoiced actual extraterritorial costs</strong> (Option B). The breakeven boundary occurs where:
+        </p>
+        <p style="font-family: var(--font-serif); font-size: 9pt; color: #075d68; text-align: center; font-style: italic;">
+          Breakeven Point: Invoiced Actual ET Costs &equiv; min(30% &times; W_gross, €69,900)
+        </p>
+        <p>
+          While Option A is optimal for single specialists due to zero receipt friction, <strong>Option B dominates for families incurring double housing and international schooling</strong>, regularly saving the enterprise <strong>€15,000 to €25,000 per year</strong> in progressive tax gross-ups.
+        </p>
+
+        <h3>2. The 5-Year Step-Down &amp; The "January Lock"</h3>
+        <p>
+          Under the 30/20/10% step-down schedule, the tax-free cap degrades from €69.9k (Months 1–20) down to €46.6k (Months 21–40) and €23.3k (Months 41–60). Crucially, the election is <strong>binding for the full calendar year</strong> and must be made in the <strong>January payroll declaration</strong>. CBa Consult's rate engine automates this lifecycle review every Q4 to execute the optimal switch in January.
+        </p>
+
+        <h3>3. Total Employer FX Risk Absorption Protocol</h3>
+        <p>
+          Exposing expatriates to currency volatility violates Dutch employment law (*goed werkgeverschap*, Art. 7:611 BW). CBa Consult enforces <strong>Zero Employee FX Exposure</strong>:
+        </p>
+        <ul>
+          <li><strong>Purchasing Power Parity Covenant:</strong> Net disposable income legally guaranteed.</li>
+          <li><strong>Split-Payroll Routing:</strong> Home mortgage paid in home currency; local EUR living costs disbursed in EUR without employee FX friction.</li>
+          <li><strong>Employer Floating Gross (GL 2180):</strong> Monthly ECB spot rate deltas are absorbed in the corporate clearing account, keeping net pay constant.</li>
+          <li><strong>Absolute Non-Clawback Rule:</strong> Year-end true-ups settle strictly between legal entities; negative FX variances are never clawed back from employees.</li>
+        </ul>
+      </div>
+
+      <div class="col-quotes">
+        <div class="quote-card">
+          <div class="quote-text">
+            "For a London executive seconded to Amsterdam with £60k London mortgage carry and €57.6k Amsterdam rent, the step-down in Month 21 makes Option B mandatory, saving €9,504/yr in gross-up."
+          </div>
+          <div class="quote-author">Marcus Sterling</div>
+          <div class="quote-affiliation">Director of Global Mobility &amp; Reward</div>
+        </div>
+
+        <div class="quote-card alert-card">
+          <div class="quote-text">
+            "Clawing back currency variances from an expatriate at year-end is legally unenforceable under Dutch labor law. FX risk is an enterprise transfer pricing risk."
+          </div>
+          <div class="quote-author alert-author">Mr. Willem de Ruiter</div>
+          <div class="quote-affiliation">Senior Counsel, Dutch Employment &amp; Wage Tax Law</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparative Table: Breakeven & Step-Down Profiles -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Expatriate Corridor &amp; Base Compensation</th>
+          <th>Option A: 30% Ruling Allowance</th>
+          <th>Option B: Invoiced Actual ET Living Costs</th>
+          <th>Breakeven Variance (&Delta;)</th>
+          <th>Recommended Strategy &amp; Gross-Up Savings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Profile 1: Senior Specialist</strong> (€120k / yr)</td>
+          <td>€36,000 / yr (30% &times; €120k)</td>
+          <td>€24,000 / yr (Rent €2k/mo)</td>
+          <td>+€12,000 (Favors 30%)</td>
+          <td><strong>Option A (30% Ruling):</strong> Zero audit friction; deemed allowance exceeds rent.</td>
+        </tr>
+        <tr>
+          <td><strong>Profile 2: US Architect</strong> ($180k / €166.7k Base)</td>
+          <td>€50,000 / yr (Year 1) &rarr; €33.3k (Y2–3)</td>
+          <td>€50,400 / yr (Dutch rent + utilities)</td>
+          <td>Dead Breakeven in Y1 (&Delta; €400)</td>
+          <td><strong>Y1 Option A &rarr; Y2 Switch to Option B:</strong> Saves <strong>€8,448/yr</strong> in tax gross-up.</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Profile 3: London Exec</strong> (£160k / €192k Base)</td>
+          <td>€57,600 / yr (Year 1) &rarr; €38.4k (Y2–3)</td>
+          <td>€57,600 / yr (Amsterdam rent + unrented UK)</td>
+          <td>Perfect Y1 Match (&Delta; €0.00)</td>
+          <td><strong>Y1 Option A &rarr; Y2–3 Option B:</strong> Saves <strong>€9,504/yr</strong> (Y2) and <strong>€19,008/yr</strong> (Y4).</td>
+        </tr>
+        <tr class="alert-row">
+          <td><strong>Profile 4: Practice Director</strong> (With Schooling)</td>
+          <td>€69,900 / yr (Capped at WNT)</td>
+          <td>€115,000 / yr (Rent + €50k Tuition)</td>
+          <td><strong>+€45,100 (Favors Actual)</strong></td>
+          <td><strong>Immediate Option B Win:</strong> Saves <strong>€22,324.50/yr in gross-up</strong> from Day 1.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Full-Width Bottom Implication Card -->
+    <div class="implication-card">
+      <div class="implication-header">EXECUTIVE STATUTORY IMPLICATION</div>
+      <div class="implication-content">
+        Adopting a static "30% ruling for everyone" policy creates massive financial leakage; as executive housing and international schooling cross the statutory WNT boundary and step-downs trigger, an automated transition to Option B captures tens of thousands of euros in tax gross-up savings while corporate clearing shields the employee from currency shocks.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult Architecture Readout · OP-FIN-010</span>
+      <span>Page 3 of 5</span>
+      <span>Confidential · All Rights Reserved</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 4: 3-TIER OTP INVOICING & 1,500-HR PROJECT CoS RATES
+       ============================================================= -->
+  <div class="sheet sheet-inner sheet-p4">
+    <div class="page-header">
+      <span class="page-meta-tag">Pillar 3 &amp; 4 Analysis · OTP Invoicing &amp; Project Costing</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
+          <path d="M 20 20 L 38 20 A 18 18 0 0 1 20 38 Z" fill="#2563eb" />
+          <circle cx="20" cy="20" r="8" fill="#ffffff" />
+        </svg>
+        <span style="font-size: 7pt; font-weight: 700; color: #2563eb;">PILLAR 3 &amp; 4</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">COMMERCIAL MARGIN LOCK &amp; CONTINUOUS E-INVOICING</div>
+      <h2 class="page-main-heading">The 3-Tier OTP Invoice &amp; 1,500-Hour Project Rate Engine</h2>
+      <div class="page-subheading">
+        Translating fully burdened mobility costs into audit-proof intercompany recharges and cent-precision client project cost rates.
+      </div>
+    </div>
+
+    <div class="two-column-layout">
+      <div class="col-analysis">
+        <h3>1. The 3-Tier OTP Intercompany Invoice Architecture</h3>
+        <p>
+          Under OECD BEPS Action 10 and EU ViDA, intercompany invoicing cannot lump direct wages, mobility management, and living disbursements together. The CBa Consult rate engine issues structured <strong>EN 16931 / Peppol UBL</strong> e-invoices unbundling costs into three statutory tiers:
+        </p>
+        <ul>
+          <li><strong>Tier 1 — Direct Billable Labor:</strong> Loaded base salary, social security, and progressive tax gross-up marked up at an arm's-length <strong>Cost Plus 5%–10%</strong>.</li>
+          <li><strong>Tier 2 — Expat Mobility Services:</strong> Central Global Mobility support (immigration, 30% filing, tax prep) marked up at the <strong>OECD Chapter VII LVAS 5% safe harbour</strong>.</li>
+          <li><strong>Tier 3 — Third-Party Disbursements:</strong> Direct residential housing leases, utilities, and school tuition passed through at <strong>exact cost (0% markup)</strong>.</li>
+        </ul>
+
+        <h3>2. The 1,500-Hour Net Billable Capacity Benchmark</h3>
+        <p>
+          Dividing annual costs by 2,080 gross hours causes severe labor under-absorption. The rate engine benchmarks strictly against productive billable capacity:
+        </p>
+        <p style="font-family: var(--font-serif); font-size: 8.8pt; color: #075d68; text-align: center; font-style: italic;">
+          2,080 Gross Hrs &minus; 580 Deductions (Vacation, Holidays, Illness, Bench) &equiv; 1,500 Net Billable Hours / Year (125.0 Hrs / Mo)
+        </p>
+
+        <h3>3. Commercial Margin Lock in ERP Client Work Orders</h3>
+        <p>
+          Every verified hour logged in the timesheet system against a client project Work Breakdown Structure (`WBS` element) absorbs labor at the <strong>Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$)</strong>. Because the project uses the fixed <strong>VCR (Estimated Annual Exchange Rate)</strong>, the project manager's gross margin (e.g., 37.17% on Profile C @ €325/hr) is <strong>100% shielded from currency shifts</strong>.
+        </p>
+      </div>
+
+      <div class="col-quotes">
+        <div class="quote-card">
+          <div class="quote-text">
+            "Unbundling pass-through disbursements at 0% markup while applying 5% to LVAS mobility services eliminates the risk of Dutch corporate tax disallowance."
+          </div>
+          <div class="quote-author">Jean-Paul Dupont</div>
+          <div class="quote-affiliation">European Transfer Pricing Director</div>
+        </div>
+
+        <div class="quote-card alert-card">
+          <div class="quote-text">
+            "Intercompany current accounts (RC) exceeding €17.5k that sit unbilled or interest-free are recharacterized by the Belastingdienst as deemed dividends, triggering a 15% dividend tax penalty."
+          </div>
+          <div class="quote-author alert-author">OECD Chapter X Fiduciary Audit</div>
+          <div class="quote-affiliation">Art. 8b Wet Vpb 1969 Safe-Harbour Protocol</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table: Hourly Project Rate Decomposition Across Profiles -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Loaded Cost Component</th>
+          <th>Profile A: Local Dutch Architect</th>
+          <th>Profile B: US Specialist ($180k Base)</th>
+          <th>Profile C: London Executive (£160k Base)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gross Base Compensation (EUR)</strong></td>
+          <td>€120,000 / yr</td>
+          <td>€166,667 / yr ($180k @ 1.08 VCR)</td>
+          <td>€192,000 / yr (£160k @ 1.20 VCR)</td>
+        </tr>
+        <tr>
+          <td><strong>Employer Social Security</strong></td>
+          <td>€12,500 / yr (Dutch Zvw + WW)</td>
+          <td>€14,500 / yr (US FICA via Totalization)</td>
+          <td>€16,800 / yr (UK Class 1 NIC via TCA)</td>
+        </tr>
+        <tr>
+          <td><strong>Tax Equalization Gross-Up</strong></td>
+          <td>€0.00 (Standard Local Payroll)</td>
+          <td>€28,450 / yr (Progressive Gross-Up)</td>
+          <td>€33,600 / yr (Progressive Equalization)</td>
+        </tr>
+        <tr>
+          <td><strong>ET Living / 30% Allowance</strong></td>
+          <td>€0.00 (Local Hire)</td>
+          <td>€50,000 / yr (30% Deemed Allowance)</td>
+          <td>€57,600 / yr (Amsterdam Invoiced Rent)</td>
+        </tr>
+        <tr>
+          <td><strong>Allocated Expat Mobility Fee (LVAS)</strong></td>
+          <td>€0.00 (Local Hire)</td>
+          <td>€6,300 / yr (Immigration, 30%, Tax Prep)</td>
+          <td>€6,300 / yr (CA3822, 30% Filing, Relo)</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Total Annual Loaded Labor Cost</strong></td>
+          <td><strong>€132,500 / year</strong></td>
+          <td><strong>€265,917 / year</strong></td>
+          <td><strong>€306,300 / year</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Standard Hourly Base Labor ($C_{\text{direct}}$)</strong></td>
+          <td>€88.33 / hr</td>
+          <td>€120.78 / hr</td>
+          <td>€139.20 / hr</td>
+        </tr>
+        <tr>
+          <td><strong>Hourly Tax Gross-Up Burden ($C_{\text{tax-grossup}}$)</strong></td>
+          <td>€0.00 / hr</td>
+          <td>€18.97 / hr</td>
+          <td>€22.40 / hr</td>
+        </tr>
+        <tr>
+          <td><strong>Hourly ET Living Burden ($C_{\text{ET-housing}}$)</strong></td>
+          <td>€0.00 / hr</td>
+          <td>€33.33 / hr</td>
+          <td>€38.40 / hr</td>
+        </tr>
+        <tr>
+          <td><strong>Hourly Mobility Fee Burden ($C_{\text{mobility}}$)</strong></td>
+          <td>€0.00 / hr</td>
+          <td>€4.20 / hr</td>
+          <td>€4.20 / hr</td>
+        </tr>
+        <tr class="highlight-row" style="background: #eef8f6; border-top: 1.5px solid #0c8b82;">
+          <td><strong>Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$)</strong></td>
+          <td><strong>€88.33 / hour</strong></td>
+          <td><strong>€177.28 / hour</strong></td>
+          <td><strong>€204.20 / hour</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Full-Width Bottom Implication Card -->
+    <div class="implication-card">
+      <div class="implication-header">EXECUTIVE COMMERCIAL IMPLICATION</div>
+      <div class="implication-content">
+        Without loaded hourly cost rates anchored to productive capacity (1,500 hrs), professional services firms suffer immediate margin collapse on cross-border bids. Deploying an All-In Project Rate Card locks client gross margins (e.g. 37.17% @ €325/hr) while the year-end `FIN-CC-10` routine clears labor absorption variance to exactly €0.00.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult Architecture Readout · OP-FIN-010</span>
+      <span>Page 4 of 5</span>
+      <span>Confidential · All Rights Reserved</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 5: CONCLUSION (DESIGN SIGNATURE D: Dark Inversion Bookend)
+       ============================================================= -->
+  <div class="sheet sheet-dark">
+    <div class="cover-header">
+      <div class="brand-badge">CBa <span>Consult</span></div>
+      <div class="cover-category-eyebrow">Fiduciary Governance &amp; Action Directive</div>
+    </div>
+
+    <div style="margin-top: 8mm; margin-bottom: 12mm;">
+      <div style="font-size: 7.8pt; letter-spacing: 2px; text-transform: uppercase; color: var(--cba-mint-bright); font-weight: 700; margin-bottom: 6px;">
+        THE FIDUCIARY CONCLUSION
+      </div>
+      <h2 style="font-family: var(--font-serif); font-size: 24pt; font-weight: 400; color: #ffffff; line-height: 1.15; margin-bottom: 8px;">
+        Bridging Operational Mobility to Financial Truth.
+      </h2>
+      <p style="font-family: var(--font-serif); font-size: 9.8pt; color: #cff4ee; line-height: 1.45; max-width: 155mm;">
+        Cross-border human capital deployment requires the rigorous integration of statutory tax law, transfer pricing regulations, progressive net-to-gross gross-ups, and ERP direct labor absorption into a single, automated architecture.
+      </p>
+
+      <!-- The Path Forward: 3 Numbered Steps in CBa Mint -->
+      <div class="path-forward-block">
+        <div class="path-forward-title">The Path Forward for Executive Leadership</div>
+        
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Deploy Dynamic 4-Layer Expat Rate Cards.</div>
+            <div class="step-desc">Establish an effective-dated Standard Project Cost Rate register ($C_{\text{all-in}}^{\text{CoS}}$) anchored to the 1,500-hour billable capacity benchmark, ingesting base salary, social security, progressive gross-up liabilities, and substantiated extraterritorial housing.</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Institutionalize 3-Tier Automated OTP E-Invoicing.</div>
+            <div class="step-desc">Enforce continuous monthly intercompany billing via Peppol EN 16931 UBL format, unbundling direct labor (Cost Plus 5%–10%), centralized mobility management (OECD Chapter VII LVAS 5%), and direct pass-through disbursements at exact cost (0% markup).</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Enforce the Closed-Loop Zero-Variance Tie-Out (`FIN-CC-10`).</div>
+            <div class="step-desc">Execute automated year-end multi-currency reconciliations (VCR vs. monthly $FX_m$ vs. Belastingdienst annual $\overline{FX}$), clear absorption deltas to €0.00 via adjusting intercompany memos, and preserve OECD Pillar Two GloBE Effective Tax Rate safe harbours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Governance & Fiduciary Certification Box -->
+    <div style="border: 1px solid rgba(100, 212, 196, 0.35); background: rgba(16, 37, 63, 0.45); padding: 8px 14px; margin-bottom: 6mm;">
+      <div style="font-size: 6.8pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cba-mint-bright); margin-bottom: 2px;">
+        INDEPENDENT PRE-ASSURANCE FIDUCIARY ARCHITECTURE
+      </div>
+      <div style="font-size: 7.6pt; color: #c4d1df; line-height: 1.4;">
+        CBa Consult operates as a conflict-free pre-assurance architect under EU Regulation 537/2014 and Dutch Audit Firm Supervision Act (*Wta* Article 24b). We provide the quantitative rate engineering, transfer pricing substantiation, and statutory reconciliation engine that enables external audit firms to issue clean opinions without independence violations.
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>cba-consult.com · confidential executive briefing</span>
+      <span>Strategic Asset: OP-FIN-010 Operational Transfer Pricing</span>
+      <span>2026–2027 Roadmaps</span>
+    </div>
+  </div>
+
+</body>
+</html>
