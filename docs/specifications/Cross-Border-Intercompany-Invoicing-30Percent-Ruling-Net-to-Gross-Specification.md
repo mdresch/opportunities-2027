@@ -108,202 +108,186 @@ To successfully secure and operationalize the 30% ruling in the host country:
    - The employee must be recruited from abroad or seconded to a Dutch entity.
    - The employee must have lived more than **150 kilometers in a straight line from the Dutch border** for at least 16 out of the 24 months prior to their first Dutch working day.
 2. **Specific Expertise & Scarcity Salary Floor:**
-   - The employee must meet the annual statutory taxable salary criteria (indexed annually by the Ministry of Finance, e.g., **€46,107+** standard, or **€35,048+** for employees holding a qualifying Master's degree under 30 years).
-   - This taxable salary floor must be met **after** deducting the 30% tax-free reimbursement.
+   - The employee must meet the annual statutory taxable salary criteria (indexed annually by the Ministry of Finance: **€48,013** standard in 2026, or **€36,497** for employees under 30 holding a qualifying Master's degree; scaling higher in 2027 under post-2024 cohort indexing).
+   - This taxable salary floor must be met **after** deducting the tax-free expat reimbursement.
 3. **WNT / Balkenende Ceiling Cap (*Wet normering topinkomens*):**
-   - In accordance with the Dutch Tax Plan, the 30% tax-free reimbursement base is strictly capped at the statutory **WNT-norm ceiling (€233,000+ annually)**.
-   - Any salary earned above the WNT ceiling is taxed at the full 49.50% marginal rate, with zero 30% tax-free deduction permitted on the excess.
-4. **Step-Down Scaling Trajectory:**
-   - For rulings granted under recent legislative frameworks:
-     - Months 1–20: 30% tax-free allowance.
-     - Months 21–40: 20% tax-free allowance.
-     - Months 41–60: 10% tax-free allowance (or statutory fixed rate e.g., 27% under adopted Tax Plan revisions).
-   - The engine automatically shifts the tax-free percentage on the exact monthly anniversary, recalculating gross-up obligations without manual intervention.
+   - The tax-free reimbursement base is universally capped at the statutory **WNT-norm ceiling** (pre-2024 transitional exemption expired 1 January 2026):
+     - **2026 WNT Cap:** **€262,000** &rarr; Max 30% tax-free allowance = **€78,600 / year**.
+     - **2027 WNT Cap:** **€273,000** &rarr; Max 27% tax-free allowance = **€73,710 / year** (or €81,900 for pre-2024 grandfathered 30% rulings).
+   - Any salary earned above the WNT ceiling is taxed at the full **49.50%** marginal Box 1 rate (2026 threshold €78,426; 2027 threshold €80,578), with zero expat tax-free deduction permitted on the excess.
+4. **Enacted 2026–2027 Rate Transition (Repeal of 30/20/10% Step-Down):**
+   - Under *Belastingplan 2025*, the Dutch Parliament **repealed the 30/20/10% step-down** and enacted a flat rate transition across the 5-year (60-month) maximum term:
+     - **2025 & 2026:** Flat **30%** tax-free allowance.
+     - **From 1 January 2027:** Flat **27%** tax-free allowance (pre-2024 grants stay grandfathered at 30%).
+   - **Abolition of Partial Foreign Tax Liability:** Effective 1 January 2025 (narrow pre-2024 grace period ends 31 December 2026), *partiële buitenlandse belastingplicht* (Box 2/3 exemption) is permanently repealed.
+   - The engine automatically shifts the tax-free percentage on 1 January 2027, recalculating gross-up obligations without manual intervention.
 
 ### 3.2 Impact on the All-In Hourly Cost of Sales ($C_{\text{all-in}}$)
 The engine evaluates the contractual contract structure to calibrate the true Cost of Sales:
-- **Gross Contract with 30% Ruling:** The tax-free allowance increases the employee's net take-home; the employer's direct wage disbursement remains constant, but statutory social security ceilings (*maximum premieloon*) and pension accrual bases are optimized.
-- **Guaranteed Net Contract (Tax Equalized):** The 30% ruling directly reduces the employer's tax gross-up burden, lowering the loaded hourly cost of sales ($C_{\text{all-in}}$). If the ruling expires or is revoked, the engine dynamically adjusts $C_{\text{all-in}}$ upward by 18%–25%, recalculating project tender breakevens immediately.
+- **Gross Contract with Expat Ruling:** The tax-free allowance increases the employee's net take-home; the employer's direct wage disbursement remains constant, while statutory social security ceilings (*maximum premieloon* €79,409 in 2026) and pension accrual bases are optimized.
+- **Guaranteed Net Contract (Tax Equalized):** The 30%/27% ruling directly reduces the employer's tax gross-up burden, lowering the loaded hourly cost of sales ($C_{\text{all-in}}$). If the ruling expires or is revoked, the engine dynamically adjusts $C_{\text{all-in}}$ upward by 18%–25%, recalculating project tender breakevens immediately.
 
-### 3.3 The Breakeven Boundary: 30% Ruling vs. Invoiced Actual Extraterritorial Costs
-Under the Dutch Wage Tax Act (*Wet op de loonbelasting 1964* Art. 31a(2)(e)), employers and transferring employees have an annual statutory choice between:
-- **Option A (Deemed 30% Ruling Allowance):** Fixed tax-free percentage without receipt substantiation, capped at $30\% \times \text{WNT Cap} = €69,900$ (or $27\% \times €233,000 = €62,910$).
-- **Option B (Reimbursement of Invoiced Actual ET Costs):** Reimbursing 100% of actual, substantiated extraterritorial expenses (housing differential, international school fees, relocation, storage, language training) based on verified third-party invoices.
+### 3.3 The Breakeven Boundary: Expat Ruling (30%→27%) vs. Invoiced Actual Non-Schooling ET Costs
+Under the Dutch Wage Tax Act (*Wet op de loonbelasting 1964* Art. 31a(2)(e) & *Handboek Loonheffingen* §19.4 / §22.1.6), employers and transferring employees have an annual statutory choice for **non-schooling** extraterritorial (ET) expenses between:
+- **Option A (Deemed Expat Facility):** Flat tax-free percentage without receipt substantiation, capped at **€78,600 in 2026** ($30\% \times €262,000$) and **€73,710 in 2027** ($27\% \times €273,000$).
+- **Option B (Reimbursement of Invoiced Actual Non-Schooling ET Costs):** Reimbursing 100% of substantiated double housing, utilities, relocation, home leave, and cost-of-living differentials based on verified third-party invoices.
+- **Crucial Statutory Exception (International School Fees):** Under *Handboek Loonheffingen* §19.4, qualifying **international school fees** (foreign-system curriculum intended mainly for seconded workers' children) **CAN be reimbursed 100% tax-free ON TOP OF Option A** and are exempt from the no-double-dipping prohibition. Therefore, Option B crossovers are driven exclusively by **non-schooling** ET costs.
 
 ```mermaid
 flowchart TD
-    Transfer["Inbound Expat Transfer to Netherlands"] --> CompData["Ingest Contract Terms: Gross Salary & Estimated ET Costs"]
-    CompData --> Calc30["Calculate 30% Ruling Cap:\nAllowance_30 = min(30% × Gross, 30% × WNT_Cap)\nMax Ceiling = €69,900 / year"]
-    CompData --> SumActual["Sum Invoiced Actual ET Costs:\nActual_ET = Housing + Schooling + Relocation + Visas"]
+    Transfer["Inbound Expat Transfer to Netherlands"] --> CompData["Ingest Contract Terms: Gross Salary & Non-Schooling ET Costs\n(Note: Qualifying International Schooling Tax-Free Under BOTH A & B)"]
+    CompData --> CalcCap["Calculate Deemed Expat Cap:\n2026: min(30% × Gross, €78,600)\n2027: min(27% × Gross, €73,710)"]
+    CompData --> SumActual["Sum Invoiced Actual Non-Schooling ET Costs:\nActual_ET = Double Housing + Utilities + Relocation + COL"]
     
-    Calc30 & SumActual --> Compare{"Is Invoiced Actual ET > Allowance_30?"}
+    CalcCap & SumActual --> Compare{"Is Non-Schooling Actual ET > Deemed Cap?"}
     
-    Compare -->|No: Actual < 30% Cap| OptionA["Apply Option A: 30% Ruling\n• Zero receipt audit burden\n• Higher tax-free allowance than actual costs\n• Optimal for Specialists (€80k–€180k)"]
+    Compare -->|No: Actual ≤ Cap| OptionA["Apply Option A: Deemed Expat Facility (30%→27%)\n• Zero receipt audit burden\n• Higher tax-free allowance than actual costs\n• International schooling reimbursed tax-free ON TOP"]
     
-    Compare -->|Yes: Actual > 30% Cap| OptionB["Apply Option B: Invoiced Actual Costs\n• Reimburses 100% of proven ET costs\n• Overcomes €69,900 WNT Cap limitation\n• Lowers Net-to-Gross Tax Burden\n• Optimal for High-Cost Executives (€200k+)"]
+    Compare -->|Yes: Actual > Cap| OptionB["Apply Option B: Invoiced Actual ET Costs\n• Reimburses 100% of proven non-schooling ET costs\n• Overcomes WNT Cap (€78.6k / €73.7k) limitation\n• Lowers Wage Tax & Net-to-Gross Burden"]
     
-    OptionA --> Invoicing["Generate Compliant Intercompany Invoicing Structure"]
+    OptionA --> Invoicing["Generate Compliant 3-Tier OTP Intercompany Invoice"]
     OptionB --> Invoicing
 ```
 
-#### **The Mathematical Breakeven Equation:**
-$$\text{Breakeven Point: } \text{Invoiced Actual ET Costs} \equiv \min\Big(30\% \times W_{\text{gross}}, \, 30\% \times \text{WNT Cap}\Big)$$
+#### **The Mathematical Breakeven Equations (2026 vs. 2027):**
+$$\text{2026 Breakeven (30\%): } \text{Invoiced Non-Schooling ET Costs} \equiv \min\Big(30\% \times W_{\text{gross}}, \, €78,600\Big)$$
+$$\text{2027 Breakeven (27\%): } \text{Invoiced Non-Schooling ET Costs} \equiv \min\Big(27\% \times W_{\text{gross}}, \, €73,710\Big)$$
 
-| Expatriate Transfer Profile | Gross Base Salary | 30% Ruling Allowance (Option A) | Invoiced Actual ET Costs (Option B) | Breakeven Variance ($\Delta$) | Recommended Statutory Choice | Cost of Sales Impact |
+| Expatriate Transfer Profile | Gross Base Salary | Option A: Deemed Allowance (2026 @ 30% → 2027 @ 27%) | Option B: Non-Schooling Actual ET Costs | 2027 Breakeven Variance ($\Delta$) | Recommended Statutory Choice | 2027 Tax & Cost of Sales Impact |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Profile 1: Senior Specialist** | €120,000 / yr | **€36,000** ($30\% \times €120\text{k}$) | €24,000 (Rent €2k/mo) | +€12,000 in favor of 30% | **Option A (30% Ruling)** | Deemed allowance exceeds actual costs by €12k; zero receipt compliance risk. |
-| **Profile 2: Principal Architect** | €180,000 / yr | **€54,000** ($30\% \times €180\text{k}$) | €52,000 (Rent €3k/mo + Relo) | +€2,000 in favor of 30% | **Option A (30% Ruling)** | Near breakeven boundary; Option A preferred to eliminate administrative audit overhead. |
-| **Profile 3: Practice Executive** *(With Family & Schooling)* | €250,000 / yr | **€69,900** *(Capped at WNT €233k)* | **€115,000** *(Rent €4.5k + School €50k + Relo €11k)* | **+€45,100 in favor of Actual** | **Option B (Invoiced Actual Costs)** | **Crucial Crossover:** Claiming actual costs saves the firm **€22,324.50/yr in tax gross-up** ($49.50\% \times €45,100$). |
+| **Profile 1: Senior Specialist** | €120,000 / yr | €36,000 (2026) → **€32,400 (2027)** | €24,000 (Rent €2k/mo) | +€8,400 in favor of Option A | **Option A (Expat Ruling)** | Deemed allowance exceeds actual rent; zero receipt compliance friction. |
+| **Profile 2: Principal Architect** | €180,000 / yr | €54,000 (2026) → **€48,600 (2027)** | €52,000 (Double housing + Relo) | **+€3,400 in favor of Option B** | **2026 Opt A → Jan 2027 Opt B** | 2027 drop to 27% triggers crossover: saves **€1,683/yr** gross wage tax (`49.5%`), or **€3,333/yr** under employer net gross-up (`× 0.495/0.505`). |
+| **Profile 3: Practice Executive** *(Schooling tax-free on top of both)* | €300,000 / yr | €78,600 (2026 WNT €262k) → **€73,710 (2027 WNT €273k)** | **€96,000** *(Executive double housing €78k + Relo/COL €18k)* | **+€22,290 in favor of Option B** | **Option B (Invoiced Actual Costs)** | **Crucial Crossover:** Saves **€11,033.55/yr** in gross wage tax ($49.50\% \times €22,290$), or **€21,848.61/yr** in employer net-to-gross gross-up ($\frac{0.4950}{0.5050} \times €22,290$). |
 
 #### **Intercompany Invoicing & Markup Rules for Pass-Through ET Costs:**
 Under OECD BEPS Action 10 and international transfer pricing guidelines:
 1. **Direct Labor Base:** Recharged at burdened cost plus **Cost Plus 5%–10% markup**.
-2. **Invoiced Actual ET Costs (Option B Pass-Throughs):** Third-party costs (housing lease payments, international school tuition paid directly to schools, international moving invoices) are treated as **disbursements / pass-through expenses** and recharged at **Cost (0% markup)** or with an administrative handling fee ($\le 2\%$), preventing cross-border profit-shifting challenges by the Dutch *Belastingdienst*.
+2. **Invoiced Actual ET Costs (Option B Pass-Throughs):** Third-party costs (housing lease payments, international school tuition paid directly to schools, international moving invoices) are treated as **disbursements / pass-through expenses** and recharged at **Cost (0% markup)**, preventing cross-border profit-shifting challenges by the Dutch *Belastingdienst*.
 
 ---
 
-### 3.4 Temporal Boundaries: Applicable Years, Step-Down Trajectories & The Annual Election Window (Years 1 to 5+)
+### 3.4 Temporal Boundaries: 2026→2027 Legislative Transition, The Annual Election Lock & Post-5-Year Expiration
 
-The interaction between the 30% ruling and invoiced actual ET costs is governed by strict **temporal boundaries** under Dutch tax law (*Wet op de loonbelasting 1964* Art. 31a(2)(e) and Art. 10ed *Uitvoeringsbesluit loonbelasting 1965*):
+The interaction between the expat ruling and invoiced actual ET costs is governed by strict **temporal boundaries** under Dutch tax law (*Wet op de loonbelasting 1964* Art. 31a & *Handboek Loonheffingen* §19.4 / §22.1.6):
 
 ```mermaid
 timeline
-    title 5-Year Expatriate Lifecycle & Breakeven Crossover Timeline
-    Year 1 (Months 1–12) : 30% Ruling Active (Cap €69,900) : Option A favored for Specialists : Jan Election Lock
-    Year 2 (Months 13–20) : 30% Ruling Active (Cap €69,900) : High-cost families reach crossover : Annual Jan Review
-    Year 2–3 (Months 21–40) : Step-Down to 20% (Cap drops to €46,600) : Breakeven Boundary shifts downward : Strategic Switch to Option B (Actual)
-    Year 4–5 (Months 41–60) : Step-Down to 10% (Cap drops to €23,300) : Option B (Actual) superior for 85%+ of expats : Annual Jan Election Window
-    Year 6+ (Post-Month 60) : 30% Ruling Permanently Lapses : Employee deemed locally settled : ET allowances become 100% taxable wages
+    title 5-Year Expatriate Lifecycle & 2026–2027 Transition Timeline
+    2025–2026 (30% Rate) : Flat 30% Active (2026 WNT Cap €78,600) : Partial Foreign Tax Liability Abolished : Jan Election Lock
+    1 Jan 2027 (27% Rate) : Enacted Shift to Flat 27% (2027 WNT Cap €73,710) : Breakeven Shifts Downward : Q4 Review & Jan Switch to Option B
+    Month 24 (UK TCA Cap) : UK HMRC Form CA3822 Strictly Expires (No Art. 16 Ext.) : UK Expats Enter Capped Dutch Social Security (~€13.5k) : Employer Social Cost Drops ~€14.4k/yr
+    Month 60 (US Totalization & Ruling Cap) : Expat Ruling & Form USA/NL 101 Terminate : Belastingdienst KG 204-2022-30 Ends Temp Stay : Double Housing 100% Taxable (49.50%)
 ```
 
 #### **1. The 5-Year Maximum Duration Boundary (60-Month Cap):**
-- The statutory lifespan of the 30% ruling is strictly limited to **5 years (60 calendar months)** from the first day of employment in the Netherlands.
+- The statutory lifespan of the expat ruling is strictly limited to **5 years (60 calendar months)** from the first day of employment in the Netherlands.
 - **Prior Stay Deduction (*Kortingsregeling*):** Any periods during which the employee resided, studied, or worked within 150 km of the Dutch border during the preceding 25 years are deducted month-for-month from the 60-month eligibility clock.
 
-#### **2. The Annual Election Window Boundary (The "January Lock"):**
-- Under Dutch wage tax regulations, an employer and employee **cannot alternate between the 30% ruling (Option A) and invoiced actual costs (Option B) on a monthly basis**.
-- **Statutory Window:** The election must be made in the **first payroll declaration of the calendar year (January pay run)**, or in the initial payroll run upon commencing employment.
-- **12-Month Irrevocability:** Once selected in January, the chosen regime is **legally binding for the entire calendar year**. Any switch to the alternate method can only be executed in the subsequent January payroll.
+#### **2. The Annual Election Window Boundary (The "January Lock", Art. 31a *Wet LB 1964*):**
+- Under Dutch wage tax regulations, an employer and employee **cannot alternate between Option A and Option B on a monthly basis**.
+- **Statutory Window:** The election must be made in the **first wage period (*eerste loontijdvak*) of each calendar year**.
+- **Initial 4-Month Grace Window:** For newly arrived incoming employees, Art. 31a permits evaluating per wage period during the **first 4 months** while the ruling application is processed.
+- **12-Month Irrevocability:** Once selected for the calendar year, the chosen regime is **legally binding and cannot be revised retroactively via a correction filing (*correctiebericht*)**.
 
-#### **3. The Step-Down Crossover Dynamic (Shifting the Breakeven Boundary):**
-Under the 30/20/10% step-down rules, the annual tax-free cap degrades significantly over the 5-year lifecycle, causing the breakeven boundary to shift downward each period:
+#### **3. The 2026 → 2027 Legislative Shift (Replacing the Repealed 30/20/10% Step-Down):**
 
-| Lifecycle Phase | Months Active | Statutory Tax-Free % | Maximum Annual Tax-Free Cap (WNT €233k) | Typical Invoiced Actual ET Costs | Optimal Operational Strategy |
+| Regime Period | Statutory Expat Rate | WNT Cap Ceiling | Maximum Annual Tax-Free Cap | Grandfathered Pre-2024 Grants | Optimal Operational Strategy |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1: Arrival** | Months 1–20 | **30%** | **€69,900 / year** | €30,000 – €55,000 / year | **Option A (30% Ruling):** Deemed allowance exceeds actual costs for most specialists; zero receipt audit friction. |
-| **Phase 2: Mid-Term** | Months 21–40 | **20%** | **€46,600 / year** | €40,000 – €65,000 / year | **The Crossover Zone:** Deemed cap drops by €23,300. Invoiced rent + schooling regularly exceeds €46.6k, triggering a **switch to Option B in January**. |
-| **Phase 3: Mature** | Months 41–60 | **10%** | **€23,300 / year** | €40,000 – €65,000 / year | **Option B (Actual Costs) Dominates:** Capped allowance (€23.3k) covers only a fraction of living costs. Switching to Option B saves **€10k–€20k/yr in gross-up**. |
+| **2026 Tax Year** | **30%** | **€262,000** | **€78,600 / year** | 30% (WNT cap universal from 1 Jan 2026) | **Option A favored** for most specialists and mid-tier packages; zero receipt audit friction. |
+| **2027+ Tax Years** | **27%** | **€273,000** | **€73,710 / year** | 30% (capped at €81,900 on €273k WNT) | **Crossover Year:** 3% rate drop shrinks allowances (e.g., -€5k to -€5.8k), triggering **January 2027 switches to Option B** where double housing exceeds the 27% cap. |
 
-#### **4. Post-5-Year Expiration Boundary (Year 6+ and Beyond):**
-- **Permanent Expiration:** After Month 60, the 30% ruling terminates permanently.
-- **Taxable Settlement Rule:** The Dutch *Belastingdienst* presumes that an individual residing in the Netherlands for over 5 years is permanently integrated. Consequently, continuing to pay double housing, cost of living differentials, or general expatriate allowances is reclassified as **100% taxable compensation subject to top-bracket Dutch gross-up (49.50%)**.
-- **Exception for International Schooling:** Direct reimbursement of international school fees may continue under narrow, pre-approved expatriate agreements if the employer demonstrates that international schooling remains strictly job-requisite and temporary, requiring advance tax inspector confirmation.
+#### **4. Post-5-Year Expiration Boundary (Belastingdienst *Kennisgroep* Ruling `KG:204:2022:30`):**
+- **Permanent Expiration:** After Month 60, the expat ruling terminates permanently.
+- **Taxable Settlement Rule:** Per *Belastingdienst Kennisgroep* position **`KG:204:2022:30`**, an individual working in the Netherlands beyond 5 years no longer qualifies as being on a "temporary stay" for extraterritorial facilities. Continuing to pay double housing or general expatriate allowances is reclassified as **100% taxable compensation subject to top-bracket Dutch gross-up (49.50%)**.
+- **Double Housing Nuance (*Handboek Loonheffingen* §22.1.6):** Genuine double housing (retaining an unrented primary residence abroad) is reimbursable in full under Option B during the temporary stay period, whereas first housing *without* a retained home abroad qualifies only to the extent rent exceeds 18% of salary.
 
 ---
 
-### 3.5 US National Case Study: Double Housing Expenses vs. 30% Ruling Terms As-Is
+### 3.5 US National Case Study: Double Housing Expenses vs. 2026 (30%) & 2027 (27%) Expat Ruling
 
 To illustrate the concrete application of the rate engine, consider a **US National Senior Specialist / Architect** transferred from a US parent entity to the Dutch host entity in Amsterdam:
 
 ```mermaid
 flowchart TD
-    US_Assignee["US National Transfer to Netherlands\nBase: $180,000 USD (~€166,667 EUR @ 1.08)\nSocial: US-NL Totalization Agreement (Form USA/NL 1)"] --> Choice{"Extraterritorial Cost Strategy"}
+    US_Assignee["US National Transfer to Netherlands\nBase: $180,000 USD (~€166,667 EUR @ 1.08 VCR)\nSocial: US-NL Totalization (Form USA/NL 101 · 5-Yr Max)"] --> Choice{"Non-Schooling Extraterritorial Strategy"}
     
-    Choice -->|Option A: 30% Ruling As-Is| OptA["Deemed 30% Allowance:\n• 30% × €166,667 = €50,000 / year tax-free\n• Zero receipt substantiation\n• Covers double housing implicitly\n• Employee pays Dutch rent from net pay"]
+    Choice -->|Option A: Expat Ruling As-Is| OptA["Deemed Expat Allowance:\n• 2026 (30%): €50,000 / year tax-free\n• 2027 (27%): €45,000 / year tax-free\n• Qualifying Int'l Schooling Tax-Free ON TOP"]
     
-    Choice -->|Option B: Invoiced Actual Double Housing| OptB["Substantiated ET Reimbursement:\n• Dutch Rent: €3,500/mo = €42,000/yr\n• Utilities/Taxes: €700/mo = €8,400/yr\n• Total Invoiced: €50,400 / year\n• Requires Dutch lease + proof of US home carry"]
+    Choice -->|Option B: Invoiced Actual Double Housing| OptB["Substantiated ET Reimbursement:\n• Dutch Rent: €3,500/mo = €42,000/yr\n• Utilities/Taxes: €700/mo = €8,400/yr\n• Total Invoiced: €50,400 / year\n• Requires Dutch lease + unrented US home proof"]
     
-    OptA --> Compare1["Year 1–2 Comparison:\n€50,000 Allowance ≈ €50,400 Actual\nDead Breakeven (Δ = €400)\nRecommendation: Option A (Zero Audit Overhead)"]
-    OptB --> Compare1
+    OptA & OptB --> Compare2026["2026 Comparison (30%):\n€50,000 Allowance ≈ €50,400 Actual (Δ = €400)\nLock Option A in 2026 (Zero Audit Overhead)"]
     
-    Compare1 --> StepDown{"Months 21–60 Step-Down Transition"}
-    
-    StepDown -->|Months 21–40: Drops to 20%| Drop20["30% Ruling drops to €33,333 / yr\nDouble Housing remains €50,400 / yr\nOption B saves €8,448/yr in net-gross tax"]
-    StepDown -->|Months 41–60: Drops to 10%| Drop10["30% Ruling drops to €16,667 / yr\nDouble Housing remains €50,400 / yr\nOption B saves €16,698/yr in net-gross tax"]
+    Compare2026 --> Shift2027["1 Jan 2027 Enacted Drop to 27%:\nAllowance drops to €45,000 vs. €50,400 Rent\nSwitch to Option B in Jan 2027:\nSaves €2,673/yr wage tax (€5,293/yr net gross-up)"]
 ```
 
 #### **1. Baseline Assignment Profile & Totalization Coverage:**
 - **Expatriate:** US Citizen / US Tax Resident transferred on an international assignment.
 - **Contractual Compensation:** **$180,000 USD gross** (~**€166,667 EUR** at the annual VCR rate of 1.08).
-- **Social Security Exemption:** Covered by the **US-Netherlands Social Security Totalization Agreement** (US Form SSA-2479 / Form USA/NL 1 Certificate of Coverage). The employee remains in US FICA/Medicare and is 100% exempt from Dutch employee/national insurance premiums (*volksverzekeringen / werknemersverzekeringen*).
+- **Social Security Exemption (Up to 5 Years):** Covered by the **US–Netherlands Social Security Totalization Agreement** (**SSA Form `USA/NL 101`** Certificate of Coverage requested via the online SSA Employer CoC portal; NL&rarr;US equivalent is SVB `Form NL/USA 101`). The employee remains in US FICA (**6.2%** OASDI up to $184,500 in 2026 / $192,300 in 2027 + **1.45%** uncapped Medicare = **$13,770 / €12,750** employer cost in 2026) and is 100% exempt from Dutch national/employee social premiums and compulsory *Zvw* (requiring an employer-provided international expatriate health insurance plan).
 - **Double Housing Incurred in the Netherlands:**
-  - *Primary US Home:* Maintained in the US (ongoing mortgage, property tax, and home insurance).
+  - *Primary US Home:* Maintained unrented in the US (ongoing mortgage, property tax, and home insurance).
   - *Secondary Dutch Residence:* Randstad leased apartment (Amsterdam/The Hague).
   - *Monthly Dutch Housing Cost:* €3,500 rent + €700 utilities, service costs, and municipal taxes = **€4,200 / month (€50,400 / year)**.
 
-#### **2. Financial Comparison: 30% Ruling "As-Is" vs. Invoiced Double Housing:**
+#### **2. Financial Comparison: Expat Ruling (Option A) vs. Invoiced Double Housing (Option B):**
 
-| Dimension | Option A: 30% Ruling "As-Is" | Option B: Invoiced Actual Double Housing | Statutory / Operational Rule |
+| Dimension | Option A: Deemed Expat Facility | Option B: Invoiced Actual Double Housing | Statutory / Operational Rule |
 | :--- | :--- | :--- | :--- |
-| **Tax-Free Amount (Year 1)** | **€50,000 / year** ($30\% \times €166,667$) | **€50,400 / year** (Actual lease + utility bills) | Option A and Option B are virtually at **dead breakeven** ($\Delta = €400$). |
-| **Receipt Compliance Friction** | **Zero receipts required.** No lease inspection. | **High audit substantiation.** Must retain lease, payment slips, and evidence of US home carry. | Option A strongly preferred in Year 1 to eliminate audit overhead with the *Belastingdienst*. |
-| **Double Dipping Prohibition** | Dutch rent **cannot** be reimbursed separately. Employee pays rent from net pay. | Employer pays or reimburses Dutch rent tax-free as an ET disbursement. | Dutch law strictly bars claiming the 30% ruling AND reimbursing housing tax-free. |
-| **Months 21–40 (20% Step-Down)** | Tax-free allowance drops to **€33,333 / year** ($20\% \times €166,667$). | Invoiced double housing remains **€50,400 / year**. | **Crossover:** Actual housing exceeds deemed allowance by **€17,067**. Switching to Option B saves **€8,448/yr in tax gross-up**! |
-| **Months 41–60 (10% Step-Down)** | Tax-free allowance drops to **€16,667 / year** ($10\% \times €166,667$). | Invoiced double housing remains **€50,400 / year**. | **Major Crossover:** Actual housing exceeds deemed allowance by **€33,733**. Switching to Option B saves **€16,698/yr in tax gross-up**! |
-| **With International Schooling** *(Executive Family Scenario)* | Allowance remains capped at **€50,000** (or €69,900 at WNT cap). | Rent (€50,400) + Schooling (€50,000) = **€100,400 / year**. | **Immediate Option B Win:** Actual costs exceed 30% cap by **€50,400**, saving **€24,948/yr in employer gross-up from Day 1**! |
+| **2026 Tax-Free Amount (30%)** | **€50,000 / year** ($30\% \times €166,667$) | **€50,400 / year** (Actual lease + utility bills) | Virtually at **dead breakeven** ($\Delta = €400$); **Option A locked in 2026** to eliminate audit overhead. |
+| **Receipt Compliance Friction** | **Zero receipts required** for housing. | **High audit substantiation:** Lease, payment slips, and unrented US home proof. | Option A preferred whenever variance is immaterial. |
+| **International Schooling Exception** | **Reimbursed 100% tax-free ON TOP** of Option A (*Handboek Loonheffingen* §19.4). | **Reimbursed 100% tax-free** under Option B. | Qualifying international schooling does **not** drive a switch between Option A and Option B! |
+| **2027+ Enacted Transition (27%)** | Tax-free allowance drops to **€45,000 / year** ($27\% \times €166,667$). | Invoiced double housing remains **€50,400 / year**. | **Jan 2027 Crossover:** Actual housing exceeds 27% cap by **€5,400**. Switching to Option B saves **€2,673/yr** gross wage tax (`49.5%`), or **€5,293/yr** under employer net gross-up (`× 0.495/0.505`). |
 
 #### **3. US Worldwide Taxation & IRC §911 Foreign Housing Interplay:**
 Because US citizens are taxed on worldwide income by the IRS:
-- **Under Option B (Actual Invoiced Housing):** Direct employer reimbursement of Dutch double housing qualifies as foreign housing expenses under **IRC §911 / Form 2555 (Foreign Housing Exclusion)**. The IRS provides an elevated housing limitation for Amsterdam (typically ~$45,000–$55,000/year), shielding the reimbursement from US federal income taxation.
-- **Under Option A (30% Ruling As-Is):** The 30% tax-free Dutch cash allowance is recognized as foreign earned income on the US return, eligible for the standard Foreign Earned Income Exclusion (FEIE, ~$126,500) and US Foreign Tax Credits (FTC, Form 1116) on the Dutch wage tax remitted.
-- **Intercompany Invoicing Protocol:** On the cross-border recharge invoice to the Dutch entity, labor is billed at **Cost Plus 5%–10%**, whereas invoiced double housing under Option B is billed as a **direct pass-through disbursement at 0% markup**.
+- **Under Option B (Actual Invoiced Housing):** Direct employer reimbursement of Dutch double housing qualifies as foreign housing expenses under **IRC §911 / Form 2555 (Foreign Housing Exclusion)** subject to IRS annual Amsterdam location caps.
+- **Under Option A (30%/27% Ruling As-Is):** The tax-free Dutch allowance is recognized as foreign earned income on the US return, eligible for the Foreign Earned Income Exclusion (FEIE) and US Foreign Tax Credits (FTC, Form 1116) on Dutch wage tax remitted.
+- **Intercompany Invoicing Protocol:** Direct labor is billed at **Cost Plus 5%–10%**, whereas invoiced double housing under Option B is billed as a **direct pass-through disbursement at 0% markup**.
 
 ---
 
-### 3.6 UK National / London-to-Amsterdam Secondment: High-End London Housing Carry vs. Amsterdam Double Housing & 30% Ruling Crossover
+### 3.6 UK National / London-to-Amsterdam Secondment: High-End London Carry, 24-Month UK TCA Limit & 2027 Crossover
 
 A prevalent expatriate corridor across European professional services and banking is the **London-to-Amsterdam secondment**:
 
 ```mermaid
 flowchart TD
-    UK_Assignee["London Coworker Seconded to Amsterdam\nBase: £160,000 GBP (~€192,000 EUR @ 1.20 VCR)\nSocial: UK-EU TCA Protocol (HMRC Form CA3822)"] --> DualHousing{"High-End Dual Housing Reality"}
+    UK_Assignee["London Executive Seconded to Amsterdam\nBase: £160,000 GBP (~€192,000 EUR @ 1.20 VCR)\nSocial: UK-EU TCA (HMRC Form CA3822 · STRICT 24-MO CAP)"] --> DualHousing{"High-End Dual Housing Reality"}
     
-    DualHousing --> LondonCarry["Primary Home Carry in London:\n• Kensington/Canary Wharf Mortgage: £5,000/mo = £60,000/yr (~€72,000)\n• Unrented to third parties (Belastingdienst condition)"]
-    DualHousing --> AmsterdamRent["Secondary Housing in Amsterdam:\n• Zuidas/Oud-Zuid Rent: €4,000/mo\n• Utilities/Taxes: €800/mo\n• Total Invoiced Double Housing: €4,800/mo = €57,600/yr"]
+    DualHousing --> LondonCarry["Primary Home Carry in London:\n• Kensington/Canary Wharf Mortgage: £5,000/mo = £60,000/yr\n• Unrented to third parties (Belastingdienst condition)"]
+    DualHousing --> AmsterdamRent["Secondary Housing in Amsterdam:\n• Zuidas/Oud-Zuid Rent: €4,000/mo + €800 utilities\n• Total Invoiced Double Housing: €4,800/mo = €57,600/yr"]
     
-    AmsterdamRent --> CompYear1{"Year 1 Comparison"}
-    CompYear1 -->|Option A: 30% Ruling As-Is| OptA_UK["30% × €192,000 = €57,600 / year tax-free\nZero receipt overhead"]
-    CompYear1 -->|Option B: Invoiced Actual Costs| OptB_UK["Actual Invoiced Rent: €57,600 / year\nRequires Dutch lease + London carry proof"]
+    AmsterdamRent --> Comp2026["2026 Comparison (30% Rate):\n€57,600 Allowance ≡ €57,600 Actual Rent (Δ = €0.00)\nLock Option A in 2026 (Zero Audit Friction)"]
     
-    OptA_UK & OptB_UK --> Break1["Year 1 Perfect Breakeven:\n€57,600 Allowance ≡ €57,600 Actual Costs (Δ = €0.00)\nLock Option A in Year 1"]
+    Comp2026 --> Shift2027["1 Jan 2027 Drop to 27%:\nAllowance drops to €51,840 vs. €57,600 Rent\nSwitch to Option B in Jan 2027:\nSaves €2,851/yr wage tax (€5,646/yr net gross-up)"]
     
-    Break1 --> StepDownUK{"Months 21–60 Step-Down Reality"}
-    StepDownUK -->|Months 21–40: Drops to 20%| Drop20_UK["30% Ruling drops to €38,400 / yr\nAmsterdam rent remains €57,600 / yr\nOption B saves €9,504/yr in gross-up"]
-    StepDownUK -->|Months 41–60: Drops to 10%| Drop10_UK["30% Ruling drops to €19,200 / yr\nAmsterdam rent remains €57,600 / yr\nOption B saves €19,008/yr in gross-up"]
+    Shift2027 --> Month25["Month 25 Mandatory Social Transition:\nCA3822 Expires Strictly at Month 24 (No Art. 16 Ext.)\nTransitions from 15% Uncapped UK NIC (€27.9k) to Capped NL Social (€13.5k)\nEmployer Social Cost Drops by ~€14,400/yr!"]
 ```
 
-#### **1. Baseline Assignment Profile & Post-Brexit Protocol:**
+#### **1. Baseline Assignment Profile & Post-Brexit 24-Month Social Security Cliff:**
 - **Expatriate:** UK Resident / British Citizen seconded to Dutch operating entity.
 - **Contractual Compensation:** **£160,000 GBP gross** (~**€192,000 EUR** at a budgeted VCR rate of $1.20$).
-- **Social Security Coordination:** Covered under the **UK-EU Trade and Cooperation Agreement (TCA) Protocol on Social Security Coordination** (HMRC Form CA3822 Detached Worker Certificate). UK Class 1 National Insurance Contributions (NIC) continue; 100% exempt from Dutch national/employee insurance premiums (*volksverzekeringen / werknemersverzekeringen*).
-- **The High-End London Housing Carry:**
-  - *Primary London Home:* Maintained in high-cost London (e.g., Kensington, Chelsea, Canary Wharf, Richmond). Monthly mortgage, service charges, and council tax average **£5,000 / month = £60,000 / year (~€72,000 EUR / year)**.
-  - *Belastingdienst Verification Rule:* To claim double housing under Dutch wage tax rules, the employee must prove the primary home remains at their disposal and is **NOT rented out to third parties** (sublet income reduces deductible ET expense euro-for-euro).
-- **Secondary Amsterdam Residence:**
-  - *Location:* Zuidas, Oud-Zuid, or Canal District.
-  - *Monthly Dutch Housing Cost:* €4,000 rent + €800 utilities, service charges, parking, and municipal taxes = **€4,800 / month (€57,600 / year)**.
+- **Social Security Coordination (Strict 24-Month Cap):** Covered under the **UK–EU Trade and Cooperation Agreement (TCA) Social Security Coordination Protocol (Art. SSC.11)** via **HMRC Form `CA3822`** (the UK detached worker equivalent to an A1 certificate):
+  - **Months 1–24:** Continues in UK Class 1 Secondary NIC (**15.0%** employer rate above £5,000 secondary threshold enacted April 2025 & retained in 2026/27 = £23,250 / **€27,900 / year**); exempt from Dutch social security.
+  - **Months 25–60 (Strict No-Extension Rule):** Unlike intra-EU postings under Reg. 883/2004 Art. 16, the UK–EU TCA provides **no Article 16 extension beyond 24 months**. In Month 25, the assignee enters compulsory Dutch social security (capped at €79,409 *max premieloon* ≈ **€13,500 / year** employer burden), **reducing employer social charges by ~€14,400 / year** compared to uncapped 15% UK NIC!
+- **The High-End London Housing Carry & Amsterdam Secondary Residence:**
+  - *Primary London Home:* Maintained unrented in Kensington/Canary Wharf (£5,000/mo = £60,000/yr).
+  - *Secondary Amsterdam Residence:* Zuidas/Oud-Zuid apartment (€4,000 rent + €800 utilities/taxes = **€4,800/mo = €57,600/yr**).
 
-#### **2. Financial Comparison: 30% Ruling "As-Is" vs. Invoiced Double Housing:**
+#### **2. Financial Comparison: Expat Ruling (Option A) vs. Invoiced Double Housing (Option B):**
 
-| Dimension | Option A: 30% Ruling "As-Is" | Option B: Invoiced Actual Double Housing | Statutory / Operational Rule |
+| Dimension | Option A: Deemed Expat Facility | Option B: Invoiced Actual Double Housing | Statutory / Operational Rule |
 | :--- | :--- | :--- | :--- |
-| **Tax-Free Amount (Year 1)** | **€57,600 / year** ($30\% \times €192,000$) | **€57,600 / year** *(Actual Amsterdam lease + utilities)* | **The Perfect Breakeven ($\Delta = €0.00$):** Option A and Option B produce the exact identical tax-free allowance! |
-| **Receipt Compliance Friction** | **Zero receipts required.** No lease auditing. | **High audit friction.** Must retain Dutch lease, payment proofs, and proof of unrented London home. | **Option A locked in Year 1:** Yields identical tax benefits with zero audit risk from the *Belastingdienst*. |
-| **Higher Base (£200k / €240k EUR)** | Allowance capped at **€69,900** *(WNT Cap)*. | Rent (€57.6k) + UK travel/relocation (€20k) = **€77,600 / yr**. | **Option B Crossover:** Actual costs exceed 30% cap by **€7,700**, saving **€3,811.50/yr in gross-up**. |
-| **Months 21–40 (20% Step-Down)** | Tax-free allowance drops to **€38,400 / year** ($20\% \times €192,000$). | Invoiced double housing remains **€57,600 / year**. | **Major Crossover:** Actual housing exceeds deemed allowance by **€19,200**. Switching to Option B saves **€9,504/yr in tax gross-up**! |
-| **Months 41–60 (10% Step-Down)** | Tax-free allowance drops to **€19,200 / year** ($10\% \times €192,000$). | Invoiced double housing remains **€57,600 / year**. | **Decisive Crossover:** Actual housing exceeds deemed allowance by **€38,400**. Switching to Option B saves **€19,008/yr in tax gross-up**! |
-
-#### **3. Strategic Protocol for London Secondments:**
-- **Year 1 (Months 1–12):** Execute **Option A (30% Ruling As-Is)** in the January election. The €57,600 allowance matches high-end Amsterdam rent to the cent, avoiding the burden of proving to the *Belastingdienst* that the London house was unrented.
-- **Year 2–3 (Months 21–40):** Upon the 20% step-down trigger, use the **January Election Window** to switch to **Option B (Invoiced Actual Double Housing)**, capturing **€9,504 / year in net-to-gross tax savings**.
-- **Year 4–5 (Months 41–60):** Maintain **Option B**, capturing **€19,008 / year in tax gross-up savings**.
-- **Intercompany Recharge Invoicing:** The UK employing entity recharges the Dutch operating entity in GBP/EUR: direct labor carries the **Cost Plus 5%–10% markup** (OECD BEPS Action 10), while the Amsterdam double housing expense is passed through as a **disbursement at 0% markup**.
+| **2026 Tax-Free Amount (30%)** | **€57,600 / year** ($30\% \times €192,000$) | **€57,600 / year** *(Amsterdam lease + utilities)* | **Perfect Breakeven ($\Delta = €0.00$):** Lock **Option A** in 2026 (zero audit friction). |
+| **2027+ Enacted Transition (27%)** | Allowance drops to **€51,840 / year** ($27\% \times €192,000$). | Invoiced double housing remains **€57,600 / year**. | **Jan 2027 Crossover:** Actual rent exceeds 27% cap by **€5,760**. Switching to Option B saves **€2,851/yr** gross wage tax, or **€5,646/yr** under employer net gross-up. |
+| **Senior Executive (£250k / €300k Base)** | Capped at WNT: **€78,600 (2026)** → **€73,710 (2027)**. | Villa double housing (€78k) + Relo/COL (€18k) = **€96,000 / yr** *(Schooling tax-free on top of both)*. | **Immediate Option B Win:** Actual non-schooling ET exceeds 2027 cap by **€22,290**, saving **€11,034/yr** wage tax or **€21,849/yr** net gross-up. |
+| **Social Security Cliff (Month 25+)** | UK NIC 15% (€27.9k) in Y1–2 → NL Social (~€13.5k) in Y3–5. | Identical social transition at Month 25. | Mandatory transition to capped Dutch social security lowers employer CoS by **~€14,400/yr (€9.60/hr)** in Years 3–5. |
 
 ---
 
 ## 4. Net-to-Gross Taxation & Equalization Mathematical Engine
 
-When expatriates transfer internationally under a guaranteed net contract, the host country employer must execute an iterative gross-up (*brutering* under *Wet op de loonbelasting 1964* Art. 31) because paying the employee's tax liability represents taxable wages.
+When expatriates transfer internationally under a guaranteed net contract (*nettoloonafspraak*), employer payment of the employee's statutory wage tax constitutes taxable compensation under **Article 10 *Wet op de loonbelasting 1964***, requiring iterative gross-up (*brutering* via wage tax tables; **Article 31** applies where unrecovered tax is assessed via employer final levy / *eindheffing*).
 
 ```mermaid
 flowchart TD
@@ -314,16 +298,16 @@ flowchart TD
         HypoTax["Hypothetical Home Country Tax (in Foreign Currency)"]
     end
 
-    subgraph Conversion["Multi-Currency Conversion & Layer 2/7 Gross-Up"]
+    subgraph Conversion["Multi-Currency Conversion & Dual-Tier Gross-Up"]
         TargetEUR["Converted Monthly Net in EUR = (NetSal - HypoTax) × FX_m"]
-        Split{"WNT / Balkenende Cap Check (€233k EUR)"}
-        GrossTier1["Tier 1 (< WNT): 30% Ruling Discounted Rate (34.65%)\nGross = Net_EUR ÷ 0.6535"]
-        GrossTier2["Tier 2 (> WNT): Full Marginal Rate (49.50%)\nGross = Net_excess ÷ 0.5050"]
+        Split{"WNT Ceiling Check (€262k in 2026 / €273k in 2027)"}
+        GrossTier1["Tier 1 (≤ WNT): 2026 (30% → 34.65%, ÷ 0.6535)\n2027 (27% → 36.135%, ÷ 0.63865)"]
+        GrossTier2["Tier 2 (> WNT): Full Box 1 Marginal Rate (49.50%)\nGross = Net_excess ÷ 0.5050"]
     end
 
-    subgraph MonthlyBilling["Monthly Operational Engine & Intercompany Invoicing"]
+    subgraph MonthlyBilling["Monthly Operational Engine & 3-Tier OTP Invoicing"]
         MonthlyCoS["Burdened Monthly Labor Cost of Sales in EUR"]
-        IC_Invoice["Issue Compliant Intercompany Invoice (Cost Plus 5%–10%)\nConverted at Settlement FX"]
+        IC_Invoice["Issue Compliant 3-Tier Intercompany Invoice\n(Labor +5–10% | LVAS +5% | Disbursements 0%)"]
         Prov_Tax["Remit Immediate Statutory Tax Liabilities to Belastingdienst"]
     end
 
@@ -348,20 +332,21 @@ In cross-border executive secondments and specialist transfers, employment contr
   $$W_{\text{net}, m}^{(\text{EUR})} = W_{\text{net}}^{(\text{currency})} \times FX_m$$
 - **The FX Volatility Effect:** Because exchange rates fluctuate each month, the EUR base requiring tax gross-up varies monthly, directly impacting monthly Cost of Sales even when foreign currency compensation is fixed.
 
-### 4.2 The Dual-Tier Net-to-Gross Formula with 30% Ruling & Currency Conversion
-Let $W_{\text{net}, m}^{(\text{EUR})}$ be the converted net salary in EUR for month $m$, $WNT$ be the statutory annual ceiling threshold, and $T_m$ be the Dutch marginal Box 1 tax rate (49.50%).
+### 4.2 The Dual-Tier Net-to-Gross Formula with 2026 (30%) & 2027 (27%) Expat Ruling
+Let $W_{\text{net}, m}^{(\text{EUR})}$ be the converted net salary in EUR for month $m$, $WNT$ be the universal statutory annual ceiling (**€262,000 in 2026; €273,000 in 2027**), and $T_m$ be the Dutch marginal Box 1 tax rate (**49.50%** above €78,426 in 2026 / €80,578 in 2027).
 
 1. **For Cumulative Salary Under the WNT Ceiling ($\sum W_{\text{gross}, m}^{(\text{EUR})} \le WNT$):**
-   The effective tax rate on gross is discounted by the 30% ruling ($1 - 0.30 = 0.70$):
-   $$T_{\text{effective}} = 0.70 \times T_m = 0.70 \times 0.4950 = 34.65\%$$
-   $$\text{Gross Wage}_{m, \text{Tier 1}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{1 - T_{\text{effective}}} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{0.6535}$$
+   - **2026 (30% Ruling):** $T_{\text{eff, 2026}} = 0.70 \times 49.50\% = 34.65\%$
+     $$\text{Gross Wage}_{m, \text{Tier 1, 2026}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{1 - 0.3465} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{0.6535}$$
+   - **2027+ (27% Ruling):** $T_{\text{eff, 2027}} = 0.73 \times 49.50\% = 36.135\%$
+     $$\text{Gross Wage}_{m, \text{Tier 1, 2027}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{1 - 0.36135} = \frac{W_{\text{net}, m}^{(\text{EUR})}}{0.63865}$$
 
 2. **For Salary Exceeding the WNT Ceiling ($\sum W_{\text{gross}, m}^{(\text{EUR})} > WNT$):**
-   The portion above the WNT cap receives zero 30% relief and gross-ups at the full marginal rate:
-   $$\text{Gross Wage}_{m, \text{Tier 2}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{\text{excess}, (\text{EUR})}}{1 - T_m} = \frac{W_{\text{net}, m}^{\text{excess}, (\text{EUR})}}{0.5050}$$
+   The portion above the WNT cap receives zero expat relief and gross-ups at the full marginal rate:
+   $$\text{Gross Wage}_{m, \text{Tier 2}}^{(\text{EUR})} = \frac{W_{\text{net}, m}^{\text{excess}, (\text{EUR})}}{1 - 0.4950} = \frac{W_{\text{net}, m}^{\text{excess}, (\text{EUR})}}{0.5050}$$
 
 3. **Total Employer Labor Cost in EUR (Cost of Sales):**
-   $$\text{CoS}_{\text{labor}, m}^{(\text{EUR})} = \text{Gross Wage}_m^{(\text{EUR})} + \text{Dutch Employer Zvw} + \text{Origin Social Security (A1)} + \text{Expat Allowances}_m$$
+   $$\text{CoS}_{\text{labor}, m}^{(\text{EUR})} = \text{Gross Wage}_m^{(\text{EUR})} + \text{Host/Origin Social Security} + \text{Expat Allowances}_m + \text{Mobility LVAS}_m$$
    Dividing by the monthly capacity benchmark (**125.0 net billable hours/month**) yields the dynamic **Standard All-In Hourly Rate in EUR ($C_{\text{all-in}, m}$)**.
 
 ### 4.3 VCR (Vaste Corporate Rate) & Estimated Annual Exchange Rates
@@ -506,20 +491,20 @@ During the annual reconciliation between the budgeted VCR ($FX_{\text{VCR}}$), t
 - **Intercompany Settlement Only:** All exchange variances and tax true-ups are settled strictly between the participating legal entities via an **Adjusting Intercompany Credit/Debit Memo**.
 - **Windfall Asymmetry:** If favorable currency swings generate a tax refund from the *Belastingdienst*, the refund is credited directly to the employer's clearing account, neutralizing the corporate cost of the original guarantee.
 
-#### **Numerical Stress-Test: Impact of an 8.7% FX Shock (EUR/GBP 1.15 vs. 1.25):**
-To demonstrate how the five pillars insulate the employee under extreme currency volatility, consider a London coworker on secondment to Amsterdam with a guaranteed net pay of **£5,000 GBP home pay + €4,000 EUR host living**:
+#### **Numerical Stress-Test: Impact of an 8.7% FX Shock (2027 @ 27% Ruling · EUR/GBP 1.15 vs. 1.25):**
+To demonstrate how the five pillars insulate the employee under extreme currency volatility, consider a London coworker on secondment to Amsterdam with a guaranteed net pay of **£5,000 GBP home pay + €4,000 EUR host living** (2027 27% ruling divisor $0.63865$):
 
-| Operating Metric | Scenario A: Strong GBP (EUR/GBP = 1.25) | Scenario B: Weak GBP (EUR/GBP = 1.15) | Variance ($\Delta$) | Economic Risk Bearer |
+| Operating Metric (2027 @ 27% Ruling) | Scenario A: Strong GBP (EUR/GBP = 1.25) | Scenario B: Weak GBP (EUR/GBP = 1.15) | Variance ($\Delta$) | Economic Risk Bearer |
 | :--- | :--- | :--- | :--- | :--- |
 | **Contractual Home Net Pay** | **£5,000.00** | **£5,000.00** | **£0.00** | **Employee (100% Protected)** |
 | **Contractual Host Net Pay** | **€4,000.00** | **€4,000.00** | **€0.00** | **Employee (100% Protected)** |
 | Converted Home Net in EUR | €6,250.00 | €5,750.00 | -€500.00 | Absorbed in Payroll Engine |
 | Total Net Remittance Base in EUR | €10,250.00 / month | €9,750.00 / month | -€500.00 | Absorbed in Payroll Engine |
-| Required Monthly Gross-Up (30% Ruling) | €15,684.77 | €14,919.66 | -€765.11 | Absorbed in Payroll Engine |
-| Immediate Dutch Wage Tax (*Loonheffing*) | €5,434.77 | €5,169.66 | -€265.11 | Remitted by Employer |
+| Required Monthly Gross-Up (2027 27% Rate, $\div 0.63865$) | €16,049.48 | €15,266.58 | -€782.90 | Absorbed in Payroll Engine |
+| Immediate Dutch Wage Tax (*Loonheffing*) | €5,799.48 | €5,516.58 | -€282.90 | Remitted by Employer |
 | **Employee Net Cash Disbursed** | **£5,000 + €4,000** | **£5,000 + €4,000** | **€0.00 / £0.00** | **Employee Exposure ≡ €0.00** |
-| Employer FX Clearing Ledger (GL 2180 vs. 1.20 VCR) | +€382.55 Debit | -€382.56 Credit | -€765.11 Spread | Corporate Clearing Account (GL 2180) |
-| Intercompany Recharge Invoice (Cost + 6%) | **€16,625.86** | **€15,814.84** | **-€811.02** | **Intercompany Entity Allocation** |
+| Employer FX Clearing Ledger (GL 2180 vs. 1.20 VCR) | +€391.45 Debit | -€391.45 Credit | -€782.90 Spread | Corporate Clearing Account (GL 2180) |
+| Intercompany Recharge Invoice (Cost + 6%) | **€17,012.45** | **€16,182.57** | **-€829.88** | **Intercompany Entity Allocation** |
 
 **Conclusion:** Across an 8.7% swing in foreign exchange rates, the employee's personal cash balance and purchasing power remain **completely undisturbed ($\Delta = €0.00$)**, while the corporate group cleanly absorbs and transfers the risk under arm's-length transfer pricing rules.
 
@@ -594,7 +579,7 @@ Where:
    $$\text{Tier 1} = \Big[ \big( H_{\text{billable}, m} \times C_{\text{direct}}^{\text{CoS}} \big) + \text{Net-Gross Tax Gross-Up}_m + \text{Social Security}_m \Big] \times (1 + M_{\text{labor}})$$
    - $H_{\text{billable}, m}$ = Actual verified hours delivered to Host Entity client projects during month $m$.
    - $C_{\text{direct}}^{\text{CoS}}$ = Standard hourly direct labor cost based on the 1,500-hour capacity baseline.
-   - $\text{Net-Gross Tax Gross-Up}_m$ = Immediate Dutch wage tax liabilities remitted under Article 31 gross-up rules.
+   - $\text{Net-Gross Tax Gross-Up}_m$ = Immediate Dutch wage tax liabilities remitted under Article 10 & Article 31 *Wet LB 1964* gross-up rules.
    - $M_{\text{labor}}$ = Arm's-length markup (**Cost Plus 5% to 10%** benchmarked under OECD BEPS Action 10).
 
 2. **Tier 2 — Centralized Expat Mobility Services (LVAS Cost Plus 5%):**
@@ -607,10 +592,10 @@ Where:
 
 ---
 
-### 5.3 Continuous ERP Ledger Integration & EU ViDA E-Invoicing Compliance
+### 5.3 Continuous ERP Ledger Integration & ViDA-Ready E-Invoicing Architecture
 
-To eliminate manual reconciliation friction and satisfy **EU ViDA (VAT in the Digital Age)** requirements:
-1. **Automated Monthly Billing Cadence:** The rate engine executes the OTP intercompany billing run on the **23rd of each calendar month**, synchronized directly with the Dutch shadow/immediate statutory payroll freeze.
+Adopted by the EU Council on **11 March 2025**, **EU ViDA (VAT in the Digital Age)** mandates structured intra-EU B2B e-invoicing and Digital Reporting Requirements (DRR) effective **1 July 2030** (with domestic Member State mandates rolling out 2026–2028). CBa Consult deploys a **ViDA-Ready** architecture today:
+1. **Automated Monthly Billing Cadence:** The rate engine executes the OTP intercompany billing run on the **23rd of each calendar month**, synchronized directly with immediate statutory payroll remittance.
 2. **Structured Digital Format (EN 16931 / Peppol UBL):** Invoices are generated as machine-readable Peppol XML files with discrete line items mapping directly to:
    - *Line Item 01:* Cross-border specialist engineering/consulting labor.
    - *Line Item 02:* Intra-group expatriate administrative support services (LVAS).
@@ -677,20 +662,20 @@ Where:
 
 The table below illustrates how the rate engine translates total compensation into hourly Project Cost of Sales ($C_{\text{all-in}}^{\text{CoS}}$) based on the 1,500-hour benchmark:
 
-| Cost Component | Profile A: Local Dutch Senior Architect | Profile B: US National Senior Specialist ($180k Base / 30% Ruling) | Profile C: London Executive Seconded to Amsterdam (£160k Base / Actual Double Housing) |
+| Cost Component (2026/2027 Statutory Basis) | Profile A: Local Dutch Senior Architect | Profile B: US National Specialist ($180k Base · Form USA/NL 101) | Profile C: London Executive (£160k Base · Form CA3822 Yr 1–2) |
 | :--- | :--- | :--- | :--- |
 | **Gross Base Compensation** | €120,000 / yr | €166,667 / yr ($180k @ 1.08 VCR) | €192,000 / yr (£160k @ 1.20 VCR) |
-| **Employer Social Security** | €12,500 / yr (Dutch Zvw + WW) | €14,500 / yr (US FICA via Totalization) | €16,800 / yr (UK Class 1 NIC via TCA) |
-| **Net-Gross Tax Gross-Up** | €0.00 (Standard Local Pay) | €28,450 / yr (Layer 2 Gross-Up) | €33,600 / yr (Equalization Gross-Up) |
-| **ET Housing / 30% Allowance** | €0.00 (No Expat Status) | €50,000 / yr (30% Deemed Allowance) | €57,600 / yr (Amsterdam Invoiced Rent) |
-| **Allocated Expat Mobility Fee** | €0.00 (Local Hire) | €6,300 / yr (Visa, 30% filing, Tax Prep) | €6,300 / yr (CA3822, 30% filing, Relo) |
-| **Total Annual Loaded Cost Pool** | **€132,500 / year** | **€265,917 / year** | **€306,300 / year** |
+| **Employer Social Security (2026/27 Rates)** | €13,500 / yr (NL Zvw 6.1% + Aof + WW on €79.4k cap) | €12,750 / yr (US FICA 7.65% via Form USA/NL 101) | €27,900 / yr (UK Class 1 NIC 15% above £5k via CA3822) |
+| **Net-Gross Tax Gross-Up** | €0.00 (Standard Local Pay) | €28,500 / yr (Progressive Gross-Up) | €33,600 / yr (Equalization Gross-Up) |
+| **ET Double Housing (Option B — 2027)** | €0.00 (No Expat Status) | €50,400 / yr (Randstad Invoiced Rent) | €57,600 / yr (Amsterdam Invoiced Rent) |
+| **Allocated Expat Mobility Fee (LVAS 5%)** | €0.00 (Local Hire) | €6,300 / yr (IND, Ruling, Tax Prep, Int'l Med) | €6,300 / yr (CA3822, Ruling, Relo) |
+| **Total Annual Loaded Cost Pool** | **€133,500 / year** | **€264,617 / year** | **€317,400 / year** |
 | **Billable Capacity Baseline** | 1,500 hours / year | 1,500 hours / year | 1,500 hours / year |
-| **Standard Hourly Labor Rate ($C_{\text{direct}}$)** | €88.33 / hr | €120.78 / hr | €139.20 / hr |
-| **Hourly Tax Gross-Up Burden ($C_{\text{tax-grossup}}$)**| €0.00 / hr | €18.97 / hr | €22.40 / hr |
-| **Hourly ET Living Burden ($C_{\text{ET-housing}}$)** | €0.00 / hr | €33.33 / hr | €38.40 / hr |
+| **Standard Hourly Labor Rate ($C_{\text{direct}}$)** | €89.00 / hr | €119.61 / hr | €146.60 / hr |
+| **Hourly Tax Gross-Up Burden ($C_{\text{tax-grossup}}$)**| €0.00 / hr | €19.00 / hr | €22.40 / hr |
+| **Hourly ET Living Burden ($C_{\text{ET-housing}}$)** | €0.00 / hr | €33.60 / hr | €38.40 / hr |
 | **Hourly Mobility Support Burden ($C_{\text{mobility}}$)** | €0.00 / hr | €4.20 / hr | €4.20 / hr |
-| **Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$)** | **€88.33 / hour** | **€177.28 / hour** | **€204.20 / hour** |
+| **Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$)** | **€89.00 / hour** | **€176.41 / hour** | **€211.60 / hour** |
 
 ---
 
@@ -702,9 +687,10 @@ When an expatriate logs billable time to client engagements:
      $$\text{Debit: Project Cost of Sales (WBS Project Element)} \quad H_{\text{logged}} \times C_{\text{all-in}}^{\text{CoS}}$$
      $$\text{Credit: Direct Labor Absorption Clearing Account (GL 5100)} \quad H_{\text{logged}} \times C_{\text{all-in}}^{\text{CoS}}$$
 2. **Commercial Margin Lock:**
-   - Client billing rates ($R_{\text{billable}}$) are established with full visibility of the loaded expatriate rate. 
-   - *Example:* For Profile C (London Executive @ $C_{\text{all-in}}^{\text{CoS}} = €204.20/\text{hr}$), contracting at a commercial rate of **€325.00 / hour** locks in a project gross margin of:
-     $$\text{Gross Margin \%} = \frac{€325.00 - €204.20}{€325.00} = \frac{€120.80}{€325.00} = 37.17\%$$
+   - Client billing rates ($R_{\text{billable}}$) are established with full visibility of the loaded expatriate rate.
+   - *Example (Years 1–2 under UK CA3822 15% NIC):* For Profile C (London Executive @ $C_{\text{all-in}}^{\text{CoS}} = €211.60/\text{hr}$), contracting at **€325.00 / hour** locks in a gross margin of:
+     $$\text{Gross Margin \%}_{\text{Yr 1–2}} = \frac{€325.00 - €211.60}{€325.00} = \frac{€113.40}{€325.00} = 34.89\%$$
+   - *Year 3+ Transition:* Upon expiration of the strict 24-month UK–EU TCA detached worker cap and mandatory transition to capped Dutch social security (€13,500/yr), Profile C's hourly rate drops to **€202.00 / hour**, expanding gross margin to **37.85%**.
 3. **Protection from Macroeconomic Shock:**
    - Because the project uses the **VCR (Estimated Annual Exchange Rate)** to fix $C_{\text{all-in}}^{\text{CoS}}$, the project manager's gross margin is **100% protected** from currency swings during client delivery.
    - Any variance between standard project absorption and actual cash/payroll outlays flows to the **Corporate Absorption Variance Account** and is reconciled at year-end under `FIN-CC-10`.
@@ -719,15 +705,15 @@ When intercompany invoices are not settled immediately in cash, balances sit on 
 flowchart LR
     Inv["Monthly IC Recharge Invoice Billed"] --> Settled{"Cash Settled in 30 Days?"}
     Settled -->|Yes| Cash["Cleared Bank Cash Settled"]
-    Settled -->|No| RC["Posted to Intercompany Current Account (RC)"]
-    RC --> Interest["Apply Tax-Approved Arm's-Length Interest Rate<br/>• OECD Chapter X Benchmarked Spread<br/>• Belastingdienst Safe-Harbour Rate (e.g. EURIBOR + Margin)"]
-    Interest --> AuditProof["Audit Proof: Zero Deemed Dividend (Verkapte Winstuitdeling)"]
+    Settled -->|No| RC["Posted to Intercompany Current Account (RC)\n(NO €17.5k Exemption Intercompany!)"]
+    RC --> Interest["Apply Tax-Approved Arm's-Length Interest Rate<br/>• OECD Chapter X Benchmarked Spread<br/>• Art. 8b Wet Vpb 1969 (e.g. EURIBOR + Margin)"]
+    Interest --> AuditProof["Audit Proof: Zero Profit Imputation or Deemed Dividend"]
 ```
 
-### 7.1 Tax Recharacterization Risk (*Verkapte Winstuitdeling*)
-Under Dutch corporate tax law (*Wet Vpb 1969*, Article 8b) and international tax regulations (OECD Chapter X on Financial Transactions):
-- An intercompany balance exceeding statutory de minimis thresholds (e.g., Dutch *Belastingdienst* €17,500 threshold) that remains interest-free or bears a sub-market rate is **recharacterized by tax authorities as an informal capital injection or a deemed dividend distribution (*verkapte winstuitdeling*)**.
-- **Consequences:** Immediate assessment of **15% dividend withholding tax**, disallowance of related entity deductions, and statutory interest penalties.
+### 7.1 Tax Recharacterization Risk (*Verkapte Winstuitdeling* & Art. 8b *Wet Vpb 1969*)
+Under Dutch corporate tax law (*Wet Vpb 1969*, Article 8b) and international transfer pricing guidelines (OECD Chapter X on Financial Transactions):
+- **Crucial Distinction (No €17,500 Intercompany Safe Harbour):** Unlike private DGA-to-BV current accounts (which benefit from an administrative €17,500 interest-free approval), **intercompany (entity-to-entity) balances carry NO €17,500 de minimis exemption**. Arm's-length interest applies from €1 on balances outstanding beyond normal independent third-party trade terms (e.g., 30 days).
+- **Consequences:** Non-arm's-length or interest-free intercompany balances trigger **corporate income tax profit imputation** (imputed arm's-length interest income), potential recharacterization as informal capital or a **deemed dividend distribution (*verkapte winstuitdeling*)**, and exposure to **15% statutory Dutch dividend withholding tax** (where EU Parent-Subsidiary Directive / bilateral treaty exemptions do not apply, or under *Wet bronbelasting 2021*).
 
 ### 7.2 Automated Interest Engine Protocol
 The CBa Consult platform embeds an automated interest calculation schedule:
@@ -778,7 +764,7 @@ In the General Ledger, direct labor absorbed on project work orders must tie out
 $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursements} - \sum \big( H_{\text{actual}} \times C_{\text{standard}}^{\text{CoS}} \big) \equiv €0.00$$
 
 - Any residual variance generated by FX exchange shifts, bonus gross-ups, or tax true-ups is cleared via the intercompany credit/debit memo and allocated to the designated **CoS Absorption Variance Account**, ensuring that audited IFRS 18 Operating Profit reflects complete economic truth.
-- **OECD Pillar Two Protection:** Because reconciliations occur monthly and tie out cleanly at year-end, the entity's recorded Effective Tax Rate (ETR) remains stable, fully preserving the **Transitional CbCR Safe Harbours** against punitive GloBE top-up taxes.
+- **OECD Pillar Two Protection:** Because reconciliations occur monthly and tie out cleanly at year-end, the entity's recorded Effective Tax Rate (ETR) remains stable, preserving both the **extended Transitional CbCR Safe Harbour (through fiscal years beginning on or before 31 Dec 2027)** and the **Permanent Simplified ETR Safe Harbour** against punitive GloBE top-up taxes.
 
 ---
 
@@ -786,13 +772,13 @@ $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursem
 
 | Sub-Module | Operational Capability | Governing Regulation / IP |
 | :--- | :--- | :--- |
-| **9.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1/Totalization tracking. | OECD Art. 15 · EU Reg 883/2004 · Menno Drescher 2005–2006 IP |
-| **9.2 30% Ruling Engine** | Automated WNT/Balkenende cap enforcement, 30/20/10% step-down schedules, minimum salary scarcity floor, temporal election lock. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) |
-| **9.3 Net-to-Gross Equalization & FX Insulation** | Progressive iterative gross-up modeling (up to 49.50%), Hypo-tax tracking, 5-pillar zero-employee FX risk absorption protocol. | International Tax Equalization Standard · Box 1 Wage Withholding · Art. 7:611 BW |
-| **9.4 Expat Services & OTP Invoicing** | 3-tier OTP recharge invoicing, OECD Chapter VII LVAS 5% safe harbour, 0% pass-through disbursements, EU ViDA Peppol EN 16931 e-invoicing. | OECD BEPS Action 10 · OECD Chapter VII · EU ViDA Directive |
-| **9.5 CoS Project Cost Rates Engine** | Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$) based on 1,500-hr capacity benchmark, ERP WBS cost absorption, gross margin lock. | Managerial Cost Accounting · IFRS 15 / IFRS 18 Direct Labor |
-| **9.6 RC Interest Approval** | Automated calculation of approved arm's-length interest on intercompany balances, deemed dividend defense. | OECD Chapter X · *Wet Vpb 1969* Art. 8b |
-| **9.7 Year-End Reconciliation & FIN-CC-10** | Closed-loop tax equalization settlement, intercompany true-up adjustment, `FIN-CC-10` `€0.00` absorption tie-out, Pillar Two protection. | IFRS 18 · OECD Pillar Two GloBE Safe Harbours |
+| **9.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1 / Form `USA/NL 101` (5-yr) / UK `CA3822` (24-mo cap) tracking. | OECD Art. 15 · EU Reg 883/2004 · UK-EU TCA · Menno Drescher 2005–2006 IP |
+| **9.2 Expat Ruling Engine (30%→27%)** | Universal WNT cap enforcement (€262k in 2026 / €273k in 2027), 30%→27% transition, international schooling tax-free exception, Art. 31a January election lock. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) · *Handboek Loonheffingen* §19.4 & §22.1.6 |
+| **9.3 Net-to-Gross Equalization & FX Insulation** | Progressive iterative gross-up modeling (Art. 10 & 31 *Wet LB*, up to 49.50%), Hypo-tax tracking, 5-pillar zero-employee FX risk absorption protocol. | *Wet LB 1964* Art. 10 & 31 · Box 1 Wage Withholding · Art. 7:611 BW |
+| **9.4 Expat Services & OTP Invoicing** | 3-tier OTP recharge invoicing, OECD Chapter VII LVAS 5% safe harbour, 0% pass-through disbursements, ViDA-ready Peppol EN 16931 e-invoicing (mandatory EU B2B 1 Jul 2030). | OECD BEPS Action 10 · OECD Chapter VII · EU ViDA (Adopted Mar 2025) |
+| **9.5 CoS Project Cost Rates Engine** | Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$) based on 1,500-hr capacity benchmark, 2026/27 statutory employer social premiums, ERP WBS cost absorption. | Managerial Cost Accounting · IFRS 15 / IFRS 18 Direct Labor |
+| **9.6 RC Interest Approval** | Automated arm's-length interest on intercompany balances (no €17.5k safe harbour intercompany), profit imputation & deemed dividend defense. | OECD Chapter X · *Wet Vpb 1969* Art. 8b |
+| **9.7 Year-End Reconciliation & FIN-CC-10** | Closed-loop tax equalization settlement, intercompany true-up adjustment, `FIN-CC-10` `€0.00` absorption tie-out, Pillar Two 2027 safe harbour protection. | IFRS 18 · OECD Pillar Two GloBE Safe Harbours |
 
 ---
 
