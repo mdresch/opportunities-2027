@@ -723,21 +723,82 @@ The CBa Consult platform embeds an automated interest calculation schedule:
 
 ---
 
-## 8. End-of-Year Reconciliations & Absorption Variance Tie-Out (`FIN-CC-10`)
+## 8. Closed-Loop Integration: Connecting OTP to Payroll, Intercompany Invoicing & Real-Time Reporting
+
+Operational Transfer Pricing (`OP-FIN-010`) fails whenever it operates as an annual spreadsheet exercise detached from payroll and ERP ledgers. CBa Consult connects **Payroll**, **OTP Pricing**, **Intercompany Invoicing**, and **Real-Time Reporting (`OP-FIN-009` Continuous Close)** on a single event-driven data spine synchronized to the **Day 23 Payroll Lock** and **Day 3 Statutory Close**.
+
+```mermaid
+flowchart LR
+    subgraph S1["1. Payroll & HR Mobility Engine\n(Day 23 Lock)"]
+        HR["Workday / AFAS / ADP\n• Split Payroll (Home + EUR)\n• 30%→27% WNT Cap Check\n• Art. 10 & 31 Gross-Up\n• A1 / USA-NL 101 / CA3822"]
+        PayTax["Belastingdienst XML Feed\n• Monthly Aangifte Loonheffingen\n• GL 2180 FX Clearing Delta"]
+        HR --> PayTax
+    end
+
+    subgraph S2["2. OTP Pricing & Margin Engine\n(OP-FIN-010 · Day 23–24)"]
+        Timesheets["ERP Timesheets (H_billable)\n& 1,500-Hr Standard Rates"]
+        Unbundle["3-Tier Cost Unbundler:\n• T1: Direct Labor (+5–10%)\n• T2: Mobility LVAS (+5%)\n• T3: Disbursements (0%)"]
+        RCInt["RC Interest Accrual\n(Art. 8b Wet Vpb · Ch. X)"]
+        Timesheets --> Unbundle
+        Unbundle --> RCInt
+    end
+
+    subgraph S3["3. Intercompany E-Invoicing\n(Day 24–25 · ViDA-Ready)"]
+        Peppol["Peppol UBL / EN 16931 XML\n• Line-Item Tax Coding\n• Reverse Charge Art. 196"]
+        ERPSync["Automated Dual-ERP Posting:\n• Origin: IC AR / Revenue\n• Host: WBS CoS / IC AP\n• Auto Intercompany Elimination"]
+        Peppol --> ERPSync
+    end
+
+    subgraph S4["4. Real-Time Reporting Layer\n(Days 23–3 & Post-Day-3)"]
+        Flash["Days 23–3 Watermarked Flash:\nPROVISIONAL — UNATTESTED\n• 6 Whitelisted Live KPIs\n• Live WBS Margin & GL 2180"]
+        Attest["Day 3 Attested Statutory Feeds:\n• IFRS 18 ¶78–83 Crosswalk\n• ViDA DRR Readiness (2030)\n• Pillar Two ETR & FIN-CC-10"]
+        Flash --> Attest
+    end
+
+    S1 -->|Locked Payroll Event| S2
+    S2 -->|Rated 3-Tier Payload| S3
+    S3 -->|Posted Sub-Ledger Stream| S4
+    S4 -.->|Monthly Variance Feedback| S2
+```
+
+### 8.1 Canonical Event-Driven Data Contract (Payroll → OTP → Invoicing → Reporting)
+
+Every payroll freeze emits a single immutable payload (`PayrollLockEvent`) that drives downstream OTP rating, intercompany invoicing, and real-time reporting with zero manual re-keying:
+
+| Pipeline Stage | Source / Target Systems | Trigger & Cadence | Canonical Data Payload | Automated GL / Statutory Control |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Payroll Execution** | Payroll (`AFAS` / `Nmbrs` / `ADP` / `Workday`) → Dutch *Belastingdienst* | **Day 23** (Monthly Lock) | `EmployeeID`, `HomeNet_FX`, `HostNet_EUR`, `FX_m`, `GrossUp_Art10`, `ExpatCap_YTD`, `SocialTreaty_Code` (`USA/NL 101` / `CA3822` / `A1`), `Loonheffing_EUR` | Submits monthly *Aangifte Loonheffingen* XML; isolates $(FX_m - FX_{\text{VCR}})$ delta directly into **GL 2180 (Employer FX Clearing)**. |
+| **2. OTP Pricing Engine** | `OP-FIN-010` Rate Engine + ERP Timesheets (`SAP` / `D365` / `Workday`) | **Day 23–24** (Event-Driven) | `H_billable` per `WBS`, `C_all_in_VCR`, `Tier1_Labor_Markup (5–10%)`, `Tier2_LVAS_Fee (5%)`, `Tier3_Disbursements (0%)`, `RC_Interest_Accrual` | Enforces OECD BEPS Action 10, Chapter VII LVAS benefit test, and Art. 8b *Wet Vpb 1969* arm's-length RC interest from €1. |
+| **3. Intercompany E-Invoicing** | Origin ERP AR ↔ Peppol Access Point ↔ Host ERP AP / Project Accounting | **Day 24–25** (Automated Batch) | Structured **EN 16931 / Peppol UBL** XML with discrete Tier 1/2/3 line items, VAT Reverse Charge (`Art. 196`), `WBS` routing tags, `ICA` reference | Dual-entity sub-ledger sync: Credits Origin IC Revenue, debits Host `WBS` Project CoS & GL 5100 Absorption Clearing; eliminates automatically on consolidation. |
+| **4. Real-Time Reporting (`OP-FIN-009`)** | Executive BI / Continuous Close Hub / Tax Authority Feeds | **Continuous** (Daily Flash; **Day 3** Attested) | 6 Whitelisted Operational KPIs (Days 23–3), Live WBS Gross Margin, GL 2180 FX Exposure, RC Balance Ticker, IFRS 18 ¶78–83 Nature Crosswalk, Pillar Two ETR | Applies mandatory **`PROVISIONAL — DAYS 23–3 UNATTESTED`** watermark pre-Day 3; unlocks audited statutory reports and monthly `FIN-CC-10` (€0.00) tie-out post-Day 3 Controller sign-off. |
+
+### 8.2 Monthly Continuous Operating Calendar (Days 1 → 23 → 25 → Day 3 Close)
+
+| Calendar Window | Automated Process Executed | Data Governance Status | Primary Stakeholder Visibility |
+| :--- | :--- | :--- | :--- |
+| **Days 1–22 (Live Delivery)** | Daily timesheets book billable hours to client `WBS` elements at fixed budgeted `VCR` rates ($C_{\text{all-in}}^{\text{CoS}}$); vendor housing/school invoices tagged as Tier 3 pass-throughs. | **Operational Live** (VCR-Anchored) | Project Managers & Practice Leads monitor live project gross margin & utilization without FX noise. |
+| **Day 23 (Payroll Lock)** | Dual-currency split payroll locks; Dutch gross-up recalculated at monthly ECB $FX_m$; monthly *Aangifte Loonheffingen* XML queued; FX deltas booked to **GL 2180**. | **Payroll Frozen** | Mobility Operations & Payroll Tax validate zero employee FX exposure (`Δ = €0.00`). |
+| **Days 24–25 (OTP Billing)** | OTP engine unbundles Tier 1/2/3 costs, computes Art. 8b RC interest on unpaid prior balances, and dispatches **Peppol EN 16931** e-invoices between Origin & Host ERPs. | **`PROVISIONAL — DAYS 23–3 UNATTESTED`** | Group Tax & Transfer Pricing verify 3-tier markup integrity & automated AP/AR match (`100%`). |
+| **Days 23–3 (Continuous Close Window)** | Dashboards stream only the **6 Whitelisted Real-Time KPIs** *(1. Cleared Bank Cash, 2. Settled AR Receipts, 3. 23rd Locked Payroll Cost, 4. Committed PO Spend, 5. Billable Hours & Utilization, 6. Close Match Readiness %)*. Accrued Revenue, Gross Margin & Operating Profit carry strict Flash watermarks. | **Watermarked Provisional** | Executive Leadership & Treasury track real-time liquidity and GL 2180 FX hedging exposure without leaking unattested profit numbers. |
+| **Business Day 3 (Statutory Close)** | Group Controller signs off monthly `FIN-CC-10` labor absorption variance tie-out, lifts watermark, publishes **IFRS 18 ¶78–83 Nature-to-Function** Operating Profit & standalone entity **OECD Pillar Two ETR** monitor (plus EU ViDA DRR digital log). | **ATTESTED STATUTORY** | CFO, Audit Committee, External Auditors & Tax Authorities receive audit-ready financial truth 12 times per year. |
+
+---
+
+## 9. End-of-Year Reconciliations & Absorption Variance Tie-Out (`FIN-CC-10`)
 
 At year-end, multinational groups face a dual true-up challenge: **Tax Equalization Variance** and **Foreign Exchange (FX) Rate Volatility**. The CBa Consult architecture replaces the traditional year-end chaos with an automated, closed-loop reconciliation:
 
 ```mermaid
 flowchart TD
     Y1["Final Dutch Personal Tax Return (Aangifte IB) Filed"] --> Y2["Compare Actual Tax vs. 12 Monthly Provisional Gross-Ups"]
-    Y2 --> Y3["Calculate Expat Equalization Settlement & 30% Cap True-Up"]
+    Y2 --> Y3["Calculate Expat Equalization Settlement & 30%/27% Cap True-Up"]
     Y3 --> Y4["Reconcile Monthly FX_m Conversions vs. Final Tax Year FX"]
     Y4 --> Y5["Issue Adjusting Intercompany Credit/Debit Memo"]
     Y5 --> Y6["Tie Out FIN-CC-10: Labor Absorbed - Payroll Disbursed ≡ €0.00"]
     Y6 --> Y7["Preserve OECD Pillar Two ETR & CbCR Safe Harbours"]
 ```
 
-### 8.1 The End-of-Year Multi-Currency Tax Settlement Statement
+### 9.1 The End-of-Year Multi-Currency Tax Settlement Statement
 For each expatriate, the engine compiles a comprehensive **Year-End Multi-Currency Reconciliation Statement** reconciling the three distinct exchange rate layers:
 1. **Layer 1 — Operational VCR (Estimated Annual Exchange Rate):**
    - The budgeted conversion rate ($FX_{\text{VCR}}$) used throughout the fiscal year to establish the standard hourly rate ($C_{\text{all-in}}^{\text{VCR}}$) and provisional monthly intercompany recharges:
@@ -758,7 +819,7 @@ For each expatriate, the engine compiles a comprehensive **Year-End Multi-Curren
    An adjusting invoice issued between origin and host entities reflecting:
    $$\text{Adjustment} = (\Delta \text{Tax} + \Delta FX_{\text{budget}} + \Delta FX_{\text{tax}}) \times (1 + M_{\text{markup}})$$
 
-### 8.2 The `FIN-CC-10` €0.00 Absorption Variance Tie-Out
+### 9.2 The `FIN-CC-10` €0.00 Absorption Variance Tie-Out
 In the General Ledger, direct labor absorbed on project work orders must tie out exactly against total payroll disbursements:
 
 $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursements} - \sum \big( H_{\text{actual}} \times C_{\text{standard}}^{\text{CoS}} \big) \equiv €0.00$$
@@ -768,17 +829,18 @@ $$\text{Variance}_{\text{CoS}} = \text{Total Reconciled Payroll \& Tax Disbursem
 
 ---
 
-## 9. Summary of Operational Deliverables (`OP-FIN-010`)
+## 10. Summary of Operational Deliverables (`OP-FIN-010`)
 
 | Sub-Module | Operational Capability | Governing Regulation / IP |
 | :--- | :--- | :--- |
-| **9.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1 / Form `USA/NL 101` (5-yr) / UK `CA3822` (24-mo cap) tracking. | OECD Art. 15 · EU Reg 883/2004 · UK-EU TCA · Menno Drescher 2005–2006 IP |
-| **9.2 Expat Ruling Engine (30%→27%)** | Universal WNT cap enforcement (€262k in 2026 / €273k in 2027), 30%→27% transition, international schooling tax-free exception, Art. 31a January election lock. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) · *Handboek Loonheffingen* §19.4 & §22.1.6 |
-| **9.3 Net-to-Gross Equalization & FX Insulation** | Progressive iterative gross-up modeling (Art. 10 & 31 *Wet LB*, up to 49.50%), Hypo-tax tracking, 5-pillar zero-employee FX risk absorption protocol. | *Wet LB 1964* Art. 10 & 31 · Box 1 Wage Withholding · Art. 7:611 BW |
-| **9.4 Expat Services & OTP Invoicing** | 3-tier OTP recharge invoicing, OECD Chapter VII LVAS 5% safe harbour, 0% pass-through disbursements, ViDA-ready Peppol EN 16931 e-invoicing (mandatory EU B2B 1 Jul 2030). | OECD BEPS Action 10 · OECD Chapter VII · EU ViDA (Adopted Mar 2025) |
-| **9.5 CoS Project Cost Rates Engine** | Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$) based on 1,500-hr capacity benchmark, 2026/27 statutory employer social premiums, ERP WBS cost absorption. | Managerial Cost Accounting · IFRS 15 / IFRS 18 Direct Labor |
-| **9.6 RC Interest Approval** | Automated arm's-length interest on intercompany balances (no €17.5k safe harbour intercompany), profit imputation & deemed dividend defense. | OECD Chapter X · *Wet Vpb 1969* Art. 8b |
-| **9.7 Year-End Reconciliation & FIN-CC-10** | Closed-loop tax equalization settlement, intercompany true-up adjustment, `FIN-CC-10` `€0.00` absorption tie-out, Pillar Two 2027 safe harbour protection. | IFRS 18 · OECD Pillar Two GloBE Safe Harbours |
+| **10.1 Expat Dual-Payroll Allocation** | Origin vs. Host Entity economic employer assignment, immediate statutory tax liabilities recognition & withholding, A1 / Form `USA/NL 101` (5-yr) / UK `CA3822` (24-mo cap) tracking. | OECD Art. 15 · EU Reg 883/2004 · UK-EU TCA · Menno Drescher 2005–2006 IP |
+| **10.2 Expat Ruling Engine (30%→27%)** | Universal WNT cap enforcement (€262k in 2026 / €273k in 2027), 30%→27% transition, international schooling tax-free exception, Art. 31a January election lock. | *Wet op de loonbelasting 1964* Art. 31a(2)(e) · *Handboek Loonheffingen* §19.4 & §22.1.6 |
+| **10.3 Net-to-Gross Equalization & FX Insulation** | Progressive iterative gross-up modeling (Art. 10 & 31 *Wet LB*, up to 49.50%), Hypo-tax tracking, 5-pillar zero-employee FX risk absorption protocol. | *Wet LB 1964* Art. 10 & 31 · Box 1 Wage Withholding · Art. 7:611 BW |
+| **10.4 Expat Services & OTP Invoicing** | 3-tier OTP recharge invoicing, OECD Chapter VII LVAS 5% safe harbour, 0% pass-through disbursements, ViDA-ready Peppol EN 16931 e-invoicing (mandatory EU B2B 1 Jul 2030). | OECD BEPS Action 10 · OECD Chapter VII · EU ViDA (Adopted Mar 2025) |
+| **10.5 CoS Project Cost Rates Engine** | Standard All-In Project Cost Rate ($C_{\text{all-in}}^{\text{CoS}}$) based on 1,500-hr capacity benchmark, 2026/27 statutory employer social premiums, ERP WBS cost absorption. | Managerial Cost Accounting · IFRS 15 / IFRS 18 Direct Labor |
+| **10.6 RC Interest Approval** | Automated arm's-length interest on intercompany balances (no €17.5k safe harbour intercompany), profit imputation & deemed dividend defense. | OECD Chapter X · *Wet Vpb 1969* Art. 8b |
+| **10.7 Closed-Loop Real-Time Integration** | Event-driven Day-23 Payroll → OTP → Peppol E-Invoicing → Real-Time Reporting pipeline with Days 23–3 provisional watermarking & 6 whitelisted live KPIs. | `OP-FIN-009` Continuous Close · IFRS 18 ¶78–83 · EU ViDA DRR |
+| **10.8 Year-End Reconciliation & FIN-CC-10** | Closed-loop tax equalization settlement, intercompany true-up adjustment, `FIN-CC-10` `€0.00` absorption tie-out, Pillar Two 2027 safe harbour protection. | IFRS 18 · OECD Pillar Two GloBE Safe Harbours |
 
 ---
 

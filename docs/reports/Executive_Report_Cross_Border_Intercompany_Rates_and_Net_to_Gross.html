@@ -640,7 +640,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 2 of 12</span>
+      <span>Page 2 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -743,7 +743,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 3 of 12</span>
+      <span>Page 3 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -859,7 +859,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 4 of 12</span>
+      <span>Page 4 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -969,7 +969,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 5 of 12</span>
+      <span>Page 5 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -1076,7 +1076,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 6 of 12</span>
+      <span>Page 6 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -1227,7 +1227,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 7 of 12</span>
+      <span>Page 7 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -1344,7 +1344,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 8 of 12</span>
+      <span>Page 8 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -1439,7 +1439,7 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 9 of 12</span>
+      <span>Page 9 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
@@ -1577,13 +1577,204 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 10 of 12</span>
+      <span>Page 10 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
 
   <!-- =============================================================
-       PAGE 11: FIDUCIARY RECONCILIATIONS & FIN-CC-10 TIE-OUT
+       PAGE 11: CLOSED-LOOP INTEGRATION: OTP ↔ PAYROLL ↔ IC INVOICING ↔ REAL-TIME REPORTING
+       ============================================================= -->
+  <div class="sheet sheet-inner">
+    <div class="page-header">
+      <span class="page-meta-tag">End-to-End Architecture · OP-FIN-010 &amp; OP-FIN-009 Integration</span>
+      <div class="page-corner-indicator">
+        <svg width="22" height="22" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#10253f" />
+          <path d="M 11 20 H 29 M 23 14 L 29 20 L 23 26" fill="none" stroke="#64d4c4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span style="font-size: 7pt; font-weight: 700; color: #10253f;">REAL-TIME SPINE</span>
+      </div>
+    </div>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">EVENT-DRIVEN CONTINUOUS CLOSE · DAYS 23–3 WATERMARKING</div>
+      <h2 class="page-main-heading">Connecting OTP to Payroll, Invoicing &amp; Real-Time Reporting</h2>
+      <div class="page-subheading">
+        Replacing annual transfer pricing spreadsheets with an automated monthly data spine linking Day-23 Payroll Locks, Peppol E-Invoicing, and Day-3 Attested Reporting.
+      </div>
+    </div>
+
+    <!-- Custom Inline SVG 4-Stage Closed-Loop Pipeline -->
+    <div style="margin: 1mm 0 3.5mm;">
+      <svg width="100%" viewBox="0 0 680 148" style="display: block;">
+        <defs>
+          <marker id="arrowHead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#075d68" />
+          </marker>
+          <marker id="arrowBack" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#0052cc" />
+          </marker>
+        </defs>
+
+        <!-- Stage 1: Payroll -->
+        <rect x="4" y="6" width="152" height="106" rx="4" fill="#f2faf8" stroke="#0c8b82" stroke-width="1.5" />
+        <rect x="4" y="6" width="152" height="22" rx="4" fill="#0c8b82" />
+        <text x="80" y="20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#ffffff">1. PAYROLL LOCK (DAY 23)</text>
+        <text x="80" y="42" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#10253f">Workday / AFAS / ADP</text>
+        <text x="80" y="56" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Split Payroll (Home + EUR)</text>
+        <text x="80" y="69" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">30%&rarr;27% WNT &amp; Art. 10/31</text>
+        <text x="80" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Belastingdienst XML Feed</text>
+        <text x="80" y="96" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" font-weight="700" fill="#075d68">GL 2180 FX Clearing Delta</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="156" y1="59" x2="176" y2="59" stroke="#075d68" stroke-width="1.6" marker-end="url(#arrowHead)" />
+
+        <!-- Stage 2: OTP Engine -->
+        <rect x="178" y="6" width="152" height="106" rx="4" fill="#eef5f7" stroke="#009698" stroke-width="1.5" />
+        <rect x="178" y="6" width="152" height="22" rx="4" fill="#009698" />
+        <text x="254" y="20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#ffffff">2. OTP ENGINE (DAY 23–24)</text>
+        <text x="254" y="42" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#10253f">OP-FIN-010 Rate Spine</text>
+        <text x="254" y="56" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">ERP Timesheets (1,500-Hr)</text>
+        <text x="254" y="69" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Tier 1 Labor (+5%–10%)</text>
+        <text x="254" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">T2 LVAS (+5%) · T3 Disb (0%)</text>
+        <text x="254" y="96" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" font-weight="700" fill="#007275">Art. 8b RC Interest Accrual</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="330" y1="59" x2="350" y2="59" stroke="#075d68" stroke-width="1.6" marker-end="url(#arrowHead)" />
+
+        <!-- Stage 3: Intercompany E-Invoicing -->
+        <rect x="352" y="6" width="152" height="106" rx="4" fill="#dff3f0" stroke="#0284c7" stroke-width="1.5" />
+        <rect x="352" y="6" width="152" height="22" rx="4" fill="#0284c7" />
+        <text x="428" y="20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#ffffff">3. IC E-INVOICING (DAY 24–25)</text>
+        <text x="428" y="42" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#10253f">ViDA-Ready Peppol UBL</text>
+        <text x="428" y="56" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">EN 16931 Structured XML</text>
+        <text x="428" y="69" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Reverse Charge VAT (Art. 196)</text>
+        <text x="428" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Origin AR &harr; Host AP / WBS</text>
+        <text x="428" y="96" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" font-weight="700" fill="#0369a1">Auto Group IC Elimination</text>
+
+        <!-- Arrow 3->4 -->
+        <line x1="504" y1="59" x2="524" y2="59" stroke="#075d68" stroke-width="1.6" marker-end="url(#arrowHead)" />
+
+        <!-- Stage 4: Real-Time Reporting -->
+        <rect x="526" y="6" width="150" height="106" rx="4" fill="#e0ebf8" stroke="#10253f" stroke-width="1.5" />
+        <rect x="526" y="6" width="150" height="22" rx="4" fill="#10253f" />
+        <text x="601" y="20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#64d4c4">4. REAL-TIME REPORTING</text>
+        <text x="601" y="42" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#10253f">OP-FIN-009 Continuous Close</text>
+        <text x="601" y="56" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Days 23–3 Flash Watermark</text>
+        <text x="601" y="69" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">6 Whitelisted Live KPIs</text>
+        <text x="601" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" fill="#40536b">Day-3 IFRS 18 &amp; Pillar Two</text>
+        <text x="601" y="96" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.9" font-weight="700" fill="#1d4ed8">Monthly FIN-CC-10 (&equiv; €0.00)</text>
+
+        <!-- Closed-Loop Feedback Connector -->
+        <path d="M 601 112 V 134 H 254 V 115" fill="none" stroke="#0052cc" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrowBack)" />
+        <rect x="335" y="125" width="186" height="16" fill="#ffffff" />
+        <text x="428" y="136" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.8" font-weight="700" fill="#0052cc">CONTINUOUS MONTHLY VARIANCE &amp; FX FEEDBACK LOOP</text>
+      </svg>
+    </div>
+
+    <div class="two-column-layout">
+      <div class="col-analysis">
+        <h3>1. Event-Driven Payroll-to-OTP Synchronization</h3>
+        <p>
+          On the <strong>23rd of every month</strong>, the payroll engine emits a single immutable <code>PayrollLockEvent</code> containing split-payroll remittances, Art. 10 &amp; 31 gross-ups, treaty codes (<code>USA/NL 101</code> / <code>CA3822</code>), and GL 2180 FX clearing deltas. The OTP engine immediately merges locked payroll actuals with ERP billable timesheets, generating 3-tier Peppol EN 16931 e-invoices by Day 25 with <strong>zero manual re-keying</strong>.
+        </p>
+
+        <h3>2. Days 23–3 Provisional Watermarking &amp; Dual Reporting</h3>
+        <p>
+          Between the 23rd payroll lock and Business Day 3 GL close, all executive dashboards carry a mandatory programmatic tag: <strong><code>PROVISIONAL — DAYS 23–3 UNATTESTED</code></strong>. Upon Day 3 Controller sign-off, watermarks lift to publish audited <strong>IFRS 18 &para;78–83 Nature-to-Function</strong> Operating Profit, standalone entity Pillar Two ETR monitors, and ViDA DRR audit logs.
+        </p>
+      </div>
+
+      <div class="col-quotes">
+        <div style="background: #f8fafc; border: 1px solid var(--cba-border-subtle); border-left: 3px solid var(--cba-teal-deep); padding: 6px 9px; margin-bottom: 5px;">
+          <div style="font-size: 6.7pt; font-weight: 800; color: var(--cba-teal-deep); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px;">
+            6 Whitelisted Pre-Day-3 Real-Time KPIs
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 5px; font-size: 6.8pt; font-weight: 600; color: var(--cba-navy-primary);">
+            <div>1. Cleared Bank Cash</div>
+            <div>2. Settled AR Receipts</div>
+            <div>3. 23rd Locked Payroll</div>
+            <div>4. Committed PO Spend</div>
+            <div>5. Billable Hours / Util.</div>
+            <div>6. Close Match %</div>
+          </div>
+          <div style="font-size: 6.5pt; color: var(--cba-red-alert); font-weight: 700; margin-top: 3px;">
+            Accrued Margin &amp; Operating Profit stay Flash until Day 3 sign-off.
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-text">
+            "Connecting Day-23 payroll locks directly into automated Peppol invoicing eliminates year-end transfer pricing true-up shocks."
+          </div>
+          <div class="quote-author">Continuous Close &amp; Tax Technology</div>
+          <div class="quote-affiliation">OP-FIN-009 / OP-FIN-010 Integrated Spine</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Synchronization Cadence Table -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Monthly Window</th>
+          <th>Automated System Trigger</th>
+          <th>Governance Tag</th>
+          <th>Real-Time Stakeholder &amp; Tax Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Days 1–22 (Live)</strong></td>
+          <td>Daily timesheets absorb labor into client <code>WBS</code> at fixed budgeted <code>VCR</code> rates.</td>
+          <td>Operational Live</td>
+          <td>Practice Leads monitor live project gross margin &amp; bench utilization free of FX noise.</td>
+        </tr>
+        <tr>
+          <td><strong>Day 23 (Freeze)</strong></td>
+          <td>Split payroll locks; <em>Aangifte Loonheffingen</em> XML queued; FX deltas posted to <strong>GL 2180</strong>.</td>
+          <td>Payroll Frozen</td>
+          <td>Mobility &amp; Payroll Tax verify zero employee FX exposure (&Delta; = €0.00).</td>
+        </tr>
+        <tr>
+          <td><strong>Days 24–25 (Bill)</strong></td>
+          <td>OTP engine unbundles Tiers 1/2/3, accrues Art. 8b RC interest, dispatches Peppol UBL.</td>
+          <td>Provisional</td>
+          <td>Origin AR &amp; Host AP/WBS post simultaneously with 100% intercompany match.</td>
+        </tr>
+        <tr>
+          <td><strong>Days 23–3 (Close)</strong></td>
+          <td>Live BI streams only the 6 Whitelisted KPIs + live GL 2180 currency hedging ticker.</td>
+          <td><strong>Watermarked Flash</strong></td>
+          <td>Treasury &amp; CFO track cash and FX clearing without releasing unattested profit.</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Business Day 3</strong></td>
+          <td>Controller attests monthly <strong>FIN-CC-10 (&equiv; €0.00)</strong> tie-out &amp; lifts Flash watermark.</td>
+          <td><strong>Attested Statutory</strong></td>
+          <td>Publishes IFRS 18 &para;78–83 Operating Profit, Pillar Two ETR &amp; ViDA DRR audit log.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Full-Width Bottom Implication Card -->
+    <div class="implication-card">
+      <div class="implication-header">EXECUTIVE INTEGRATION IMPLICATION</div>
+      <div class="implication-content">
+        When OTP is wired directly into Day-23 payroll locks and automated Peppol invoicing, tax authorities and auditors receive contemporaneous monthly substantiation while commercial leaders gain real-time margin visibility guarded by Days 23–3 governance watermarking.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CBa Consult Architecture Readout · OP-FIN-010</span>
+      <span>Page 11 of 13</span>
+      <span>Confidential · All Rights Reserved</span>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       PAGE 12: FIDUCIARY RECONCILIATIONS & FIN-CC-10 TIE-OUT
        ============================================================= -->
   <div class="sheet sheet-inner">
     <div class="page-header">
@@ -1717,13 +1908,13 @@
 
     <div class="page-footer">
       <span>CBa Consult Architecture Readout · OP-FIN-010</span>
-      <span>Page 11 of 12</span>
+      <span>Page 12 of 13</span>
       <span>Confidential · All Rights Reserved</span>
     </div>
   </div>
 
   <!-- =============================================================
-       PAGE 12: CONCLUSION (DESIGN SIGNATURE D: Dark Inversion Bookend)
+       PAGE 13: CONCLUSION (DESIGN SIGNATURE D: Dark Inversion Bookend)
        ============================================================= -->
   <div class="sheet sheet-dark">
     <div class="cover-header">
