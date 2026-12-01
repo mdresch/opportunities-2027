@@ -56,7 +56,7 @@ const TIER_B_IDS = new Set([
   'OP-OPS-003',
 ]);
 
-const TIER_D_IDS = new Set(['OP-ITG-009', 'OP-FIN-011', 'OP-RSK-005']);
+const TIER_D_IDS = new Set(['OP-ITG-009', 'OP-ITG-030', 'OP-FIN-011', 'OP-RSK-005']);
 
 const HTML_REPORTS: HtmlReportEntry[] = [
   {
@@ -208,6 +208,24 @@ const HTML_REPORTS: HtmlReportEntry[] = [
       '6-Stage Truth Production Governance loop, 5 strategic assets, complete 18-toolkit crosswalk & zero-capital commercial delivery funnel',
     sourcePath: 'docs/reports/Executive_Brief_Signature_Methodology_Value_Proposition_2027.html',
     url: '/reports/exec-brief-signature-methodology',
+    audience: 'client',
+  },
+  {
+    slug: 'thought-leadership-sovereign-geo-redundancy',
+    title: 'Thought Leadership — Sovereign Cloud, Cryptographic Dispersal & Geo-Redundancy (2027)',
+    subtitle:
+      'Compares the 2025–2026 Sovereign Cloud movement against zero-reassembly AONT-RS/Shamir dispersal and the Netherlands ~300 km vs. ≥200–483 km geo-redundancy paradox',
+    sourcePath: 'docs/reports/Thought_Leadership_Sovereign_Cloud_and_Geo_Redundancy_2027.html',
+    url: '/reports/thought-leadership-sovereign-geo-redundancy',
+    audience: 'client',
+  },
+  {
+    slug: 'lelystad-empty-bunker-cloud-legacy',
+    title: 'Thought Leadership One-Pager — The Empty Bunker in Lelystad & Cloud Cleanup Reality',
+    subtitle:
+      'LinkedIn companion 1-pager: 44-year custody chain (CUC/Getronics/PinkRoccade/KPN/Gov), 10-year decay at Botter 15 & 4 mandatory decommissioning rules',
+    sourcePath: 'docs/reports/One_Pager_Lelystad_Empty_Data_Center_Bunker_Cloud_Legacy_2027.html',
+    url: '/reports/lelystad-empty-bunker-cloud-legacy',
     audience: 'client',
   },
   {
@@ -583,6 +601,47 @@ const CLIENT_REPORTS: ClientReportEntry[] = [
     ],
   },
   {
+    slug: 'thought-leadership-sovereign-geo-redundancy',
+    title: 'Sovereign Cloud, Cryptographic Dispersal & the Small-Nation Geo-Redundancy Paradox',
+    subtitle:
+      'Compares the 2025–2026 Sovereign Cloud movement against zero-reassembly threshold cryptography (AONT-RS / Shamir k-of-n) and the Netherlands ~300 km footprint vs. ≥200–483 km catastrophe geo-redundancy standards.',
+    editionLabel: 'Thought Leadership · 1 Dec 2026',
+    pagesLabel: 'Cover + 4 A4 Pages',
+    url: '/api/client-reports/thought-leadership-sovereign-geo-redundancy',
+    category: 'Thought Leadership',
+    featuredOnHome: true,
+    opportunityId: 'OP-ITG-015',
+    audience: 'Boards, CIOs, CISOs, Cloud Architects & Public-Sector Leaders',
+    duration: 'Strategic Asset #5 · Sovereign Information',
+    investmentAnchor: 'Anchors OP-ITG-015 (€4k–€15k+)',
+    keyHighlights: [
+      'Audits 3 Sovereign Cloud tiers against extraterritorial CLOUD Act & kill-switch continuity risks',
+      'Contrasts full-copy replication vs. zero-reassembly AONT-RS / Shamir dispersal & 5 compute/metadata limits',
+      'Maps Netherlands straight-line hub distances (~300 km span & below-NAP flood zones) vs. BSI 200 km & Azure 483 km standards',
+      'Defines the 2-Tier Cryptographic Sovereignty blueprint leveraging the 12 Jan 2027 EU Data Act zero-egress ban',
+    ],
+  },
+  {
+    slug: 'lelystad-empty-bunker-cloud-legacy',
+    title: 'The Empty Bunker in Lelystad: What Gets Left Behind After Yesterday’s "Sovereign" Data Center',
+    subtitle:
+      'LinkedIn executive one-pager examining the 44-year custody chain across Government (ex-RCC), PinkRoccade, Getronics & KPN at Botter 15, a decade of urban blight, and 4 mandatory Day-1 decommissioning rules.',
+    editionLabel: 'Thought Leadership One-Pager · 1 Dec 2026',
+    pagesLabel: '1 A4 Page',
+    url: '/api/client-reports/lelystad-empty-bunker-cloud-legacy',
+    category: 'Thought Leadership',
+    featuredOnHome: true,
+    opportunityId: 'OP-ITG-015',
+    audience: 'CIOs, CISOs, Municipal/Provincial Policymakers & Sovereign Cloud Buyers',
+    duration: 'LinkedIn Executive Brief · Lifecycle Governance',
+    investmentAnchor: 'Anchors OP-ITG-015 & OP-RSK-006',
+    keyHighlights: [
+      'Maps the 1982–2026 custody chain: CUC → Getronics → PinkRoccade (ex-RCC) → KPN → 10-year decay',
+      'Exposes the Flevoland double irony: rotting urban concrete bunker vs. 150 MW congested-grid mega-DCs',
+      'Defines 4 Day-1 governance rules: M&A-proof cleanup escrow bonds, design for disassembly & cryptographic sovereignty',
+    ],
+  },
+  {
     slug: 'op-x-004-proof-architecture',
     title: '2027 Operating-Model Proof Architecture & GEO Standard (OP-X-004)',
     subtitle:
@@ -698,6 +757,20 @@ const CORE_DOCUMENTS: CoreDocumentEntry[] = [
       'PostgreSQL schema & workflow specification embedding PESTLE drivers, scenario narratives, and backcast indicators inside ADPA.',
     referencePdfUrl: '/assets/aistudio/ScenarioPlanning-2026pdf_f094711b.pdf',
     referencePdfLabel: 'Scenario Planning Guide (PDF)',
+  },
+  {
+    title: 'Thought Leadership: Sovereign Cloud vs. Cryptographic Dispersal & Small-Nation Geo-Redundancy (2026–2027)',
+    category: 'Thought Leadership',
+    path: 'docs/research/Thought-Leadership-Sovereign-Cloud-Cryptographic-Dispersal-and-Geo-Redundancy-2027.md',
+    description:
+      'Deep research monograph uniting Sovereign Cloud tiers, AONT-RS/Shamir zero-reassembly guarantees (EDPB 01/2020 Use Cases 1 & 5), and the Netherlands ~300 km vs. ≥200–483 km geo-redundancy paradox.',
+  },
+  {
+    title: 'LinkedIn Article & Post Pack: The Empty Concrete Bunker in Lelystad (KPN / Getronics / PinkRoccade Legacy)',
+    category: 'Thought Leadership',
+    path: 'docs/marketing/LinkedIn-Lelystad-Empty-Data-Center-Bunker-Sovereign-Cloud-Legacy.md',
+    description:
+      'Standalone LinkedIn long-form article & feed post on the abandoned 1982 CUC bunker in Lelystad (Flevoland), stranded digital-cloud real estate, and 4 mandatory Day-1 decommissioning rules.',
   },
   {
     title: 'Ideation Template & 2027 Thesis',

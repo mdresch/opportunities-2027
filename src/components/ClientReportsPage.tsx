@@ -38,6 +38,7 @@ const CATEGORY_FILTERS: Array<'All Briefs' | ClientReportCategory> = [
   'Flagship One-Pagers',
   'Executive Briefs',
   'Market Development',
+  'Thought Leadership',
 ];
 
 export const ClientReportsPage: React.FC<ClientReportsPageProps> = ({
@@ -137,6 +138,7 @@ export const ClientReportsPage: React.FC<ClientReportsPageProps> = ({
       'Flagship One-Pagers': 0,
       'Executive Briefs': 0,
       'Market Development': 0,
+      'Thought Leadership': 0,
     };
     for (const report of allReports) {
       const cat = report.category ?? 'Executive Reports';

@@ -37,11 +37,12 @@ Assess whether sensitive artifacts can be reconstructed through any single provi
 
 ## Existing Assets to Draw On
 
+- **Published Thought Leadership (`OP-ITG-030`, 1 Dec 2026):** [Thought-Leadership-Sovereign-Cloud-Cryptographic-Dispersal-and-Geo-Redundancy-2027.md](../../docs/research/Thought-Leadership-Sovereign-Cloud-Cryptographic-Dispersal-and-Geo-Redundancy-2027.md) & [5-Page Executive HTML Brief](../../docs/reports/Thought_Leadership_Sovereign_Cloud_and_Geo_Redundancy_2027.html) — covers Sovereign Cloud vs. `AONT-RS`/Shamir zero-reassembly dispersal, the 5 limits of dispersal alone, the Netherlands ~300 km vs. ≥200–483 km geo-redundancy paradox, and the 2-Tier Cryptographic Sovereignty blueprint.
 - `F:\OneDrive - CBA\SIDPA - Intelligence Economy and AI Auction and Markets.docx` — per the inventory's Deeper Research table, this is flagged as Tier D scoring/monograph IP for `OP-ITG-013`/`015`/`OP-RSK-005`/`OP-FIN-011`/`OP-X-008` — use its Trust Topology / Bayesian evidence-seeking content as scoring-methodology input, **not** as a ready-to-ship client assessment instrument.
 
 ## Related Opportunities
 
-`OP-ITG-010` (retention/arbitration archives) · `OP-ITG-014` (knowledge/context governance) · `OP-RSK-005` (Evidence Assurance & Decision Traceability, Tier D)
+`OP-ITG-030` (Sovereign Cloud & Geo-Redundancy Thought Leadership) · `OP-ITG-017` (MXC Hyper-V sovereign compute boundary) · `OP-ITG-010` (retention/arbitration archives) · `OP-ITG-014` (knowledge/context governance) · `OP-RSK-006` (DORA/NIS2 ICT Risk & Cloud Exit) · `OP-RSK-005` (Evidence Assurance & Decision Traceability, Tier D)
 
 ## Next Steps (Tier 2 → Pilot Gate)
 

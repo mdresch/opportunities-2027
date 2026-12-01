@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBa Consult | Thought Leadership — Sovereign Cloud, Cryptographic Dispersal &amp; Geo-Redundancy (2027)</title>
+<style>
+  /* =====================================================================
+     CBa Consult Executive Design System — 5-Page Thought Leadership Brief
+     Amplified Advisory Standard (A4 Print-Ready · Strategic Asset #5)
+     ===================================================================== */
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap');
+
+  :root {
+    --cba-navy-darkest: #0a1727;
+    --cba-navy-primary: #10253f;
+    --cba-navy-subhead: #142a48;
+    --cba-text-dark:    #17243a;
+    --cba-text-muted:   #40536b;
+    --cba-border-subtle:#dae3e9;
+
+    --cba-mint-bright:  #64d4c4;
+    --cba-mint-rule:    #48c5b2;
+    --cba-teal-deep:    #075d68;
+    --cba-teal-mid:     #0c8b82;
+    --cba-blue-accent:  #0052cc;
+    --cba-red-alert:    #991b1b;
+    --cba-amber-warn:   #b45309;
+
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans:  'Inter', Arial, Helvetica, sans-serif;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--cba-text-dark);
+    background-color: #dbe4ea;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.46;
+    font-size: 8.6pt;
+  }
+
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    margin: 18px auto;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    box-shadow: 0 10px 30px rgba(16, 37, 63, 0.14);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheet:last-child {
+    page-break-after: auto;
+  }
+
+  @media print {
+    body { background: transparent; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      height: 297mm;
+      min-height: 297mm;
+    }
+  }
+
+  /* -------------------------------------------------------------
+     Dark Cosmic Bookends (Page 1 & Page 5)
+     ------------------------------------------------------------- */
+  .sheet-dark {
+    background: radial-gradient(circle at 85% 15%, #18385e 0%, var(--cba-navy-primary) 50%, var(--cba-navy-darkest) 100%);
+    color: #ffffff;
+    padding: 18mm 19mm 14mm;
+    justify-content: space-between;
+  }
+
+  .orbital-rings {
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 650px;
+    height: 650px;
+    pointer-events: none;
+  }
+
+  .orbital-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 212, 196, 0.15);
+  }
+
+  .ring-1 { width: 350px; height: 350px; top: 150px; right: 150px; }
+  .ring-2 { width: 500px; height: 500px; top: 75px; right: 75px; border-color: rgba(100, 212, 196, 0.24); }
+  .ring-3 { width: 650px; height: 650px; top: 0; right: 0; border-color: rgba(100, 212, 196, 0.10); }
+
+  .cover-header {
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--cba-mint-bright);
+    padding: 5px 13px;
+    font-size: 9.4pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .brand-badge span { color: var(--cba-mint-bright); }
+
+  .cover-eyebrow {
+    font-size: 7.2pt;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .cover-hero {
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 8mm;
+  }
+
+  .cover-rule {
+    width: 52px;
+    height: 3px;
+    background-color: var(--cba-mint-rule);
+    margin-bottom: 16px;
+  }
+
+  .cover-kicker {
+    font-size: 7.8pt;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 31pt;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+  }
+
+  .cover-tagline {
+    font-family: var(--font-serif);
+    font-size: 13pt;
+    font-style: italic;
+    color: #cff4ee;
+    line-height: 1.38;
+    margin-bottom: 14px;
+    max-width: 164mm;
+  }
+
+  .cover-subtitle {
+    font-size: 8.9pt;
+    color: #c4d1df;
+    max-width: 162mm;
+    line-height: 1.54;
+    margin-bottom: 12mm;
+  }
+
+  .stat-strip {
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin-bottom: 9mm;
+  }
+
+  .stat-box {
+    background: rgba(16, 37, 63, 0.62);
+    border: 1px solid rgba(100, 212, 196, 0.30);
+    border-top: 3px solid var(--cba-mint-bright);
+    padding: 11px 12px;
+  }
+
+  .stat-val {
+    font-size: 15.5pt;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+  }
+
+  .stat-val span { color: var(--cba-mint-bright); }
+
+  .stat-desc {
+    font-size: 7.3pt;
+    color: #c4d1df;
+    line-height: 1.38;
+  }
+
+  .cover-thesis-box {
+    z-index: 2;
+    background: rgba(10, 23, 39, 0.56);
+    border: 1px solid rgba(100, 212, 196, 0.25);
+    border-left: 3.5px solid var(--cba-mint-bright);
+    padding: 11px 14px;
+    margin-bottom: 9mm;
+  }
+
+  .cover-thesis-label {
+    font-size: 6.9pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--cba-mint-bright);
+    margin-bottom: 4px;
+  }
+
+  .cover-thesis-text {
+    font-size: 8.2pt;
+    color: #e4eef7;
+    line-height: 1.48;
+  }
+
+  .cover-footer {
+    z-index: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #9cb1c9;
+  }
+
+  /* -------------------------------------------------------------
+     Light Editorial Sheets (Pages 2, 3, 4)
+     ------------------------------------------------------------- */
+  .sheet-inner {
+    padding: 11mm 17mm 9.5mm;
+    background: #ffffff;
+    justify-content: space-between;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3.5mm;
+    border-bottom: 1px solid var(--cba-border-subtle);
+    padding-bottom: 4px;
+  }
+
+  .page-meta-tag {
+    font-size: 7pt;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--cba-navy-subhead);
+    font-weight: 700;
+  }
+
+  .page-badge-pill {
+    background: #eef8f6;
+    border: 1px solid #ccece6;
+    color: var(--cba-teal-deep);
+    font-size: 6.6pt;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 2.5px 8px;
+  }
+
+  .page-title-block {
+    margin-bottom: 3.5mm;
+  }
+
+  .pillar-tag {
+    font-size: 7pt;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .page-main-heading {
+    font-family: var(--font-serif);
+    font-size: 18pt;
+    font-weight: 600;
+    color: var(--cba-navy-primary);
+    line-height: 1.14;
+    margin-bottom: 3px;
+  }
+
+  .page-subheading {
+    font-size: 8.1pt;
+    color: var(--cba-text-muted);
+    line-height: 1.4;
+  }
+
+  .section-label {
+    font-size: 7.2pt;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--cba-navy-primary);
+    margin-bottom: 2.5mm;
+    border-bottom: 1px solid #e6edf3;
+    padding-bottom: 2.5px;
+  }
+
+  /* Grids & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 3.5mm;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 3.5mm;
+  }
+
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6.5px;
+    margin-bottom: 3.5mm;
+  }
+
+  .driver-card {
+    background: #f8fafc;
+    border: 1px solid var(--cba-border-subtle);
+    border-top: 2.5px solid var(--cba-teal-mid);
+    padding: 7px 8.5px;
+  }
+
+  .driver-num {
+    font-size: 6.4pt;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    margin-bottom: 2px;
+  }
+
+  .driver-title {
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: var(--cba-navy-primary);
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+
+  .driver-body {
+    font-size: 7pt;
+    color: var(--cba-text-muted);
+    line-height: 1.34;
+  }
+
+  .limit-card {
+    background: #fcfdfe;
+    border: 1px solid var(--cba-border-subtle);
+    border-left: 3px solid var(--cba-red-alert);
+    padding: 6.5px 8.5px;
+  }
+
+  .limit-card.teal {
+    border-left-color: var(--cba-teal-deep);
+  }
+
+  .limit-card.blue {
+    border-left-color: var(--cba-blue-accent);
+  }
+
+  .limit-card.amber {
+    border-left-color: var(--cba-amber-warn);
+  }
+
+  .limit-tag {
+    font-size: 6.2pt;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--cba-red-alert);
+    margin-bottom: 2px;
+  }
+
+  .limit-card.teal .limit-tag { color: var(--cba-teal-deep); }
+  .limit-card.blue .limit-tag { color: var(--cba-blue-accent); }
+  .limit-card.amber .limit-tag { color: var(--cba-amber-warn); }
+
+  .limit-title {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: var(--cba-navy-primary);
+    margin-bottom: 2.5px;
+    line-height: 1.2;
+  }
+
+  .limit-body {
+    font-size: 6.95pt;
+    color: var(--cba-text-dark);
+    line-height: 1.35;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3.5mm;
+    font-size: 6.95pt;
+    line-height: 1.32;
+  }
+
+  table.data-table th {
+    background: var(--cba-navy-primary);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4.5px 6px;
+    letter-spacing: 0.3px;
+    border: 1px solid var(--cba-navy-primary);
+  }
+
+  table.data-table td {
+    padding: 4px 6px;
+    border: 1px solid var(--cba-border-subtle);
+    vertical-align: top;
+    color: var(--cba-text-dark);
+  }
+
+  table.data-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .pill-pass {
+    display: inline-block;
+    background: #dff6f0;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 6.3pt;
+    padding: 1px 5px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .pill-fail {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 800;
+    font-size: 6.3pt;
+    padding: 1px 5px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .pill-warn {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    font-size: 6.3pt;
+    padding: 1px 5px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Visual Containers */
+  .visual-card {
+    background: #f8fafc;
+    border: 1px solid var(--cba-border-subtle);
+    border-top: 3px solid var(--cba-navy-primary);
+    padding: 8px 11px 6px;
+    margin-bottom: 3.5mm;
+  }
+
+  .visual-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .visual-card-title {
+    font-size: 7.7pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--cba-navy-primary);
+  }
+
+  .visual-card-note {
+    font-size: 6.8pt;
+    color: var(--cba-text-muted);
+    font-style: italic;
+  }
+
+  /* Callout Strip */
+  .implication-card {
+    background: #f2faf8;
+    border: 1px solid #ccece6;
+    border-left: 3.5px solid var(--cba-teal-deep);
+    padding: 6.5px 11px;
+    margin-top: auto;
+    margin-bottom: 2mm;
+  }
+
+  .implication-header {
+    font-size: 6.5pt;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--cba-teal-deep);
+    margin-bottom: 2px;
+  }
+
+  .implication-content {
+    font-family: var(--font-serif);
+    font-size: 8.3pt;
+    font-style: italic;
+    color: #07474f;
+    line-height: 1.38;
+  }
+
+  .page-footer {
+    border-top: 1px solid var(--cba-border-subtle);
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.7pt;
+    color: var(--cba-text-muted);
+  }
+
+  /* -------------------------------------------------------------
+     Page 5 Dark Bookend Elements
+     ------------------------------------------------------------- */
+  .diag-block {
+    z-index: 2;
+    margin-top: 2mm;
+  }
+
+  .diag-heading {
+    font-family: var(--font-serif);
+    font-size: 21pt;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1.14;
+    margin-bottom: 5px;
+  }
+
+  .diag-lead {
+    font-size: 8.2pt;
+    color: #c4d1df;
+    margin-bottom: 4.5mm;
+    max-width: 162mm;
+    line-height: 1.44;
+  }
+
+  .diag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 5mm;
+  }
+
+  .diag-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    background: rgba(16, 37, 63, 0.58);
+    border: 1px solid rgba(100, 212, 196, 0.24);
+    border-left: 3px solid var(--cba-mint-bright);
+    padding: 8px 11px;
+    align-items: start;
+  }
+
+  .diag-q-num {
+    font-size: 9.5pt;
+    font-weight: 900;
+    color: var(--cba-mint-bright);
+    line-height: 1.2;
+  }
+
+  .diag-q-title {
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .diag-q-sub {
+    font-size: 7.3pt;
+    color: #c4d1df;
+    line-height: 1.38;
+  }
+
+  .bridge-grid {
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 4.5mm;
+  }
+
+  .bridge-card {
+    background: rgba(10, 23, 39, 0.68);
+    border: 1px solid rgba(100, 212, 196, 0.28);
+    padding: 8px 10px;
+  }
+
+  .bridge-id {
+    font-size: 6.8pt;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--cba-mint-bright);
+    margin-bottom: 2px;
+  }
+
+  .bridge-title {
+    font-size: 8.1pt;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .bridge-desc {
+    font-size: 7.1pt;
+    color: #bfd0e0;
+    line-height: 1.36;
+  }
+
+  .boundary-banner {
+    z-index: 2;
+    background: rgba(153, 27, 27, 0.20);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-left: 3.5px solid #f87171;
+    padding: 8px 11px;
+    margin-bottom: 4mm;
+  }
+
+  .boundary-title {
+    font-size: 6.9pt;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fca5a5;
+    margin-bottom: 2px;
+  }
+
+  .boundary-text {
+    font-size: 7.2pt;
+    color: #f3e4e4;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     PAGE 1: DARK COSMIC COVER
+     ===================================================================== -->
+<section class="sheet sheet-dark">
+  <div class="orbital-rings" aria-hidden="true">
+    <div class="orbital-ring ring-1"></div>
+    <div class="orbital-ring ring-2"></div>
+    <div class="orbital-ring ring-3"></div>
+  </div>
+
+  <header class="cover-header">
+    <div class="brand-badge">CBa <span>Consult</span></div>
+    <div class="cover-eyebrow">
+      Tier D Thought Leadership · Strategic Asset #5<br>
+      Sovereign Information &amp; Operational Resilience
+    </div>
+  </header>
+
+  <div class="cover-hero">
+    <div class="cover-rule"></div>
+    <div class="cover-kicker">Executive Architecture Monograph · 2026–2027 Edition</div>
+    <h1 class="cover-title">Sovereign Cloud, Cryptographic Dispersal &amp; the Small-Nation Geo-Redundancy Paradox</h1>
+    <p class="cover-tagline">Moving European boards from "Where is my data stored?" to "Can any single provider, jurisdiction, or regional catastrophe reconstruct or halt my enterprise?"</p>
+    <p class="cover-subtitle">An independent architectural review comparing the 2025–2026 Sovereign Cloud movement against zero-reassembly threshold cryptography (AONT-RS / Shamir k-of-n) and the physical minimum-kilometer geo-redundancy constraints confronting compact European states such as the Netherlands.</p>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-box">
+      <div class="stat-val">~70% <span>EU Cloud</span></div>
+      <div class="stat-desc">Share held by US hyperscalers while the EU Data Act abolishes cloud egress &amp; switching fees starting <strong>12 January 2027</strong>.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">k &minus; 1 = <span>0 Bits</span></div>
+      <div class="stat-desc">Any single node—or up to <em>k&minus;1</em> colluding providers—holds strictly unintelligible entropy under AONT-RS &amp; threshold dispersal.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">~300 km <span>NL Span</span></div>
+      <div class="stat-desc">Maximum North–South length of the Netherlands vs. <strong>&ge;200 km</strong> (BSI) and <strong>&ge;483 km</strong> (Azure Paired Region) catastrophe standards.</div>
+    </div>
+  </div>
+
+  <div class="cover-thesis-box">
+    <div class="cover-thesis-label">Executive Thesis · Why Neither Model Alone Is Sufficient</div>
+    <p class="cover-thesis-text">
+      <strong>Sovereign Cloud</strong> relies on legal and corporate trust inside a political border; <strong>Cryptographically Dispersed Geo-Redundancy</strong> replaces jurisdictional trust with mathematical zero-trust for data at rest. Yet dispersal alone cannot protect <em>data in use</em> (compute, databases, SaaS, AI inference) or metadata—while strictly single-country hosting in compact states like the Netherlands cannot clear 200–483 km disaster separation. The resilient 2027–2030 design unites both into <strong>Cryptographic Sovereignty</strong>.
+    </p>
+  </div>
+
+  <footer class="cover-footer">
+    <span>CBa Consult · Independent Pre-Assurance &amp; Architecture</span>
+    <span>OP-ITG-030 · Anchors OP-ITG-015 / OP-ITG-017 / OP-RSK-006</span>
+    <span>1 Dec 2026</span>
+  </footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 2: PART I — SOVEREIGN CLOUD VS. ZERO-REASSEMBLY DISPERSAL
+     ===================================================================== -->
+<section class="sheet sheet-inner">
+  <div>
+    <header class="page-header">
+      <span class="page-meta-tag">Part I · Sovereign Cloud vs. Cryptographic Dispersal</span>
+      <span class="page-badge-pill">Strategic Asset #5 · Sovereign Information</span>
+    </header>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">01 · Market &amp; Architectural Reality (2025–2026)</div>
+      <h2 class="page-main-heading">Legal Trust vs. Mathematical Non-Reassemblability</h2>
+      <p class="page-subheading">Why European sovereign cloud spending is surging past static residency toward operational independence—and how AONT-RS &amp; Shamir threshold splitting change the confidentiality equation.</p>
+    </div>
+
+    <div class="section-label">Four Structural Catalysts Driving Sovereign Cloud Adoption</div>
+    <div class="grid-4">
+      <div class="driver-card">
+        <div class="driver-num">Catalyst 01</div>
+        <div class="driver-title">Extraterritorial Law</div>
+        <div class="driver-body">US CLOUD Act &amp; FISA 702 bind parent corporations regardless of EU rack location—confirmed under oath in European parliamentary hearings.</div>
+      </div>
+      <div class="driver-card">
+        <div class="driver-num">Catalyst 02</div>
+        <div class="driver-title">"Kill-Switch" Continuity</div>
+        <div class="driver-body">Risk shifted from privacy to availability: sanctions-driven account freezes, export controls on frontier AI, and control-plane cutoffs.</div>
+      </div>
+      <div class="driver-card">
+        <div class="driver-num">Catalyst 03</div>
+        <div class="driver-title">Sovereign AI Workloads</div>
+        <div class="driver-body">Enterprises &amp; ministries must run LLMs and RAG over sensitive PII, health, defense, and tax data under EU AI Act &amp; GDPR boundaries.</div>
+      </div>
+      <div class="driver-card">
+        <div class="driver-num">Catalyst 04</div>
+        <div class="driver-title">EU Data Act Portability</div>
+        <div class="driver-body">DORA, NIS2, and the EU Data Act (banning cloud switching/egress fees from 12 Jan 2027) unlock multi-provider sovereign exit architectures.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Cutting Through "Sovereignwashing" — Three Sovereign Cloud Tiers</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Sovereign Tier</th>
+          <th style="width: 25%;">Market Examples</th>
+          <th style="width: 28%;">Primary Control Mechanism</th>
+          <th style="width: 25%;">Residual Structural Blind Spot</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tier 1: Hyperscaler Sovereign Controls</strong></td>
+          <td>Microsoft EU Data Boundary, Google Sovereign Controls, HYOK/EKM</td>
+          <td>In-EU data/telemetry storage paired with customer-managed keys.</td>
+          <td>Foreign parent jurisdiction, global control plane &amp; software supply chain remain non-EU.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 2: Partitioned Clouds &amp; Local JVs</strong></td>
+          <td>AWS European Sovereign Cloud (Brandenburg), Bleu (FR), S3NS (FR), Delos (DE)</td>
+          <td>EU legal entity, EU-resident staff, localized source code, tested network-isolation independence.</td>
+          <td>Higher pricing, narrower frontier-AI parity, upstream IP licensing &amp; non-EU silicon dependency.</td>
+        </tr>
+        <tr>
+          <td><strong>Tier 3: Native European Clouds ("EuroStack")</strong></td>
+          <td>STACKIT, Scaleway, OVHcloud, IONOS, Exoscale, sovereign on-prem</td>
+          <td>Full corporate, capital, legal, and operational sovereignty inside the EU/EFTA.</td>
+          <td>Smaller managed-service catalog and limited geographic catastrophe span if confined to one nation.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Head-to-Head Comparison: Sovereign Cloud vs. Traditional vs. Dispersed Geo-Redundancy</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 17%;">Dimension</th>
+          <th style="width: 27%;">Sovereign Cloud (Single Jurisdiction)</th>
+          <th style="width: 24%;">Traditional Geo-Redundancy (Full Replication)</th>
+          <th style="width: 32%;">Cryptographic Dispersal (AONT-RS / Shamir k-of-n)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trust Model</strong></td>
+          <td><strong>Legal &amp; institutional trust</strong> (contracts, resident staff, domestic courts).</td>
+          <td>Multi-region provider trust across multiple legal regimes.</td>
+          <td><strong>Mathematical zero-trust:</strong> holds even if <em>k&minus;1</em> providers are breached or legally compelled.</td>
+        </tr>
+        <tr>
+          <td><strong>Data-at-Rest Readability</strong></td>
+          <td>Vulnerable to insider abuse, provider breach, or <em>domestic</em> compulsion.</td>
+          <td><span class="pill-fail">Weakest</span> Complete readable copies exist in every region.</td>
+          <td><span class="pill-pass">Strongest</span> Any single node holds high-entropy noise; zero binary/document reconstruction.</td>
+        </tr>
+        <tr>
+          <td><strong>Catastrophe &amp; Kill Switch</strong></td>
+          <td><span class="pill-warn">Constrained</span> Smaller blast-radius separation inside one nation.</td>
+          <td>High physical survival, but fails single-vendor IAM/account kill switch.</td>
+          <td><span class="pill-pass">Highest</span> Survives up to <em>n&minus;k</em> simultaneous regional disasters or vendor severances.</td>
+        </tr>
+        <tr>
+          <td><strong>Data-in-Use (Compute / AI)</strong></td>
+          <td><span class="pill-pass">Native</span> Runs ERP, SQL, SaaS &amp; LLMs at normal speed.</td>
+          <td><span class="pill-pass">Native</span> Active-active apps &amp; global read replicas.</td>
+          <td><span class="pill-fail">Limited</span> Must reassemble <em>k</em> shards in RAM somewhere to execute, search, edit, or infer.</td>
+        </tr>
+        <tr>
+          <td><strong>Metadata &amp; Control Plane</strong></td>
+          <td>Governed in-jurisdiction (IAM, audit logs, billing, SOC).</td>
+          <td>Often tethered to a foreign global control plane.</td>
+          <td>Access timing, shard sizes &amp; IAM graphs leak unless control/metadata plane is isolated.</td>
+        </tr>
+        <tr>
+          <td><strong>Storage Overhead &amp; Latency</strong></td>
+          <td>Low regional latency; sovereign pricing premium.</td>
+          <td>Low read latency; 2&times;&ndash;3&times; full replication overhead.</td>
+          <td>Compact <em>n/k</em> storage (~1.4&times;&ndash;1.6&times;); cross-WAN retrieval suits vaults, backups &amp; WORM archives.</td>
+        </tr>
+        <tr>
+          <td><strong>Regulatory Standing</strong></td>
+          <td><span class="pill-pass">Direct</span> Meets literal territorial hosting statutes.</td>
+          <td><span class="pill-fail">Fails</span> Strict localization &amp; Schrems II tests.</td>
+          <td><span class="pill-pass">EDPB Validated</span> Aligns with EDPB 01/2020 Use Cases 1 &amp; 5 (except literal defense bans).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <div class="implication-card">
+      <div class="implication-header">Legal &amp; Cryptographic Anchor · EDPB Recommendations 01/2020</div>
+      <div class="implication-content">Standard geo-replication multiplies legal exposure; AONT-RS &amp; Shamir threshold dispersal mathematically eliminate single-node reconstruction—directly aligning with EDPB Annex Use Case 1 (exporter-held encryption) and Use Case 5 (split/multi-party processing across independent jurisdictions).</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>CBa Consult · Sovereign Cloud &amp; Geo-Redundancy Thought Leadership</span>
+      <span>Page 2 of 5</span>
+    </footer>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PAGE 3: FIVE LIMITS OF CRYPTOGRAPHY ALONE & HYBRID ARCHITECTURE
+     ===================================================================== -->
+<section class="sheet sheet-inner">
+  <div>
+    <header class="page-header">
+      <span class="page-meta-tag">Part I (Cont.) · Boundaries of Dispersal &amp; Target Architecture</span>
+      <span class="page-badge-pill">2-Tier Cryptographic Sovereignty</span>
+    </header>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">02 · Engineering Limits &amp; The Convergent Pattern</div>
+      <h2 class="page-main-heading">Where "No-Reassembly" Breaks Down—and How Hybrid Sovereignty Wins</h2>
+      <p class="page-subheading">Why cryptographic storage splitting does not eliminate the need for a Sovereign Compute &amp; Control Plane, and how leading 2027–2030 architectures compose both layers.</p>
+    </div>
+
+    <div class="section-label">Five Structural Limits Where Storage Dispersal Alone Falls Short</div>
+    <div class="grid-5">
+      <div class="limit-card">
+        <div class="limit-tag">Limit 01 · Critical</div>
+        <div class="limit-title">The Reassembly Chokepoint</div>
+        <div class="limit-body">Running SQL, editing docs, indexing RAG, or invoking LLMs requires gathering <em>k</em> shards into plaintext RAM. TEEs still trust silicon vendors; FHE/SMPC remain too slow for general enterprise workloads.</div>
+      </div>
+      <div class="limit-card amber">
+        <div class="limit-tag">Limit 02</div>
+        <div class="limit-title">Metadata Leaks Intent</div>
+        <div class="limit-body">Nodes that cannot read a PDF still observe who fetched which shard, timestamps, object sizes, and collaboration graphs—exposing M&amp;A, legal, or defense activity unless isolated.</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-tag">Limit 03</div>
+        <div class="limit-title">Control-Plane Kill Switch</div>
+        <div class="limit-body">Splitting shards across 5 regions of <em>one</em> vendor stops reading, not an account freeze or license revocation. Continuity requires multi-vendor diversity and sovereign IAM.</div>
+      </div>
+      <div class="limit-card blue">
+        <div class="limit-tag">Limit 04</div>
+        <div class="limit-title">WAN Latency &amp; IOPS</div>
+        <div class="limit-body">Cross-cloud threshold assembly adds network RTT and coordination overhead—ideal for immutable WORM vaults, backups, and AI data lakes, poorly suited to sub-ms OLTP databases.</div>
+      </div>
+      <div class="limit-card teal">
+        <div class="limit-tag">Limit 05</div>
+        <div class="limit-title">Literal Territorial Statutes</div>
+        <div class="limit-body">National defense, intelligence, and specific tax/health statutes may prohibit even mathematically unintelligible ciphertext fragments from leaving national territory.</div>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="visual-card-header">
+        <span class="visual-card-title">Reference Architecture · 2-Tier Cryptographic Sovereignty ("Trustless Sovereign Multi-Cloud")</span>
+        <span class="visual-card-note">Example Threshold: k = 3 of n = 5 across Independent EU Providers</span>
+      </div>
+
+      <!-- Inline Architectural Diagram SVG -->
+      <svg viewBox="0 0 700 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2-Tier Cryptographic Sovereignty Architecture Diagram">
+        <defs>
+          <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10253f"/>
+            <stop offset="100%" stop-color="#18385e"/>
+          </linearGradient>
+          <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0c8b82"/>
+          </marker>
+        </defs>
+
+        <!-- Tier 1 Container -->
+        <rect x="10" y="8" width="680" height="122" rx="6" fill="url(#navyGrad)" stroke="#48c5b2" stroke-width="1.5"/>
+        <text x="24" y="27" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="800" fill="#64d4c4" letter-spacing="1.4">TIER 1 · SOVEREIGN COMPUTE, CONTROL &amp; REASSEMBLY BOUNDARY (NL / EU SOVEREIGN ZONE)</text>
+        <text x="676" y="27" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600" fill="#c4d1df">ONLY Zone Where Plaintext Exists in RAM</text>
+
+        <!-- Tier 1 Inner Boxes -->
+        <rect x="24" y="38" width="204" height="78" rx="4" fill="#163451" stroke="#48c5b2" stroke-opacity="0.5"/>
+        <text x="34" y="54" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff">Active Compute &amp; Sovereign AI</text>
+        <text x="34" y="68" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#d3e1ee">&#8226; Type-1 Hyper-V JIT Sandboxes (OP-ITG-017)</text>
+        <text x="34" y="80" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#d3e1ee">&#8226; Hardware TEEs / Attested Client RAM</text>
+        <text x="34" y="92" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#d3e1ee">&#8226; Domestic Sync HA (&lt;4 ms RTT, Above-NAP)</text>
+        <text x="34" y="106" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#64d4c4">Native ERP, SQL, RAG &amp; LLM Speed</text>
+
+        <rect x="244" y="38" width="212" height="78" rx="4" fill="#163451" stroke="#48c5b2" stroke-opacity="0.5"/>
+        <text x="254" y="54" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff">Control, Identity &amp; Key Custody</text>
+        <text x="254" y="68" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#d3e1ee">&#8226; Sovereign IdP / IAM &amp; Policy Gate</text>
+        <text x="254" y="80" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#d3e1ee">&#8226; Isolated Metadata &amp; Audit Index</text>
+        <text x="254" y="92" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#d3e1ee">&#8226; Customer HSM / Shamir MPC Key Quorum</text>
+        <text x="254" y="106" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#64d4c4">Prevents Metadata &amp; IAM Kill Switch</text>
+
+        <rect x="472" y="38" width="204" height="78" rx="4" fill="#0d4a54" stroke="#64d4c4" stroke-width="1.2"/>
+        <text x="482" y="54" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff">AONT-RS Dispersal Gateway</text>
+        <text x="482" y="68" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#e2f7f4">&#8226; Randomized All-or-Nothing Transform</text>
+        <text x="482" y="80" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#e2f7f4">&#8226; Reed-Solomon Coding (k = 3, n = 5)</text>
+        <text x="482" y="92" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#e2f7f4">&#8226; Storage Expansion Only ~1.67&times;</text>
+        <text x="482" y="106" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700" fill="#cff4ee">Zero Plaintext Leaves Tier 1 Boundary</text>
+
+        <!-- Mid Transition Label -->
+        <rect x="195" y="140" width="310" height="20" rx="10" fill="#eef8f6" stroke="#0c8b82" stroke-width="1"/>
+        <text x="350" y="153" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#075d68">EU Data Act Zero-Egress-Fee Multi-Cloud Dispersion (Effective 12 Jan 2027)</text>
+
+        <!-- Distribution Arrows -->
+        <line x1="350" y1="130" x2="350" y2="140" stroke="#0c8b82" stroke-width="1.5"/>
+        <line x1="74"  y1="168" x2="626" y2="168" stroke="#0c8b82" stroke-width="1.4"/>
+        <line x1="350" y1="160" x2="350" y2="168" stroke="#0c8b82" stroke-width="1.4"/>
+        <line x1="74"  y1="168" x2="74"  y2="184" stroke="#0c8b82" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+        <line x1="212" y1="168" x2="212" y2="184" stroke="#0c8b82" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+        <line x1="350" y1="168" x2="350" y2="184" stroke="#0c8b82" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+        <line x1="488" y1="168" x2="488" y2="184" stroke="#0c8b82" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+        <line x1="626" y1="168" x2="626" y2="184" stroke="#0c8b82" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+
+        <!-- Tier 2 Outer Frame -->
+        <rect x="10" y="180" width="680" height="128" rx="6" fill="#ffffff" stroke="#dae3e9" stroke-width="1.2"/>
+        <text x="22" y="299" font-family="Inter, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#40536b">TIER 2 GUARANTEE: Any 3 surviving shards rebuild 100% of binaries/docs. Any 1–2 breached, flooded, or subpoenaed providers yield 0 usable bits.</text>
+
+        <!-- 5 Shard Cards -->
+        <g font-family="Inter, Arial, sans-serif">
+          <rect x="18" y="188" width="122" height="94" rx="4" fill="#f3f8fc" stroke="#0052cc" stroke-width="1.2"/>
+          <text x="26" y="203" font-size="7.5" font-weight="900" fill="#0052cc">SHARD 1 · NL WEST</text>
+          <text x="26" y="216" font-size="8" font-weight="800" fill="#10253f">On-Prem / NL Cloud</text>
+          <text x="26" y="229" font-size="7" fill="#40536b">Amsterdam / Randstad</text>
+          <text x="26" y="241" font-size="7" fill="#40536b">0 km · Local Primary</text>
+          <text x="26" y="255" font-size="6.7" font-weight="700" fill="#991b1b">Below NAP (-4 m)</text>
+          <text x="26" y="271" font-size="6.8" font-weight="700" fill="#075d68">Opaque Entropy Shard</text>
+
+          <rect x="152" y="188" width="122" height="94" rx="4" fill="#eef8f6" stroke="#0c8b82" stroke-width="1.2"/>
+          <text x="160" y="203" font-size="7.5" font-weight="900" fill="#075d68">SHARD 2 · NL HIGH</text>
+          <text x="160" y="216" font-size="8" font-weight="800" fill="#10253f">Independent NL Vault</text>
+          <text x="160" y="229" font-size="7" fill="#40536b">Heerlen / Enschede</text>
+          <text x="160" y="241" font-size="7" fill="#40536b">137–182 km · &lt;4 ms</text>
+          <text x="160" y="255" font-size="6.7" font-weight="700" fill="#065f46">Above NAP High Ground</text>
+          <text x="160" y="271" font-size="6.8" font-weight="700" fill="#075d68">Opaque Entropy Shard</text>
+
+          <rect x="286" y="188" width="126" height="94" rx="4" fill="#f8fafc" stroke="#10253f" stroke-width="1.2"/>
+          <text x="294" y="203" font-size="7.5" font-weight="900" fill="#10253f">SHARD 3 · GERMANY</text>
+          <text x="294" y="216" font-size="8" font-weight="800" fill="#10253f">EU-Native Provider A</text>
+          <text x="294" y="229" font-size="7" fill="#40536b">Frankfurt / Brandenburg</text>
+          <text x="294" y="241" font-size="7" fill="#40536b">~364–550 km · Ind. Grid</text>
+          <text x="294" y="255" font-size="6.7" font-weight="700" fill="#065f46">Clears BSI &ge;200 km</text>
+          <text x="294" y="271" font-size="6.8" font-weight="700" fill="#075d68">Opaque Entropy Shard</text>
+
+          <rect x="424" y="188" width="122" height="94" rx="4" fill="#f8fafc" stroke="#10253f" stroke-width="1.2"/>
+          <text x="432" y="203" font-size="7.5" font-weight="900" fill="#10253f">SHARD 4 · FRANCE</text>
+          <text x="432" y="216" font-size="8" font-weight="800" fill="#10253f">EU-Native Provider B</text>
+          <text x="432" y="229" font-size="7" fill="#40536b">Paris / Lyon Region</text>
+          <text x="432" y="241" font-size="7" fill="#40536b">~430+ km · Ind. Court</text>
+          <text x="432" y="255" font-size="6.7" font-weight="700" fill="#065f46">Clears BSI &ge;200 km</text>
+          <text x="432" y="271" font-size="6.8" font-weight="700" fill="#075d68">Opaque Entropy Shard</text>
+
+          <rect x="558" y="188" width="124" height="94" rx="4" fill="#eef8f6" stroke="#075d68" stroke-width="1.2"/>
+          <text x="566" y="203" font-size="7.5" font-weight="900" fill="#075d68">SHARD 5 · NORDICS</text>
+          <text x="566" y="216" font-size="8" font-weight="800" fill="#10253f">Sovereign / Partitioned</text>
+          <text x="566" y="229" font-size="7" fill="#40536b">Stockholm / Helsinki</text>
+          <text x="566" y="241" font-size="7" fill="#40536b">~1,125+ km · Hydro Grid</text>
+          <text x="566" y="255" font-size="6.7" font-weight="700" fill="#065f46">Clears Azure &ge;483 km</text>
+          <text x="566" y="271" font-size="6.8" font-weight="700" fill="#075d68">Opaque Entropy Shard</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="section-label">Practical Decision Rule for CIOs &amp; Enterprise Architects</div>
+    <div class="grid-2">
+      <div class="limit-card teal">
+        <div class="limit-tag">Workload Split · Active Compute vs. Crown-Jewel Vaults</div>
+        <div class="limit-title">Put Compute in Tier 1; Disperse High-Value State to Tier 2</div>
+        <div class="limit-body">Keep OLTP databases, collaboration apps, IAM, and LLM inference inside a sovereign Tier 1 enclave. Disperse WORM statutory archives (OP-ITG-010), litigation holds, backups, intellectual property, and AI training corpora via <em>k</em>-of-<em>n</em> AONT-RS across independent EU providers.</div>
+      </div>
+      <div class="limit-card blue">
+        <div class="limit-tag">Economic &amp; Compliance Multiplier · Jan 2027</div>
+        <div class="limit-title">Zero-Egress-Fee Portability Unlocks Multi-Vendor Resilience</div>
+        <div class="limit-body">Historically, hyperscaler egress pricing penalized multi-provider dispersal. Under the EU Data Act (switching charges abolished 12 Jan 2027) and DORA Art. 28+ exit mandates, multi-provider cryptographic sovereignty becomes both economically viable and regulator-ready.</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="implication-card">
+      <div class="implication-header">Architectural Principle · Decouple Trust from Infrastructure</div>
+      <div class="implication-content">Sovereignty is not achieved by trusting a single domestic cloud vendor indefinitely; it is achieved when no single vendor, jurisdiction, insider, or regional disaster sits on the critical path to either data reconstruction or business survival.</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>CBa Consult · Sovereign Cloud &amp; Geo-Redundancy Thought Leadership</span>
+      <span>Page 3 of 5</span>
+    </footer>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PAGE 4: PART II — THE NETHERLANDS GEOGRAPHIC PARADOX
+     ===================================================================== -->
+<section class="sheet sheet-inner">
+  <div>
+    <header class="page-header">
+      <span class="page-meta-tag">Part II · The Small-Nation Geographic Paradox</span>
+      <span class="page-badge-pill">Netherlands Case Study · Minimum KM Standards</span>
+    </header>
+
+    <div class="page-title-block">
+      <div class="pillar-tag">03 · Geography vs. Catastrophe Physics</div>
+      <h2 class="page-main-heading">The Netherlands Footprint vs. Minimum KM Geo-Redundancy</h2>
+      <p class="page-subheading">At ~300 km North–South and ~200 km East–West—with ~26% below sea level (NAP)—the Netherlands is physically smaller than major catastrophe geo-redundancy standards.</p>
+    </div>
+
+    <div class="visual-card">
+      <div class="visual-card-header">
+        <span class="visual-card-title">Spatial Reality · Amsterdam Catastrophe Separation Rings vs. Dutch &amp; EU Data Center Hubs</span>
+        <span class="visual-card-note">Straight-line great-circle distances (km) · Not road mileage</span>
+      </div>
+
+      <!-- Inline SVG Concentric Distance Rings Diagram -->
+      <svg viewBox="0 0 700 226" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Netherlands distance rings compared to 100 km, 160 km, 200 km, and 483 km geo-redundancy thresholds">
+        <!-- Background -->
+        <rect x="0" y="0" width="700" height="226" rx="4" fill="#ffffff"/>
+
+        <!-- Left Side: Concentric Rings centered at (185, 114), scale: 1 px = 2.6 km (483km = 186px clipped cleanly) -->
+        <clipPath id="mapClip">
+          <rect x="6" y="6" width="368" height="214" rx="4"/>
+        </clipPath>
+        <g clip-path="url(#mapClip)">
+          <rect x="6" y="6" width="368" height="214" fill="#f2f7fa"/>
+
+          <!-- 483 km Azure Paired Region Ring (r=180) -->
+          <circle cx="176" cy="112" r="176" fill="none" stroke="#991b1b" stroke-width="1.3" stroke-dasharray="6,4"/>
+          <!-- 200 km BSI Ring (r=86) -->
+          <circle cx="176" cy="112" r="88" fill="#fef3c7" fill-opacity="0.28" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- 160 km GCP Ring (r=70) -->
+          <circle cx="176" cy="112" r="70" fill="none" stroke="#0052cc" stroke-width="1.1" stroke-dasharray="2,2"/>
+          <!-- 100 km AZ Ring (r=44) -->
+          <circle cx="176" cy="112" r="44" fill="#fee2e2" fill-opacity="0.40" stroke="#dc2626" stroke-width="1.2"/>
+
+          <!-- Stylized Netherlands Footprint Polygon (~300km N-S = 132px tall, ~200km E-W = 88px wide) -->
+          <path d="M 184 52 L 226 48 L 236 92 L 232 132 L 208 164 L 206 188 L 194 188 L 186 164 L 154 150 L 144 128 L 160 88 Z"
+                fill="#0c8b82" fill-opacity="0.16" stroke="#075d68" stroke-width="1.6"/>
+
+          <!-- Below-NAP Western Polder Shading -->
+          <path d="M 160 88 L 184 52 L 196 105 L 182 144 L 154 150 L 144 128 Z"
+                fill="#0052cc" fill-opacity="0.16"/>
+
+          <!-- Center Node: Amsterdam -->
+          <circle cx="176" cy="112" r="4.5" fill="#10253f" stroke="#ffffff" stroke-width="1.2"/>
+          <text x="169" y="106" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#10253f">Amsterdam</text>
+          <text x="169" y="115" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#991b1b">(-4 m NAP)</text>
+
+          <!-- Middenmeer (49 km N) -->
+          <circle cx="178" cy="90" r="3" fill="#991b1b"/>
+          <text x="184" y="90" font-family="Inter, Arial, sans-serif" font-size="6.5" font-weight="700" fill="#991b1b">Middenmeer (49 km)</text>
+
+          <!-- Eemshaven (176 km NE) -->
+          <circle cx="222" cy="54" r="3.2" fill="#075d68"/>
+          <text x="228" y="54" font-family="Inter, Arial, sans-serif" font-size="6.7" font-weight="700" fill="#075d68">Eemshaven (176 km)</text>
+
+          <!-- Enschede (137 km E) -->
+          <circle cx="232" cy="116" r="3.2" fill="#065f46"/>
+          <text x="238" y="118" font-family="Inter, Arial, sans-serif" font-size="6.7" font-weight="700" fill="#065f46">Enschede (137 km · +NAP)</text>
+
+          <!-- Eindhoven (111 km S) -->
+          <circle cx="192" cy="154" r="3.2" fill="#065f46"/>
+          <text x="185" y="159" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="6.7" font-weight="700" fill="#065f46">Eindhoven (111 km)</text>
+
+          <!-- Heerlen/Maastricht (182 km SSE) -->
+          <circle cx="204" cy="184" r="3.5" fill="#065f46" stroke="#ffffff" stroke-width="0.8"/>
+          <text x="210" y="187" font-family="Inter, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#065f46">Heerlen / Maastricht (177–182 km · +NAP)</text>
+
+          <!-- Cross-border EU markers -->
+          <circle cx="316" cy="176" r="3.8" fill="#10253f"/>
+          <text x="310" y="170" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#10253f">Frankfurt (364 km)</text>
+
+          <circle cx="88" cy="206" r="3.8" fill="#10253f"/>
+          <text x="95" y="209" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#10253f">Paris (430 km)</text>
+
+          <!-- Ring Labels -->
+          <text x="176" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#b91c1c">100 km AZ</text>
+          <text x="108" y="60" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="6.5" font-weight="800" fill="#b45309">200 km BSI Target</text>
+          <text x="58"  y="26" font-family="Inter, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#991b1b">483 km Azure Paired Region (Outside NL)</text>
+          <text x="16"  y="211" font-family="Inter, Arial, sans-serif" font-size="6.5" font-weight="700" fill="#0052cc">&#9632; Shaded West = Below NAP Flood Zone</text>
+        </g>
+
+        <!-- Right Side: Key Takeaways Panel -->
+        <rect x="386" y="6" width="308" height="214" rx="4" fill="#f8fafc" stroke="#dae3e9"/>
+        <text x="398" y="24" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="800" fill="#10253f" letter-spacing="0.8">WHY "NL-ONLY" FAILS TRUE CATASTROPHE DR</text>
+
+        <rect x="398" y="33" width="284" height="40" rx="3" fill="#fff5f5" stroke="#fecaca"/>
+        <text x="406" y="46" font-family="Inter, Arial, sans-serif" font-size="7.3" font-weight="800" fill="#991b1b">1. Zero Amsterdam Pairs Clear BSI 200 km</text>
+        <text x="406" y="57" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#374151">Every Dutch city sits &lt;185 km straight-line from Amsterdam.</text>
+        <text x="406" y="67" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#374151">Only tip-to-tip NL pairs (Eemshaven&#8596;Heerlen, 290 km) clear 200 km.</text>
+
+        <rect x="398" y="80" width="284" height="40" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="406" y="93" font-family="Inter, Arial, sans-serif" font-size="7.3" font-weight="800" fill="#1d4ed8">2. Below-NAP Flood &amp; TenneT Grid Correlation</text>
+        <text x="406" y="104" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#374151">Amsterdam, Schiphol &amp; Middenmeer all sit below sea level.</text>
+        <text x="406" y="114" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#374151">Domestic sites still share one national HV grid (TenneT) &amp; storm belt.</text>
+
+        <rect x="398" y="127" width="284" height="40" rx="3" fill="#eef8f6" stroke="#bce8df"/>
+        <text x="406" y="140" font-family="Inter, Arial, sans-serif" font-size="7.3" font-weight="800" fill="#075d68">3. The Real Dutch Strength: Synchronous HA (&lt;4 ms)</text>
+        <text x="406" y="151" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#374151">Fiber RTT (~10 &#956;s/km) gives 1.5–4 ms between West &amp; Above-NAP</text>
+        <text x="406" y="161" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#374151">East/South (Enschede, Eindhoven, Heerlen) for RPO = 0 active-active.</text>
+
+        <rect x="398" y="174" width="284" height="38" rx="3" fill="#10253f"/>
+        <text x="406" y="187" font-family="Inter, Arial, sans-serif" font-size="7.3" font-weight="800" fill="#64d4c4">4. Resolution: EU-Sovereign k-of-n Dispersal</text>
+        <text x="406" y="198" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#d8e4f0">Pair NL West + NL High Ground with DE / FR / Nordic shards (364–1,125 km).</text>
+        <text x="406" y="207" font-family="Inter, Arial, sans-serif" font-size="6.8" fill="#d8e4f0">Cross-border nodes hold 0 readable bits—solving DORA, BIO &amp; Schrems II.</text>
+      </svg>
+    </div>
+
+    <div class="section-label">Geo-Redundancy Standards &amp; Straight-Line Hub Feasibility Matrix</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Benchmark / Node Pair</th>
+          <th style="width: 17%;">Straight-Line KM</th>
+          <th style="width: 23%;">Hydrology / Grid Profile</th>
+          <th style="width: 14%;">BSI &ge;200 km</th>
+          <th style="width: 22%;">Architectural Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Amsterdam &harr; Schiphol / Middenmeer</strong></td>
+          <td><strong>14 – 49 km</strong></td>
+          <td>Both below NAP (-4 to -5 m)</td>
+          <td><span class="pill-fail">No</span></td>
+          <td>Intra-region AZ HA only (&lt;100 km)</td>
+        </tr>
+        <tr>
+          <td><strong>Amsterdam &harr; Eindhoven / Enschede</strong></td>
+          <td><strong>111 – 137 km</strong></td>
+          <td>Below NAP &rarr; Above NAP</td>
+          <td><span class="pill-warn">Floor Only</span></td>
+          <td>Domestic Sync HA (&lt;3.5 ms RTT; RPO = 0)</td>
+        </tr>
+        <tr>
+          <td><strong>Amsterdam &harr; Eemshaven / Heerlen</strong></td>
+          <td><strong>176 – 182 km</strong></td>
+          <td>Coastal dike / High ground (+NAP)</td>
+          <td><span class="pill-warn">Near Miss</span></td>
+          <td>Clears GCP 160 km; best AMS domestic pair</td>
+        </tr>
+        <tr>
+          <td><strong>Middenmeer / Eemshaven &harr; Heerlen</strong></td>
+          <td><strong>226 – 290 km</strong></td>
+          <td>North polder/coast &rarr; Limburg hills</td>
+          <td><span class="pill-pass">Yes</span></td>
+          <td>Max NL-only span; still single TenneT TSO</td>
+        </tr>
+        <tr>
+          <td><strong>Amsterdam &harr; Frankfurt / Paris</strong></td>
+          <td><strong>364 – 430 km</strong></td>
+          <td>Cross-border EU · Ind. TSO &amp; Grid</td>
+          <td><span class="pill-pass">Yes</span></td>
+          <td>True continental EU DR (disperse via k-of-n)</td>
+        </tr>
+        <tr>
+          <td><strong>Amsterdam &harr; Dublin / Stockholm</strong></td>
+          <td><strong>758 – 1,125 km</strong></td>
+          <td>Cross-border EU · Azure Paired / Nordic</td>
+          <td><span class="pill-pass">Clears 483 km</span></td>
+          <td>Full catastrophe &amp; geopolitical dispersion</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <div class="implication-card">
+      <div class="implication-header">Small-Nation Policy Takeaway · DORA, DNB &amp; BIO Compliance</div>
+      <div class="implication-content">For compact nations (NL, BE, LU, DK, CH), demanding literal single-country sovereignty mathematically forces organizations to forfeit &ge;300–500 km catastrophe separation. Only EU-wide cryptographic dispersal delivers both zero foreign readability and true continental survival.</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>CBa Consult · Sovereign Cloud &amp; Geo-Redundancy Thought Leadership</span>
+      <span>Page 4 of 5</span>
+    </footer>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PAGE 5: DARK COSMIC BOOKEND — BOARD DIAGNOSTIC & ADVISORY BRIDGE
+     ===================================================================== -->
+<section class="sheet sheet-dark">
+  <div class="orbital-rings" aria-hidden="true">
+    <div class="orbital-ring ring-1"></div>
+    <div class="orbital-ring ring-2"></div>
+    <div class="orbital-ring ring-3"></div>
+  </div>
+
+  <header class="cover-header">
+    <div class="brand-badge">CBa <span>Consult</span></div>
+    <div class="cover-eyebrow">Boardroom &amp; CISO Action Framework<br>Conflict-Free Sovereign Architecture</div>
+  </header>
+
+  <div class="diag-block">
+    <div class="cover-kicker">04 · Executive Self-Check</div>
+    <h2 class="diag-heading">Five Questions Every European Board &amp; CISO Should Ask in 2027</h2>
+    <p class="diag-lead">Before signing a multi-year "Sovereign Cloud" contract—or assuming domestic dual-site hosting satisfies DORA, NIS2, or BIO—test your current topology against five unforgiving architectural questions:</p>
+
+    <div class="diag-list">
+      <div class="diag-item">
+        <div class="diag-q-num">Q1</div>
+        <div>
+          <div class="diag-q-title">Can a single cloud vendor, KMS/HSM admin, or extraterritorial subpoena reconstruct our crown-jewel artifacts?</div>
+          <div class="diag-q-sub">If keys and ciphertext live under the same corporate parent or global IAM plane, "EU Data Residency" is contractual paper—not mathematical reconstruction resistance.</div>
+        </div>
+      </div>
+      <div class="diag-item">
+        <div class="diag-q-num">Q2</div>
+        <div>
+          <div class="diag-q-title">Where does our Reassembly Chokepoint sit for active compute, databases, and enterprise AI/LLM inference?</div>
+          <div class="diag-q-sub">Dispersed storage protects archives at rest, but active workloads decrypt into RAM. Verify whether your execution boundary uses sovereign Type-1 isolation or attested enclaves.</div>
+        </div>
+      </div>
+      <div class="diag-item">
+        <div class="diag-q-num">Q3</div>
+        <div>
+          <div class="diag-q-title">What is the actual straight-line distance—and NAP flood-zone separation—between our primary and DR sites?</div>
+          <div class="diag-q-sub">Amsterdam-to-Haarlemmermeer (14 km) or Amsterdam-to-Middenmeer (49 km) are below-NAP metro AZ pairs—not &ge;200 km catastrophe geo-redundancy.</div>
+        </div>
+      </div>
+      <div class="diag-item">
+        <div class="diag-q-num">Q4</div>
+        <div>
+          <div class="diag-q-title">Could a single vendor account suspension, export control, or SaaS license freeze halt our core operations?</div>
+          <div class="diag-q-sub">Test availability sovereignty independently of privacy: verify whether sovereign IAM and EU Data Act zero-egress exit paths work across independent providers.</div>
+        </div>
+      </div>
+      <div class="diag-item">
+        <div class="diag-q-num">Q5</div>
+        <div>
+          <div class="diag-q-title">Are our 7–15 year statutory tax, pension, and arbitration archives decoupled from active SaaS licenses?</div>
+          <div class="diag-q-sub">Move static statutory records into immutable, vendor-agnostic WORM vaults protected via <em>k</em>-of-<em>n</em> dispersal across independent EU jurisdictions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bridge-grid">
+    <div class="bridge-card">
+      <div class="bridge-id">OP-ITG-015 · Flagship Sovereignty Assessment</div>
+      <div class="bridge-title">Cryptographic Sovereignty &amp; Trust Topology</div>
+      <div class="bridge-desc">6–10 wk conflict-free 8-domain Bayesian Trust Topology scoring (Jurisdiction, Ownership, Infra, Identity, Crypto, Ops, Network, Financial) &amp; k-of-n blueprint.</div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-id">OP-ITG-017 · Sovereign Execution Boundary</div>
+      <div class="bridge-title">MXC Hyper-V &lt;500 ms JIT Sovereign Sandboxes</div>
+      <div class="bridge-desc">Hardware-isolated Type-1 Hyper-V runtime with sterile .avhdx resets and 0.0% idle CPU for sovereign AI agents and sensitive in-memory reassembly.</div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-id">OP-RSK-006 · Regulatory Exit &amp; Concentration</div>
+      <div class="bridge-title">DORA / NIS2 ICT Risk &amp; Cloud Exit Governance</div>
+      <div class="bridge-desc">Inspection-ready Register of Information (RoI), 4th-party hyperscaler concentration mapping, and enforceable EU Data Act switching blueprints.</div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-id">OP-ITG-010 &amp; OP-ITG-018 · Archive &amp; Retainer</div>
+      <div class="bridge-title">WORM Vaults &amp; Managed Intelligence (MIP)</div>
+      <div class="bridge-desc">7–15 yr decoupled WORM retention architectures paired with continuous, conflict-free Managed Intelligence governance across all five strategic assets.</div>
+    </div>
+  </div>
+
+  <div class="boundary-banner">
+    <div class="boundary-title">Explicit Threat-Model &amp; Conflict-Free Advisory Disclosure</div>
+    <div class="boundary-text">
+      Cryptographic dispersal and sovereign topology architectures protect against cloud-admin compromise, single-provider/HSM compromise, extraterritorial subpoenas, and regional catastrophes. They do <strong>not</strong> protect against compromised user endpoints, stolen authorized credentials, malicious authorized insiders, or collusion meeting/exceeding threshold <em>k</em>. CBa Consult provides independent pre-assurance and architectural governance—not statutory legal opinions, production crypto-library engineering, or external audit sign-off.
+    </div>
+  </div>
+
+  <footer class="cover-footer">
+    <span>CBa Consult · Menno Drescher, Director</span>
+    <span>Full Research Paper: docs/research/Thought-Leadership-Sovereign-Cloud-Cryptographic-Dispersal-and-Geo-Redundancy-2027.md</span>
+    <span>Page 5 of 5</span>
+  </footer>
+</section>
+
+</body>
+</html>

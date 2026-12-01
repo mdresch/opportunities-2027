@@ -45,6 +45,7 @@ Backed by CBa Consult's **Risk Management** signature toolkit, `OP-ITG-015` deli
 | [inventory-of-ideas.md](../../inventory-of-ideas.md) | Active SSOT | Documents 8-domain model, Shamir/MPC stack, and €4,000–€15,000+ capital band | Codify 8-domain scoring rubric and evidence checklist |
 | [Ideation-Spark.md](./Ideation-Spark.md) | Active Sibling | Defines explicit threat model and cross-links to `OP-ITG-010` and `OP-ITG-014` | Translate threat boundaries into formal client engagement letter language |
 | [Source-Documents.md](./Source-Documents.md) | Active (0 ADPA `.docx`) | Confirms greenfield Sovereign Information IP with no legacy `.docx` dependency | Author standalone Trust Topology Assessment template pack |
+| [Thought Leadership Monograph (`OP-ITG-030`)](../../docs/research/Thought-Leadership-Sovereign-Cloud-Cryptographic-Dispersal-and-Geo-Redundancy-2027.md) & [5-Page Executive Brief](../../docs/reports/Thought_Leadership_Sovereign_Cloud_and_Geo_Redundancy_2027.html) | Published (1 Dec 2026) | Establishes executive authority on Sovereign Cloud vs. `AONT-RS`/Shamir dispersal, 5 limits (Reassembly Chokepoint), and the Netherlands ~300 km vs. ≥200–483 km geo-redundancy paradox | Use as CISO/CIO pre-read & Stage 2 validation door-opener for Q3–Q4 2027 pilots |
 
 ## 5. Explicit Negative Scope Boundaries & Stage 1b Gate
 

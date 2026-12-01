@@ -1,6 +1,6 @@
 # Opportunities — Per-Opportunity Workspaces
 
-One folder per opportunity across the full 2027 portfolio — **Tier A Core Active Flagships** (5), **Tier B Growth & Deferred Flagships** (15), **Tier C Supporting** (46), **Tier D Thought Leadership** (3), **Remaining Active Backlog** (67), and **Parked** (5) (see [inventory-of-ideas.md](../inventory-of-ideas.md#portfolio-priority-classification-tier-ad) and [Tier_A_Executive_Summary_2027.md](../Tier_A_Executive_Summary_2027.md)), each holding that opportunity's own project docs: its `Ideation-Spark.md` (the opening brief, built on the [7 Pivotal Questions](../ideation-template.md#6b-standard-opportunity-brief-7-pivotal-questions) framework) plus any ideation documents, client-facing one-pagers, research notes, or pilot artifacts produced as the opportunity moves from `Spark` → `Idea` → `Pilot`.
+One folder per opportunity across the full 2027 portfolio — **Tier A Core Active Flagships** (5), **Tier B Growth & Deferred Flagships** (15), **Tier C Supporting** (46), **Tier D Thought Leadership** (4), **Remaining Active Backlog** (67), and **Parked** (5) (see [inventory-of-ideas.md](../inventory-of-ideas.md#portfolio-priority-classification-tier-ad) and [Tier_A_Executive_Summary_2027.md](../Tier_A_Executive_Summary_2027.md)), each holding that opportunity's own project docs: its `Ideation-Spark.md` (the opening brief, built on the [7 Pivotal Questions](../ideation-template.md#6b-standard-opportunity-brief-7-pivotal-questions) framework) plus any ideation documents, client-facing one-pagers, research notes, or pilot artifacts produced as the opportunity moves from `Spark` → `Idea` → `Pilot`.
 
 The authoritative status, effort, and capital figures for every idea — including all 141 — still live in [inventory-of-ideas.md](../inventory-of-ideas.md); these folders are the working space *around* that row, not a replacement for it.
 
@@ -100,12 +100,13 @@ Portfolio-wide assignment index: [Source-Document-Assignment-Register.md](../doc
 | [OP-X-009_Community_Librarian](OP-X-009_Community_Librarian/Ideation-Spark.md) | `OP-X-009` | Cross-Pillar 2026 Ecosystem Categories (Validation, Mentorship, Partners, Customers) | Community Librarian |
 | [OP-X-010_Subscription_Membership_Services](OP-X-010_Subscription_Membership_Services/Ideation-Spark.md) | `OP-X-010` | Cross-Pillar 2026 Ecosystem Categories (Validation, Mentorship, Partners, Customers) | Subscription & Membership Services |
 
-## Tier D — Thought Leadership (3)
+## Tier D — Thought Leadership (4)
 
 | Folder | ID | Strategic Asset | Thought-Leadership Offering |
 | --- | --- | --- | --- |
 | [OP-FIN-011_Intelligence_Capital_Measurement](OP-FIN-011_Intelligence_Capital_Measurement/Ideation-Spark.md) | `OP-FIN-011` | 1. Financial Truth | Intelligence Capital Measurement Framework *(SIDPA)* |
 | [OP-RSK-005_Evidence_Assurance_Decision_Traceability](OP-RSK-005_Evidence_Assurance_Decision_Traceability/Ideation-Spark.md) | `OP-RSK-005` | 4. Evidence & Governance | Evidence Assurance & Decision Traceability Assessment *(ECS)* |
+| [OP-ITG-030_Sovereign_Cloud_Geo_Redundancy_Thought_Leadership](OP-ITG-030_Sovereign_Cloud_Geo_Redundancy_Thought_Leadership/Ideation-Spark.md) | `OP-ITG-030` | 5. Sovereign Information | Sovereign Cloud, Cryptographic Dispersal & Small-Nation Geo-Redundancy Thought Leadership *(Published)* |
 | [OP-ITG-009_Global_Data_Centers_in_Space](OP-ITG-009_Global_Data_Centers_in_Space/Ideation-Spark.md) | `OP-ITG-009` | 5. Sovereign Information | Global Data Centers in Space *(Parked Foresight)* |
 
 ## Remaining Active Opportunities — Core & Specialty Backlog (67)

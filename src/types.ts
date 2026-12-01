@@ -103,7 +103,8 @@ export type ClientReportCategory =
   | 'Executive Reports'
   | 'Flagship One-Pagers'
   | 'Executive Briefs'
-  | 'Market Development';
+  | 'Market Development'
+  | 'Thought Leadership';
 
 export interface ClientReportEntry {
   slug: string;
