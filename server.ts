@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
@@ -220,12 +220,12 @@ const HTML_REPORTS: HtmlReportEntry[] = [
     audience: 'client',
   },
   {
-    slug: 'lelystad-empty-bunker-cloud-legacy',
-    title: 'Thought Leadership One-Pager — The Empty Bunker in Lelystad & Cloud Cleanup Reality',
+    slug: 'hr-practice-brief-2027',
+    title: 'HR Practice Brief — Building the AI-Ready Workforce (2027)',
     subtitle:
-      'LinkedIn companion 1-pager: 44-year custody chain (CUC/Getronics/PinkRoccade/KPN/Gov), 10-year decay at Botter 15 & 4 mandatory decommissioning rules',
-    sourcePath: 'docs/reports/One_Pager_Lelystad_Empty_Data_Center_Bunker_Cloud_Legacy_2027.html',
-    url: '/reports/lelystad-empty-bunker-cloud-legacy',
+      '16 HR services for CHROs, CPOs, and People Leaders: Human+Agent Operating Model, Pay-Gap Diagnostic, Workflow Redesign Sprint, Skills Intelligence & more — $0 working capital',
+    sourcePath: 'docs/reports/Client-Brief-HR-Practice-2027.html',
+    url: '/reports/hr-practice-brief-2027',
     audience: 'client',
   },
   {
@@ -622,23 +622,23 @@ const CLIENT_REPORTS: ClientReportEntry[] = [
     ],
   },
   {
-    slug: 'lelystad-empty-bunker-cloud-legacy',
-    title: 'The Empty Bunker in Lelystad: What Gets Left Behind After Yesterday’s "Sovereign" Data Center',
+    slug: 'hr-practice-brief-2027',
+    title: 'HR Practice Brief — Building the AI-Ready Workforce (2027)',
     subtitle:
-      'LinkedIn executive one-pager examining the 44-year custody chain across Government (ex-RCC), PinkRoccade, Getronics & KPN at Botter 15, a decade of urban blight, and 4 mandatory Day-1 decommissioning rules.',
-    editionLabel: 'Thought Leadership One-Pager · 1 Dec 2026',
+      '16 HR services for CHROs, CPOs, and People Leaders: Human+Agent Operating Model, Pay-Gap Diagnostic (EU Pay Transparency Jul 2027), Workflow Redesign Sprint, Skills Intelligence and more — $0 working capital.',
+    editionLabel: 'HR Practice Brief · Dec 2026',
     pagesLabel: '1 A4 Page',
-    url: '/api/client-reports/lelystad-empty-bunker-cloud-legacy',
-    category: 'Thought Leadership',
+    url: '/api/client-reports/hr-practice-brief-2027',
+    category: 'HR & Workforce',
     featuredOnHome: true,
-    opportunityId: 'OP-ITG-015',
-    audience: 'CIOs, CISOs, Municipal/Provincial Policymakers & Sovereign Cloud Buyers',
-    duration: 'LinkedIn Executive Brief · Lifecycle Governance',
-    investmentAnchor: 'Anchors OP-ITG-015 & OP-RSK-006',
+    opportunityId: 'OP-HR-009',
+    audience: 'CHROs, CPOs, HR Directors & People Leaders (Medium & Large)',
+    duration: 'Full HR Practice Overview · 16 Services',
+    investmentAnchor: 'From €300 (clinic) to €15,000 (maturity assessment) · $0 working capital',
     keyHighlights: [
-      'Maps the 1982–2026 custody chain: CUC → Getronics → PinkRoccade (ex-RCC) → KPN → 10-year decay',
-      'Exposes the Flevoland double irony: rotting urban concrete bunker vs. 150 MW congested-grid mega-DCs',
-      'Defines 4 Day-1 governance rules: M&A-proof cleanup escrow bonds, design for disassembly & cryptographic sovereignty',
+      'Tier A: Human+Agent Workforce Operating Model, HR Workflow Redesign Sprint & Pay-Gap Diagnostic',
+      'Regulatory: EU Pay Transparency Act deadline 1 Jul 2027 & EU AI Act Annex III HR enforcement 2 Dec 2027',
+      'Full compounding path: HR-002 to HR-014 to HR-009 to HR-013 to MIP Retainer (OP-ITG-018)',
     ],
   },
   {

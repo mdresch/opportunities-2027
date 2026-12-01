@@ -40,7 +40,7 @@ Enterprises shifted from “which LLM?” to **“which context is trustworthy?�
 
 - **Gartner** positions **AI Context Platforms** as a distinct capability layer (connecting data, documents, graphs, and policies for trustworthy agent context) — aligns with inventory validation 🟢🟢🟢.
 - **Microsoft Ignite 2026:** *Work IQ* and the broader **IQ Platform** narrative pushes “organizational knowledge as a product” inside M365/Fabric — buyers already budget under CIO/CDO lines.
-- **Industry surveys (directional):** Multiple 2024–2025 enterprise AI studies report **roughly half** of initiatives blocked on data/context readiness (not model quality). Treat as **directional** until pinned to a named survey in client materials.
+- **Enterprise AI stall rate (confirmed):** **Over 80% of executives delay, limit, or alter AI or GenAI initiatives because of data** — Accenture survey of 2,000 C-suite executives and direct reports across 2,000 large organisations in 15 countries and 9 industries (*AI-Ready Data*, Accenture, 2026 — [accenture.com/en/insights/ai-data/ai-ready-data](https://www.accenture.com/en/insights/ai-data/ai-ready-data)). Supporting: Gartner survey of 1,203 data management leaders (2024, published Feb 2025) found **63%** say their organisations lack the right data management practices for AI. *(Previous wording cited "roughly half" without a named source — superseded 2026-12-01.)*
 
 **Regulatory & audit pressure (EU mid-market):**
 
@@ -132,8 +132,8 @@ Before `G4` Director sign-off, quantify via discovery (see [Hypothesis-Register.
 
 ## 8. Sources & Further Reading
 
-- Microsoft documentation: **Microsoft Purview**, SharePoint advanced management, Copilot data boundaries, **Fabric / IQ Platform** (Ignite 2026 announcements — pin exact URLs per release at GTM time).
-- Gartner: **AI Context Platforms** category and data-readiness for agentic AI (client slides should cite retrieved report IDs).
+- Microsoft documentation: **Microsoft Purview**, SharePoint advanced management, Copilot data boundaries, **Fabric / IQ Platform**. Pinned sources (verified 2026-12-01): Ignite 2026 session [BRK293](https://ignite.microsoft.com/en-US/sessions/BRK293) (Work IQ live demo); [Microsoft Tech Community — Meet the IQs](https://techcommunity.microsoft.com/blog/analyticsonazure/meet-the-iqs-how-microsoft-is-creating-context-aware-ai/4537516) (IQ Platform overview); [Microsoft Blog Oct 2026](https://blogs.microsoft.com/blog/2026/10/27/the-platform-approach-to-becoming-frontier/) (300k MAU on Copilot + Work IQ).
+- Gartner: **AI Context Platforms** named a **Top 10 Strategic Technology Trend for 2027** ([Gartner doc 8475745](https://www.gartner.com/en/documents/8475745)); Market Overview [doc 8262457](https://gcom.pdo.aws.gartner.com/en/documents/8262457); Vendor Navigation [doc 8335617](https://www.gartner.com/en/documents/8335617); Emerging Tech Impact Radar: GenAI (Aug 2026) — 1–3 year mainstream window. Data-readiness stat: Gartner survey of 1,203 data management leaders, 2024/Feb 2025 — 63% lack right data practices for AI.
 - Portfolio: [market-analysis-2027.md](../../market-analysis-2027.md), [Tier_A_Executive_Summary_2027.md](../../Tier_A_Executive_Summary_2027.md) §3.
 - ADPA assigned list: [Source-Documents.md](Source-Documents.md) · register `OP-ITG-014` cluster (10 templates).
 - Partner evaluation *(internal draft — not client-published)*: [Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md](Draft_Internal_CBa_AxMirror_Partnership_and_CoSell_Brief.md) (`axmirror.ai` M365 lifecycle control-plane mapping).
