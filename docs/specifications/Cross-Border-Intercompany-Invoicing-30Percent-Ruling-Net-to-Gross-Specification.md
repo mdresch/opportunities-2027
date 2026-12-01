@@ -518,33 +518,10 @@ To demonstrate how the five pillars insulate the employee under extreme currency
 | Required Monthly Gross-Up (30% Ruling) | €15,684.77 | €14,919.66 | -€765.11 | Absorbed in Payroll Engine |
 | Immediate Dutch Wage Tax (*Loonheffing*) | €5,434.77 | €5,169.66 | -€265.11 | Remitted by Employer |
 | **Employee Net Cash Disbursed** | **£5,000 + €4,000** | **£5,000 + €4,000** | **€0.00 / £0.00** | **Employee Exposure ≡ €0.00** |
-| Employer FX Clearing Ledger Booking | +€765.11 Debit | -€765.11 Credit | €0.00 Net | Corporate Clearing Account (GL 2180) |
+| Employer FX Clearing Ledger (GL 2180 vs. 1.20 VCR) | +€382.55 Debit | -€382.56 Credit | -€765.11 Spread | Corporate Clearing Account (GL 2180) |
 | Intercompany Recharge Invoice (Cost + 6%) | **€16,625.86** | **€15,814.84** | **-€811.02** | **Intercompany Entity Allocation** |
 
 **Conclusion:** Across an 8.7% swing in foreign exchange rates, the employee's personal cash balance and purchasing power remain **completely undisturbed ($\Delta = €0.00$)**, while the corporate group cleanly absorbs and transfers the risk under arm's-length transfer pricing rules.
-
----
-
-## 5. Compliant Intercompany Invoicing Architecture
-
-Under OECD BEPS Action 10 and EU ViDA, intercompany invoicing for cross-border services must be contemporaneous, continuous, and structured.
-
-### 5.1 Intercompany Invoice Base Calculation
-The monthly intercompany invoice issued from Origin Entity (Home) to Host Entity (Host) is calculated dynamically from the reconciled rate engine:
-
-$$\text{IC Invoice Amount} = \Big[ \sum \big( H_{\text{billable}} \times C_{\text{direct}}^{\text{CoS}} \big) + \text{Allocated ET Costs} + \text{Net-Gross Tax Gross-Up} \Big] \times (1 + M_{\text{markup}})$$
-
-Where:
-- $H_{\text{billable}}$ = Actual verified hours delivered to Host Entity projects.
-- $C_{\text{direct}}^{\text{CoS}}$ = Standard hourly labor cost based on the 1,500-hour capacity baseline.
-- $\text{Net-Gross Tax Gross-Up}$ = Exact host/origin tax equalization liabilities incurred.
-- $M_{\text{markup}}$ = Arm's-length markup (**Cost Plus 5% to 10%** under OECD BEPS Action 10 / low value-adding services safe harbour).
-
-### 5.2 EU ViDA & Digital E-Invoicing Compliance
-To avoid audit scrutiny under **EU ViDA (VAT in the Digital Age)**:
-1. **Continuous Monthly Invoicing:** Billed immediately following the 23rd payroll freeze for payment or settlement by the 3rd business day of the subsequent month.
-2. **Structured Digital Format:** Generated in **EN 16931 XML / Peppol UBL format** containing explicit service period tags, tax registration IDs, and ICA schedule references.
-3. **VAT Treatment:** Cross-border intra-EU service invoices apply the **Reverse Charge mechanism (*btw verlegd*)** under Article 196 of the EU VAT Directive (2006/112/EC).
 
 ---
 

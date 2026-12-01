@@ -145,14 +145,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
   }
 
   .cover-category-eyebrow {
-    font-size: 8pt;
-    letter-spacing: 1.8px;
+    font-size: 7.5pt;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--cba-mint-bright);
     font-weight: 700;
+    text-align: right;
   }
 
   .cover-hero {
@@ -297,8 +299,9 @@
     line-height: 1.46;
   }
 
-  .col-analysis ul {
-    margin-left: 14px;
+  .col-analysis ul,
+  .col-analysis ol {
+    margin-left: 15px;
     margin-bottom: 5px;
     font-size: 8.1pt;
     color: var(--cba-text-dark);
@@ -532,7 +535,7 @@
 
     <div class="cover-header">
       <div class="brand-badge">CBa <span>Consult</span></div>
-      <div class="cover-category-eyebrow">Operating Architecture · OP-FIN-010 Operational Transfer Pricing</div>
+      <div class="cover-category-eyebrow">OP-FIN-010 · Operational Transfer Pricing Architecture</div>
     </div>
 
     <div class="cover-hero">
@@ -650,9 +653,11 @@
       <span class="page-meta-tag">Architecture Blueprint · Framework Wheel Visualization</span>
       <div class="page-corner-indicator">
         <svg width="22" height="22" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="18" fill="#eef5f7" />
-          <path d="M 20 20 L 20 2 A 18 18 0 0 1 38 20 Z" fill="#0c8b82" />
-          <circle cx="20" cy="20" r="8" fill="#ffffff" />
+          <path d="M 20 20 L 2 20 A 18 18 0 0 1 20 2 Z" fill="#0c8b82" />
+          <path d="M 20 20 L 20 2 A 18 18 0 0 1 38 20 Z" fill="#009698" />
+          <path d="M 20 20 L 2 20 A 18 18 0 0 0 20 38 Z" fill="#0284c7" />
+          <path d="M 20 20 L 38 20 A 18 18 0 0 1 20 38 Z" fill="#2563eb" />
+          <circle cx="20" cy="20" r="8" fill="#10253f" />
         </svg>
         <span style="font-size: 7pt; font-weight: 700; color: #0c8b82;">RADIAL MODEL</span>
       </div>
@@ -679,52 +684,52 @@
           </filter>
         </defs>
 
-        <!-- Outer Ring: Governing Standards (R=255) -->
-        <circle cx="270" cy="270" r="255" fill="none" stroke="#dae3e9" stroke-width="1.5" stroke-dasharray="4,4" />
-        <circle cx="270" cy="270" r="235" fill="none" stroke="#163451" stroke-width="1" />
+        <!-- Outer Rings: Governing Standards (Clear of Top & Bottom Annotations) -->
+        <circle cx="270" cy="270" r="240" fill="none" stroke="#dae3e9" stroke-width="1.5" stroke-dasharray="4,4" />
+        <circle cx="270" cy="270" r="230" fill="none" stroke="#163451" stroke-width="1" />
 
-        <!-- Outer Boundary Annotations -->
-        <text x="270" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.5" fill="#142a48">OECD MODEL TAX CONVENTION ART. 15 · DUTCH WAGE TAX ACT ART. 31A</text>
-        <text x="270" y="525" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.5" fill="#142a48">IFRS 18 OPERATING PROFIT · OECD PILLAR TWO GloBE SAFE HARBOURS</text>
+        <!-- Outer Boundary Annotations (Strictly outside r=240 dashed ring) -->
+        <text x="270" y="16" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" font-weight="700" letter-spacing="1.4" fill="#142a48">OECD MODEL TAX CONVENTION ART. 15 · DUTCH WAGE TAX ACT ART. 31A</text>
+        <text x="270" y="528" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" font-weight="700" letter-spacing="1.4" fill="#142a48">IFRS 18 OPERATING PROFIT · OECD PILLAR TWO GloBE SAFE HARBOURS</text>
 
-        <!-- Quadrant 1: Statutory Architecture (Top-Left) -->
-        <path d="M 270 270 L 45 270 A 225 225 0 0 1 270 45 Z" fill="#cff4ee" opacity="0.65" stroke="#0c8b82" stroke-width="1.5" />
-        <text x="150" y="122" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#075d68">PILLAR 1: STATUTORY TAX</text>
-        <text x="150" y="138" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">OECD Art. 15 Economic Employer</text>
-        <text x="150" y="152" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Immediate Day-1 Wage Tax (Loonheffing)</text>
-        <text x="150" y="166" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">30% Ruling Cap (€69.9k WNT Ceiling)</text>
-        <text x="150" y="180" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">A1 / Totalization Treaty Coordination</text>
+        <!-- Quadrant 1: Statutory Architecture (Top-Left, R=222) -->
+        <path d="M 270 270 L 48 270 A 222 222 0 0 1 270 48 Z" fill="#cff4ee" opacity="0.65" stroke="#0c8b82" stroke-width="1.5" />
+        <text x="175" y="145" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.6" font-weight="800" fill="#075d68">PILLAR 1: STATUTORY TAX</text>
+        <text x="175" y="161" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">OECD Art. 15 Economic Employer</text>
+        <text x="175" y="174" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Immediate Day-1 Wage Tax (Loonheffing)</text>
+        <text x="175" y="187" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">30% Ruling Cap (€69.9k WNT Ceiling)</text>
+        <text x="175" y="200" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">A1 / Totalization Treaty Coordination</text>
 
-        <!-- Quadrant 2: Net-to-Gross & FX (Top-Right) -->
-        <path d="M 270 270 L 270 45 A 225 225 0 0 1 495 270 Z" fill="#eef5f7" opacity="0.85" stroke="#009698" stroke-width="1.5" />
-        <text x="390" y="122" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#007275">PILLAR 2: NET-TO-GROSS &amp; FX</text>
-        <text x="390" y="138" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Dual-Tier Progressive Gross-Up (34.65% / 49.5%)</text>
-        <text x="390" y="152" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Zero Employee FX Exposure Mandate</text>
-        <text x="390" y="166" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Dual Split-Payroll Cash Routing (Home/Host)</text>
-        <text x="390" y="180" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">GL 2180 Currency Volatility Clearing</text>
+        <!-- Quadrant 2: Net-to-Gross & FX (Top-Right, R=222) -->
+        <path d="M 270 270 L 270 48 A 222 222 0 0 1 492 270 Z" fill="#eef5f7" opacity="0.85" stroke="#009698" stroke-width="1.5" />
+        <text x="365" y="145" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.6" font-weight="800" fill="#007275">PILLAR 2: NET-TO-GROSS &amp; FX</text>
+        <text x="365" y="161" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Dual-Tier Gross-Up (34.65% / 49.5%)</text>
+        <text x="365" y="174" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Zero Employee FX Exposure Mandate</text>
+        <text x="365" y="187" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Split-Payroll Routing (Home &amp; Host)</text>
+        <text x="365" y="200" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">GL 2180 Currency Volatility Clearing</text>
 
-        <!-- Quadrant 3: 3-Tier OTP Invoicing (Bottom-Left) -->
-        <path d="M 270 270 L 45 270 A 225 225 0 0 0 270 495 Z" fill="#dff3f0" opacity="0.75" stroke="#0284c7" stroke-width="1.5" />
-        <text x="150" y="360" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#0369a1">PILLAR 3: 3-TIER OTP INVOICING</text>
-        <text x="150" y="376" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Tier 1: Direct Labor Base (Cost + 5%–10%)</text>
-        <text x="150" y="390" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Tier 2: Expat Mobility LVAS (Cost + 5%)</text>
-        <text x="150" y="404" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Tier 3: Pass-Through Living Costs (0% Markup)</text>
-        <text x="150" y="418" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">EU ViDA EN 16931 / Peppol UBL E-Invoicing</text>
+        <!-- Quadrant 3: 3-Tier OTP Invoicing (Bottom-Left, R=222) -->
+        <path d="M 270 270 L 48 270 A 222 222 0 0 0 270 492 Z" fill="#dff3f0" opacity="0.75" stroke="#0284c7" stroke-width="1.5" />
+        <text x="175" y="346" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.6" font-weight="800" fill="#0369a1">PILLAR 3: 3-TIER OTP INVOICING</text>
+        <text x="175" y="361" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Tier 1: Direct Labor (Cost + 5%–10%)</text>
+        <text x="175" y="374" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Tier 2: Mobility LVAS (Cost + 5%)</text>
+        <text x="175" y="387" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Tier 3: Living Pass-Through (0%)</text>
+        <text x="175" y="400" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">EU ViDA / Peppol UBL E-Invoicing</text>
 
-        <!-- Quadrant 4: Project CoS & Absorption (Bottom-Right) -->
-        <path d="M 270 270 L 270 495 A 225 225 0 0 0 495 270 Z" fill="#e0ebf8" opacity="0.85" stroke="#2563eb" stroke-width="1.5" />
-        <text x="390" y="360" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#1d4ed8">PILLAR 4: PROJECT CoS RATES</text>
-        <text x="390" y="376" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">1,500-Hour Net Billable Capacity Benchmark</text>
-        <text x="390" y="390" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">All-In Hourly Project Rate (Call-in)</text>
-        <text x="390" y="404" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Commercial Client Margin Lock in ERP WBS</text>
-        <text x="390" y="418" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.4" fill="#17243a">Closed-Loop FIN-CC-10 Tie-Out (≡ €0.00)</text>
+        <!-- Quadrant 4: Project CoS & Absorption (Bottom-Right, R=222) -->
+        <path d="M 270 270 L 270 492 A 222 222 0 0 0 492 270 Z" fill="#e0ebf8" opacity="0.85" stroke="#2563eb" stroke-width="1.5" />
+        <text x="365" y="346" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8.6" font-weight="800" fill="#1d4ed8">PILLAR 4: PROJECT CoS RATES</text>
+        <text x="365" y="361" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">1,500-Hr Net Billable Capacity Baseline</text>
+        <text x="365" y="374" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">All-In Hourly Project Cost Rate (CoS)</text>
+        <text x="365" y="387" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">Client Margin Lock in ERP WBS</text>
+        <text x="365" y="400" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.0" fill="#17243a">FIN-CC-10 Tie-Out (≡ €0.00)</text>
 
-        <!-- Central Core Hub: Radius reduced to 65 to ensure 100% text clearance -->
-        <circle cx="270" cy="270" r="65" fill="url(#hubGrad)" stroke="#64d4c4" stroke-width="2.5" filter="url(#shadowFilter)" />
-        <text x="270" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7" font-weight="700" letter-spacing="1.2" fill="#64d4c4">CBA CONSULT</text>
-        <text x="270" y="267" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="14" font-weight="600" fill="#ffffff">Cross-Border</text>
-        <text x="270" y="283" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="13" font-style="italic" fill="#cff4ee">OTP Engine</text>
-        <text x="270" y="298" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.5" font-weight="600" fill="#9cb1c9">OP-FIN-010 · 2027</text>
+        <!-- Central Core Hub: r=60 (y=210..330) — 100% Clear of All Quadrant Text -->
+        <circle cx="270" cy="270" r="60" fill="url(#hubGrad)" stroke="#64d4c4" stroke-width="2.5" filter="url(#shadowFilter)" />
+        <text x="270" y="249" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.8" font-weight="700" letter-spacing="1.2" fill="#64d4c4">CBA CONSULT</text>
+        <text x="270" y="267" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="13.5" font-weight="600" fill="#ffffff">Cross-Border</text>
+        <text x="270" y="282" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="12.5" font-style="italic" fill="#cff4ee">OTP Engine</text>
+        <text x="270" y="297" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.3" font-weight="600" fill="#9cb1c9">OP-FIN-010 · 2027</text>
       </svg>
     </div>
 
@@ -944,15 +949,15 @@
         <tr>
           <td><strong>US National Specialist</strong> ($180k / €166.7k Base; Dutch rent €50.4k)</td>
           <td>30% Cap: €50,000/yr<br>Dead Breakeven (&Delta; €400)</td>
-          <td>30% Cap: €33,333/yr<br>Rent exceeds by €17,067</td>
-          <td>30% Cap: €16,667/yr<br>Rent exceeds by €33,733</td>
+          <td>20% Cap: €33,333/yr<br>Rent exceeds by €17,067</td>
+          <td>10% Cap: €16,667/yr<br>Rent exceeds by €33,733</td>
           <td><strong>Lock Option A in Y1</strong> (Zero audit overhead); <strong>Switch to Option B in January of Year 2</strong> (Saves €8,448/yr in Y2–3; €16,698/yr in Y4–5).</td>
         </tr>
         <tr class="highlight-row">
           <td><strong>London Coworker</strong> (£160k / €192k Base; Amsterdam rent €57.6k)</td>
           <td>30% Cap: €57,600/yr<br><strong>Perfect Breakeven (&Delta; €0.00)</strong></td>
-          <td>30% Cap: €38,400/yr<br>Rent exceeds by €19,200</td>
-          <td>30% Cap: €19,200/yr<br>Rent exceeds by €38,400</td>
+          <td>20% Cap: €38,400/yr<br>Rent exceeds by €19,200</td>
+          <td>10% Cap: €19,200/yr<br>Rent exceeds by €38,400</td>
           <td><strong>Lock Option A in Year 1</strong> (Matches rent to the cent with zero receipt friction); <strong>Switch to Option B at Month 21</strong> (Saves €9,504/yr &rarr; €19,008/yr).</td>
         </tr>
       </tbody>
@@ -982,7 +987,7 @@
       <div class="page-corner-indicator">
         <svg width="22" height="22" viewBox="0 0 40 40">
           <circle cx="20" cy="20" r="18" fill="#eef5f7" />
-          <path d="M 20 20 L 20 45 A 18 18 0 0 1 38 20 Z" fill="#009698" />
+          <path d="M 20 20 L 20 2 A 18 18 0 0 1 38 20 Z" fill="#009698" />
           <circle cx="20" cy="20" r="8" fill="#ffffff" />
         </svg>
         <span style="font-size: 7pt; font-weight: 700; color: #009698;">PILLAR 2: PART I</span>
@@ -993,7 +998,7 @@
       <div class="pillar-tag">TAX EQUALIZATION MATHEMATICS · WET OP DE LOONBELASTING 1964 ART. 31</div>
       <h2 class="page-main-heading">Dual-Tier Net-to-Gross Equalization</h2>
       <div class="page-subheading">
-        Formulating progressive iterative gross-up modeling (*brutering*) and split-payroll cash routing for international assignees.
+        Formulating progressive iterative gross-up modeling (<em>brutering</em>) and split-payroll cash routing for international assignees.
       </div>
     </div>
 
@@ -1088,7 +1093,7 @@
       <div class="page-corner-indicator">
         <svg width="22" height="22" viewBox="0 0 40 40">
           <circle cx="20" cy="20" r="18" fill="#eef5f7" />
-          <path d="M 20 20 L 20 45 A 18 18 0 0 1 38 20 Z" fill="#009698" />
+          <path d="M 20 20 L 20 2 A 18 18 0 0 1 38 20 Z" fill="#009698" />
           <circle cx="20" cy="20" r="8" fill="#ffffff" />
         </svg>
         <span style="font-size: 7pt; font-weight: 700; color: #009698;">PILLAR 2: PART II</span>
@@ -1109,13 +1114,13 @@
         <p>
           Exposing an expatriate to exchange rate movements contradicts Dutch employment law (<em>goed werkgeverschap</em> under Dutch Civil Code Art. 7:611 BW) and OECD transfer pricing risk allocation rules (Chapter I &amp; X):
         </p>
-        <ul>
-          <li><strong>1. Contractual PPP Covenant:</strong> Secondment contract guarantees net disposable income in purchasing power terms with zero personal currency liability.</li>
-          <li><strong>2. Split-Payroll Routing:</strong> Dual-currency bank disbursement instructions isolate currency conversions to corporate treasury.</li>
-          <li><strong>3. Floating Gross Buffer (GL 2180):</strong> Monthly ECB reference rate swings recalculate statutory gross wages and wage withholding taxes, but <strong>100% of the variance is booked to the Employer FX Clearing Ledger</strong>.</li>
-          <li><strong>4. Corporate Treasury Hedging:</strong> Group Treasury manages net currency exposures centrally via forward contracts and multi-currency pooling.</li>
-          <li><strong>5. Absolute Non-Clawback Rule:</strong> Year-end true-ups settle strictly between legal entities. Adverse currency variances are <strong>never clawed back from the employee</strong>.</li>
-        </ul>
+        <ol>
+          <li><strong>Contractual PPP Covenant:</strong> Secondment contract guarantees net disposable income in purchasing power terms with zero personal currency liability.</li>
+          <li><strong>Split-Payroll Routing:</strong> Dual-currency bank disbursement instructions isolate currency conversions to corporate treasury.</li>
+          <li><strong>Floating Gross Buffer (GL 2180):</strong> Monthly ECB reference rate swings recalculate statutory gross wages and wage withholding taxes, but <strong>100% of the variance is booked to the Employer FX Clearing Ledger</strong>.</li>
+          <li><strong>Corporate Treasury Hedging:</strong> Group Treasury manages net currency exposures centrally via forward contracts and multi-currency pooling.</li>
+          <li><strong>Absolute Non-Clawback Rule:</strong> Year-end true-ups settle strictly between legal entities. Adverse currency variances are <strong>never clawed back from the employee</strong>.</li>
+        </ol>
       </div>
 
       <div class="col-quotes">
@@ -1199,10 +1204,10 @@
           <td><strong>Employee Exposure &equiv; €0.00</strong></td>
         </tr>
         <tr>
-          <td>Employer FX Clearing Ledger Booking (GL 2180)</td>
-          <td>+€765.11 Debit</td>
-          <td>-€765.11 Credit</td>
-          <td>€0.00 Net</td>
+          <td>Employer FX Clearing Ledger (GL 2180 vs. 1.20 VCR)</td>
+          <td>+€382.55 Debit</td>
+          <td>-€382.56 Credit</td>
+          <td>-€765.11 Spread</td>
           <td>Corporate Clearing Account</td>
         </tr>
         <tr class="highlight-row">
@@ -1273,7 +1278,7 @@
 
         <h3>3. OECD Chapter X Intercompany Current Account (RC) Interest</h3>
         <p>
-          Unsettled intercompany balances exceeding €17,500 that remain interest-free are recharacterized by the Belastingdienst as <strong>deemed dividend distributions (<em>verkapte winstuitdeling</em>)</strong>, triggering an immediate <strong>15% dividend withholding tax penalty</strong>. The engine automates approved arm's-length interest accruals (EURIBOR/SOFR/SONIA + 1.50%–2.50%).
+          Unsettled intercompany balances exceeding €17,500 that remain interest-free are recharacterized by the Belastingdienst as <strong>deemed dividend distributions (<em>verkapte winstuitdeling</em>)</strong>, triggering an immediate <strong>15% dividend withholding tax penalty</strong>. The engine automates approved arm's-length interest accruals (EURIBOR / SOFR / SONIA + 1.50%–2.50%).
         </p>
       </div>
 
@@ -1624,7 +1629,7 @@
           Adjustment = (&Delta;Tax + &Delta;<em>FX</em><sub>budget</sub> + &Delta;<em>FX</em><sub>tax</sub>) &times; (1 + <em>M</em><sub>markup</sub>)
         </p>
 
-        <h3>3. The `FIN-CC-10` &equiv; €0.00 Tie-Out &amp; Pillar Two</h3>
+        <h3>3. The FIN-CC-10 &equiv; €0.00 Tie-Out &amp; Pillar Two</h3>
         <p>
           In the General Ledger, direct labor absorbed on project work orders must tie out exactly against total payroll and tax disbursements:
         </p>
@@ -1763,7 +1768,7 @@
         <div class="step-row">
           <div class="step-num">03</div>
           <div>
-            <div class="step-title">Enforce the Closed-Loop Zero-Variance Tie-Out (`FIN-CC-10`).</div>
+            <div class="step-title">Enforce the Closed-Loop Zero-Variance Tie-Out (FIN-CC-10).</div>
             <div class="step-desc">Execute automated year-end multi-currency reconciliations (VCR vs. monthly <em>FX</em><sub>m</sub> vs. Belastingdienst annual <em>FX&#772;</em>), clear absorption deltas to €0.00 via adjusting intercompany memos, and preserve OECD Pillar Two GloBE Effective Tax Rate safe harbours.</div>
           </div>
         </div>
@@ -1783,7 +1788,7 @@
     <div class="cover-footer">
       <span>cba-consult.com · confidential executive briefing</span>
       <span>Strategic Asset: OP-FIN-010 Operational Transfer Pricing</span>
-      <span>2026–2027 Roadmaps</span>
+      <span>2026–2027 Roadmap</span>
     </div>
   </div>
 
