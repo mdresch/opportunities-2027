@@ -45,10 +45,12 @@ Consolidating inventory, Annex III risk classification, and AIMS documentation i
 
 ## 4. Commercial Packaging, $0 Working-Capital Model & Compounding Path
 
-- **Packaging & Pricing Anchor:** Fixed-scope 6–10 week Pre-Certification Readiness Sprint (€4,000–€12,000+ studio band), packaged cleanly via [One_Pager_OP-RSK-004_AI_Governance_Certification.md](One_Pager_OP-RSK-004_AI_Governance_Certification.md) and [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) with milestone billing.
-- **Zero Working-Capital Mechanics:** Built on existing CBa Consult IP (`AI Purpose Clause.docx`, 25-control readiness questionnaire, `sidpa-template` traceability patterns) and client-owned GRC/document repositories—requiring \$0 software procurement or accreditation overhead.
-- **Unit-Economics Guardrail:** Standardized 25-control intake limits discovery sprawl so Director capacity stays bounded at 6–10 hrs/week across a 6–10 week engagement.
-- **Compounding Path:** Naturally recurring as regulations and client AI inventories evolve; creates immediate cross-sell pull into `OP-ITG-013` (Agent Governance), `OP-RSK-001`–`003` (enterprise risk management), and `OP-LEG-001`/`OP-LEG-002` (legal AI clause governance).
+- **Two-Tier Packaging & Contracting Rails:**
+  - **Option A — Phase 0 Annex III Inventory & ISO 42001 Gap Triage (`2–3 weeks` · `€2,500–€4,500`):** Priced below the `€5,000` single-signatory LoE wall ([Client-Data-Protection-and-PII-Protocol.md](../../docs/governance/Client-Data-Protection-and-PII-Protocol.md)), with 100% credit toward Option B within 30 days.
+  - **Option B — Full "SOC 2 for AI" Pre-Certification Readiness Sprint (`6–10 weeks` · `€6,000–€12,000+`):** Contracted via Direct MSA + COI, **Microsoft Commercial Marketplace Private Offer (`100% Azure MACC drawdown`)**, or **RGP MSA** flow-down ([Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) §1 & §4).
+- **Zero Working-Capital Mechanics:** Built on codified CBa Consult IP ([SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md](SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md), [AI-Purpose-Clause-and-Negative-Exclusions-Pack.md](AI-Purpose-Clause-and-Negative-Exclusions-Pack.md), 25-control readiness questionnaire, and `sidpa-template` traceability patterns) inside client-owned repositories—requiring \$0 software procurement or accreditation overhead.
+- **Unit-Economics Guardrail:** Standardized 25-control intake and 10 quality guardrails (`RSK-AI-01`–`10`) limit discovery sprawl so Director capacity stays bounded at 6–10 hrs/week across a 6–10 week engagement.
+- **Compounding Path:** Naturally recurring as regulations and client AI inventories evolve; creates immediate cross-sell pull into `OP-ITG-013` (Agent Governance), `OP-RSK-001`–`003` (enterprise risk management), `OP-RSK-006`/`007` (DORA RoI & Incident Triage), and `OP-LEG-001`/`OP-LEG-002` (legal AI clause governance).
 
 ## 5. Risk Register & Compensating Controls
 
@@ -64,8 +66,8 @@ Consolidating inventory, Annex III risk classification, and AIMS documentation i
 | Gate Criterion | Current Status | Evidence Required to Promote `Idea` to `Pilot` |
 | :--- | :--- | :--- |
 | **Approval Status** | `PENDING_DIRECTOR_SIGNOFF` | Formal Director sign-off on [Pilot-Charter.md](Pilot-Charter.md) Section 5 and Business Case G4 gate |
-| **Registrar Partner Referral** | Pending | Confirm 1–2 accredited ISO/IEC 42001 registrar contacts for clean post-readiness handoff |
-| **Regulatory & IP Verification** | Pending | Verify current EU AI Act Annex III standing and finalize `AI Purpose Clause.docx` cross-walk checklist |
+| **Registrar Partner Referral** | Shortlisted *(Outreach Pending)* | 5 RvA/UKAS/ANAB accredited ISO/IEC 42001 registrars shortlisted in [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) §3 (BSI, DNV, LRQA, Schellman, A-LIGN); confirm 1–2 warm partner contacts |
+| **Regulatory & IP Verification** | Complete | Regulation (EU) 2026/1744 Dec 2, 2027 Annex III standing verified; 38-control SoA ([SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md](SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md)) and Purpose Clause checklist ([AI-Purpose-Clause-and-Negative-Exclusions-Pack.md](AI-Purpose-Clause-and-Negative-Exclusions-Pack.md)) codified |
 | **Director Decision** | `PENDING` | Authorize Q1–Q2 2027 GTM Priority #4 discovery outreach with CISO/CRO/Legal buyers |
 
 **Gate Execution Rule:** `OP-RSK-004` remains at status `Idea` (`PENDING_DIRECTOR_SIGNOFF`) until the Director signs [Pilot-Charter.md](Pilot-Charter.md) Section 5, confirms accredited registrar referral contacts, and locks the Q1–Q2 2027 pilot slot.

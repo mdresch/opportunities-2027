@@ -1309,8 +1309,9 @@ const CLIENT_FLAGSHIP_SERVICES: ClientFlagshipService[] = [
       'Cross-walked gap-to-certification matrix (ISO 42001 / NIST / EU AI Act)',
       'Board-ready AI governance policies and pre-registrar evidence playbook',
     ],
-    duration: '6–10 weeks',
-    investmentRange: '€4,000 – €12,000+',
+    duration: '2–3 wk Triage · 6–10 wk Full',
+    investmentRange: '€2,500 – €12,000+',
+    entryWedge: 'Phase 0 Annex III Inventory & ISO 42001 Gap Triage (2–3 weeks · €2,500–€4,500)',
     onePagerPath:
       'opportunities/OP-RSK-004_AI_Governance_Certification/One_Pager_OP-RSK-004_AI_Governance_Certification.md',
   },

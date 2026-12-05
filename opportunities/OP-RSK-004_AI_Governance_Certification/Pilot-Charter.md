@@ -19,11 +19,11 @@ owner: "Menno Drescher (Director, CBa Consult)"
 
 | Commercial Variable | Locked Pre-Pilot Parameter |
 | :--- | :--- |
-| **Initial Cash Outlay** | **\$0** (existing CBa Consult `AI Purpose Clause.docx`, HR Responsible AI §8.2, and unified cross-walk templates) |
-| **Capacity Allocation** | **6–10 hrs/week** for **6–10 weeks** (within the 10–15 hrs/wk portfolio cap) |
-| **Fixed-Scope Pricing Anchor** | **€4,000–€12,000+** fixed-scope readiness assessment |
-| **Primary Client Outcome KPI** | Unified AI System Register + EU AI Act Annex III risk map + single "SOC 2 for AI" cross-walk matrix + registrar-ready evidence playbook ahead of **Dec 2, 2027** *(per Regulation (EU) 2026/1744, Digital Omnibus on AI amending EU AI Act Art. 113)* |
-| **Compounding Path** | Pairs seamlessly with **`OP-ITG-013`** (Agent Governance), **`OP-RSK-005`** (Evidence Assurance), and recurring **`OP-ITG-018`** (MIP Retainer) |
+| **Initial Cash Outlay** | **\$0** (codified in [SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md](SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md), [AI-Purpose-Clause-and-Negative-Exclusions-Pack.md](AI-Purpose-Clause-and-Negative-Exclusions-Pack.md), and [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md)) |
+| **Capacity Allocation** | **Option A Phase 0:** `2–3 weeks` (`6–8 hrs/wk`) · **Option B Full Readiness:** `6–10 weeks` (`6–10 hrs/wk`, within the 10–15 hrs/wk portfolio cap) |
+| **Fixed-Scope Pricing Anchor** | **Option A Phase 0 Triage:** `€2,500–€4,500` (`<€5k` single-signatory LoE) · **Option B Full Readiness:** `€6,000–€12,000+` |
+| **Primary Client Outcome KPI** | 14-field Unified AI System Register + EU AI Act Annex III risk map + single "SOC 2 for AI" 38-control SoA cross-walk + registrar-ready 9-folder evidence playbook ahead of **Dec 2, 2027** *(per Regulation (EU) 2026/1744, Digital Omnibus on AI amending EU AI Act Art. 113)* |
+| **Compounding Path** | Pairs seamlessly with **`OP-ITG-013`** (Agent Governance), **`OP-RSK-005`** (Evidence Assurance), **`OP-RSK-006`/`007`**, and recurring **`OP-ITG-018`** (MIP Retainer) |
 
 ## 2. 10-Prospect CISO / CRO / Legal Discovery Tracker *(Empty Until Real Outreach)*
 

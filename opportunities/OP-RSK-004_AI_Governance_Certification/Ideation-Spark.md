@@ -38,6 +38,9 @@
 ## Existing Assets to Draw On
 
 - `AI Purpose Clause.docx` — working governance & negative-exclusions draft (also backs `OP-LEG-001`/`OP-LEG-002`).
+- [SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md](SOC2-for-AI-Unified-Control-Crosswalk-and-SoA.md) — 14-field Unified AI System Register, Clauses 4–10 cross-walk, 38-control ISO/IEC 42001 Annex A SoA, and 9-folder evidence binder.
+- [AI-Purpose-Clause-and-Negative-Exclusions-Pack.md](AI-Purpose-Clause-and-Negative-Exclusions-Pack.md) — codified Master AI Purpose Clause (`APC-1`–`APC-6`), 12 binding negative exclusions (`NEG-AI-01`–`12`), HR `§8.2` guardrails, and Vendor AI Addendum (`VPA-AI`).
+- [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) — Two-Tier Option A (`€2,500–€4,500` Phase 0 Triage) & Option B (`€6,000–€12,000+` Full Readiness), 10 quality guardrails (`RSK-AI-01`–`10`), RvA/UKAS/ANAB registrar handoff model, and full SOW.
 - **`sidpa-template` (`mdresch/sidpa-template`)** — demonstrable pre-assurance architecture featuring immutable SemVer baselines (`PMP-BL-vX.Y.Z`), `Audit-Register.md`, deferred audit logging, human-in-the-loop gates, and deterministic rollback (`compare_decision_results()`) mapped to ISO 42001 / EU AI Act traceability.
 - [One_Pager_OP-RSK-004_AI_Governance_Certification.md](One_Pager_OP-RSK-004_AI_Governance_Certification.md) — client-facing one-pager already drafted.
 
@@ -47,10 +50,10 @@
 
 ## Next Steps (Tier 2 → Pilot Gate)
 
-- [ ] Confirm current standing of the EU AI Act Annex III Dec 2027 deadline and ISO 42001/NIST AI RMF convergence claims against a primary/current source before client use.
-- [ ] Identify an accredited ISO 42001 registrar partner so the non-accredited boundary can be stated with a concrete referral, not a vague disclaimer.
-- [ ] Extract `AI Purpose Clause.docx` into a reusable assessment-evidence checklist mapped line-by-line to ISO 42001 / NIST AI RMF / EU AI Act.
-- [ ] Complete the pre-pilot gate (7 Pivotal Questions → 1-page Opportunity Brief → pilot scope/pricing/KPI) before promoting to `Pilot`.
+- [x] Confirm current standing of the EU AI Act Annex III Dec 2, 2027 deadline (Regulation (EU) 2026/1744, Digital Omnibus on AI) and ISO 42001/NIST AI RMF convergence claims against a primary/current source before client use.
+- [x] Identify an accredited ISO 42001 registrar shortlist (BSI, DNV, LRQA, Schellman, A-LIGN across RvA/UKAS/ANAB) and warm handoff model in [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) §3 so the non-accredited boundary is backed by concrete referrals.
+- [x] Extract `AI Purpose Clause.docx` into a reusable assessment-evidence checklist mapped line-by-line to ISO 42001 / NIST AI RMF / EU AI Act in [AI-Purpose-Clause-and-Negative-Exclusions-Pack.md](AI-Purpose-Clause-and-Negative-Exclusions-Pack.md).
+- [ ] Complete real CISO/CRO/Legal discovery outreach and Director `G4` sign-off in [Pilot-Charter.md](Pilot-Charter.md) before promoting status from `Idea` → `Pilot`.
 ## Business Development sources (local)
 
 See [BD-Quick-Reference.md](BD-Quick-Reference.md) — CBa Business Development folders on the Director machine (**not in git**). Master index: [BD-Business-Development-Sources.md](../../docs/crosswalk/BD-Business-Development-Sources.md).
