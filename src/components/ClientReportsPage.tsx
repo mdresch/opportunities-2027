@@ -39,6 +39,7 @@ const CATEGORY_FILTERS: Array<'All Briefs' | ClientReportCategory> = [
   'Executive Briefs',
   'Market Development',
   'Thought Leadership',
+  'HR & Workforce',
 ];
 
 export const ClientReportsPage: React.FC<ClientReportsPageProps> = ({

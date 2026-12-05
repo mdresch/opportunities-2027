@@ -104,7 +104,8 @@ export type ClientReportCategory =
   | 'Flagship One-Pagers'
   | 'Executive Briefs'
   | 'Market Development'
-  | 'Thought Leadership';
+  | 'Thought Leadership'
+  | 'HR & Workforce';
 
 export interface ClientReportEntry {
   slug: string;
