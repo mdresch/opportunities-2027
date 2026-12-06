@@ -16,8 +16,8 @@ Cross-border services firms and multinationals routinely price billable hours an
 
 - **Disconnected 7-layer cost drift:** Global OTP policies, country social security, sector/CLA rules, and flex-benefit exceptions never reconcile to commercial project rates.
 - **Hidden CoS and margin leakage:** Company cars, laptops, study budgets, and individual exceptions sit in SG&A or unallocated pools instead of true all-in engagement CoS.
-- **Cross-border expat & intercompany exposure:** Misapplied Dutch 30% ruling (`27%` cap / WNT ceiling / `30-20-10%` step-down), net-to-gross equalization math, or missing OECD Chapter VII/X documentation.
-- **Unreconciled GAAP/IFRS WIP:** Operational utilization metrics conflict with attested post-3rd Revenue and Cost of Sales under IFRS 18.
+- **Cross-border expat & intercompany exposure:** Misapplied Dutch 30% ruling (`27%` flat cap from 2027, `€273,000` salary ceiling, or `ACTUAL_ETK` election), Day-1 host-country taxability when intercompany billing occurs, or missing intercompany markup & loan-interest documentation.
+- **Unreconciled GAAP/IFRS WIP:** Operational utilization metrics conflict with attested Revenue (IFRS 15) and Cost of Sales (IFRS 18).
 
 ---
 
@@ -27,8 +27,8 @@ Cross-border services firms and multinationals routinely price billable hours an
 | --- | --- | --- |
 | **Weeks 1–2 · 7-Layer Waterfall Audit** | Map Global OTP (`Cost-Plus 5%–10%`), Country Tax/Social Security, Sector, CLA/CAO, Entity, Division, and Employment Contract layers with effective-dating. | **7-Layer Policy-to-Contract Waterfall Model** — versioned statutory-to-contract cost trace. |
 | **Weeks 3–4 · All-In CoS & `1,500`-Hr Engine** | Normalize car, laptop, study & flex-benefits into all-in hourly CoS anchored to **`1,500` net billable hrs/yr** (`115.38h`/`144.23h` `4-4-5`) tied to HRIS payroll. | **All-In Hourly Cost-of-Sales (CoS) Engine** — reconciles absorbed CoS + bench/rate variance at `€0.00` delta. |
-| **Weeks 5–6 · Expat & ViDA Intercompany Pack** | Configure Dutch 30% ruling (`27%` 2027 cap & WNT) / Net-to-Gross equalization rules, `EU ViDA / EN 16931` Peppol intercompany invoicing, OECD Ch. X RC interest & Pillar Two checks. | **Cross-Border Expat & Contemporaneous Invoicing Pack** — automated intercompany markups & tax-split logic. |
-| **Weeks 7–8 · Tax & Audit Defense Binder** | Package reproducible rate provenance, WIP-vs.-Revenue separation controls, and real-time defense documentation for tax authorities & statutory auditors. | **Real-Time Tax Authority & Statutory Audit Defense Binder** — audit-ready for *Belastingdienst*, HMRC & IRS. |
+| **Weeks 5–6 · Expat & Intercompany Pack** | Configure the 2027 Dutch `27%` flat cap / `ACTUAL_ETK` election (with separate expense tracking), Day-1 intercompany tax rules, `EU ViDA / EN 16931` forward-compatible e-invoicing, and Pillar Two / interest checks. | **Cross-Border Expat & Contemporaneous Invoicing Pack** — automated intercompany markups & VAT mapping. |
+| **Weeks 7–8 · Tax & Audit Defense Binder** | Package reproducible rate history, **Verzamelloonstaat**, P&L & Balance Sheet reconciliation seals (never mutating closed periods), and WIP-vs.-Revenue controls. | **Real-Time Tax Authority & Statutory Audit Defense Binder** — audit-ready for *Belastingdienst*, HMRC & IRS. |
 
 ---
 
@@ -47,7 +47,7 @@ Cross-border services firms and multinationals routinely price billable hours an
 
 ## Natural Next Step After This Engagement
 
-Connects **`OP-FIN-009`** (*23rd→3rd+ Continuous Close Bridge*) with **`OP-HR-016`** (*Quiet Pay-Gap & Objective Job Levelling Diagnostic*) and **`OP-OPS-002`** (*Quote-to-Cash Governance*) into a unified P&L margin-truth engine.
+Connects **`OP-FIN-009`** (*23rd→3rd+ Continuous Close Bridge*), **`OP-HR-016`** (*Quiet Pay-Gap & Objective Job Levelling Diagnostic*), and **`OP-OPS-002`** (*Quote-to-Cash Governance*)—plus **v1.2 Home/Host secondments, EoR cost reconciliation, and the MiP (Managed Intelligence Provider) portal**—into a unified P&L margin-truth engine.
 
 ---
 

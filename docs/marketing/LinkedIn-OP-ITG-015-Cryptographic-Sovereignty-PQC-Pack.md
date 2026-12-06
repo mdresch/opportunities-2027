@@ -47,3 +47,17 @@ See the attached 1-page **Cryptographic Sovereignty & 8-Domain Trust Topology Br
 ## Post 3 — Comment-Ready Short Reply for PQC Threads
 
 Great point on PQC timelines. One architectural nuance we see boards miss: upgrading to PQC algorithms alone doesn't remove single-provider or single-HSM reconstruction risk if one control plane still sees both ciphertext and key release. Separating `AONT-RS` data dispersal from dealerless `DKG`/MPC key custody — and scoring all 8 Trust Topology domains — closes that gap while staying honest about endpoint and credential boundaries. Happy to share our 1-page brief (`OP-ITG-015`) if useful.
+
+---
+
+## Post 4 — Microsoft's 7 PQC Actions & the Missing Reconstruction Layer
+
+Microsoft's 7-action **Post-Quantum Cryptography (PQC)** initiative rightly warns that enabling one control—like **Hybrid TLS 1.3** or **Azure Front Door** key exchange—does not make an entire system quantum-safe, and **Purview** classification does not equal cryptographic exposure.
+
+Here is how those 7 actions map to **`OP-ITG-015` (Cryptographic Sovereignty)**:
+- **Crypto-Agility & Standards (Actions 1 & 6):** Separate `AONT-RS` data dispersal from dealerless `DKG`/MPC key custody so algorithms and providers rotate without app rewrites.
+- **Hybrid TLS 1.3 & Front Door (Actions 2 & 4):** Protect transit—while `OP-ITG-015` closes origin and at-rest single-control-plane exposure.
+- **`ML-DSA` PKI & `ML-KEM` App Pilots (Actions 3 & 5):** Pair HSM/PKI lifecycle testing with threshold key custody so no single HSM is a trust anchor.
+- **Harvest-Now, Decrypt-Later Discovery (Action 7):** Pair Purview classification with **8-Domain Bayesian Trust Topology Scoring** to prove whether anyone can reconstruct crown jewels.
+
+`#PQC #MicrosoftSecurity #Azure #CryptoAgility #DORA #NIS2 #CISO`
