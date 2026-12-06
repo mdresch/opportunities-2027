@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Brief — Cryptographic Sovereignty &amp; PQC Trust Topology (OP-ITG-015)</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.42;
+      font-size: 9.5pt;
+    }
+    .header {
+      background: linear-gradient(135deg, #0b162c 0%, #13294b 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 6px;
+      border-bottom: 4px solid #0ea5e9;
+      margin-bottom: 12px;
+    }
+    .kicker {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 16pt;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .meta {
+      font-size: 8.5pt;
+      color: #cbd5e1;
+    }
+    .meta strong { color: #ffffff; }
+    .lead-box {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 12px;
+      font-size: 9.2pt;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    h2 {
+      font-size: 10.5pt;
+      color: #0b162c;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin: 10px 0 7px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card h3 {
+      font-size: 9.5pt;
+      color: #0369a1;
+      margin-bottom: 4px;
+    }
+    ul { padding-left: 16px; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.7pt;
+    }
+    th {
+      background: #0b162c;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .threat-box {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-left: 4px solid #ea580c;
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-size: 8.6pt;
+      margin-top: 8px;
+    }
+    .footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 2px solid #0b162c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #334155;
+    }
+    .cta {
+      font-weight: 700;
+      color: #0b162c;
+    }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">Executive Brief · OP-ITG-015 · Sovereign Information &amp; PQC Readiness</div>
+    <h1>Cryptographic Sovereignty &amp; 8-Domain Trust Topology Assessment</h1>
+    <div class="meta"><strong>For:</strong> CIOs, CISOs, General Counsel &amp; Risk Committees (DORA Financial, Critical Infra, Public / Defense / Health) &nbsp;|&nbsp; <strong>Provider:</strong> Menno Drescher, CBa Consult</div>
+  </div>
+
+  <div class="lead-box">
+    <strong>Shift the Board Question:</strong> Stop asking <em>"Where is my data stored?"</em> Start asking <strong>"Can anyone, anywhere, reconstruct my data — today or against post-quantum decryption?"</strong> Under <strong>DORA</strong>, <strong>NIS2</strong>, <strong>CLOUD Act / FISA 702</strong> exposure, and accelerated <strong>2027 PQC</strong> advisories, single-cloud EU hosting or single-HSM encryption still leaves a single point of reconstruction.
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Why Standard Cloud &amp; PQC Checklists Fail</h3>
+      <ul>
+        <li><strong>Single-vendor control-plane &amp; HSM risk:</strong> Root-IAM, KMS/BYOK/HYOK, and privileged admins can bypass naive at-rest encryption.</li>
+        <li><strong>Harvest-Now, Decrypt-Later (PQC):</strong> Long-lived IP, arbitration, and health records captured today face future quantum decryption if held in one place.</li>
+        <li><strong>Extraterritorial compulsion:</strong> A single legal order can reach all ciphertext and keys when held under one corporate/jurisdictional umbrella.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The CBa Consult Architecture</h3>
+      <ul>
+        <li><strong>Separated Data Dispersal:</strong> <code>AONT-RS</code> + Reed-Solomon erasure coding across independent providers and EU jurisdictions.</li>
+        <li><strong>Separated Threshold Key Custody:</strong> Dealerless <code>DKG</code> / threshold MPC so no single HSM, cloud, or admin holds a full key.</li>
+        <li><strong>8-Domain Bayesian Trust Topology:</strong> Quantitative scoring across <em>Jurisdiction, Ownership, Infra, Identity, Crypto, Ops, Network, Financial</em>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Two-Tier Commercial Packaging (Fixed Scope · $0 Client Hardware Capex)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Package</th>
+        <th style="width: 16%;">Duration</th>
+        <th style="width: 44%;">Scope &amp; Tangible Output</th>
+        <th style="width: 16%;">Investment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Tier 1 — Rapid Trust Topology Scan</strong></td>
+        <td><strong>3–4 weeks</strong><br/>(24–32 hrs)</td>
+        <td>Single crown-jewel artifact class, 8-domain reconstruction scoring, reassembly chokepoints, and executive threat-boundary brief.</td>
+        <td><strong>€4,500 – €7,500</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Tier 2 — Full Sovereignty Blueprint</strong></td>
+        <td><strong>6–10 weeks</strong><br/>(48–80 hrs)</td>
+        <td>Multi-artifact classification, full 8-domain Bayesian evidence scoring, <code>AONT-RS</code> dispersal + dealerless <code>DKG</code>/MPC custody, attested client assembly, and board roadmap.</td>
+        <td><strong>€9,500 – €15,000+</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="threat-box">
+    <strong>Explicit Negative Threat-Model Boundary:</strong> Protects against single cloud-provider admin/insider compromise, single HSM/KMS/root-IAM compromise, CLOUD Act / national-security subpoenas, single-jurisdiction seizure, and DC/supply-chain breaches. <strong>Explicitly does NOT protect against:</strong> compromised client endpoints/devices, stolen authorized user credentials, malicious actions by a legitimate authorized user, or collusion reaching/exceeding threshold <em>k</em>. Advisory &amp; reference architecture only (excludes custom production crypto libraries, managed HSM ops, and formal statutory legal opinions).
+  </div>
+
+  <div class="footer">
+    <div><strong>Procurement:</strong> LoE + SEPA (&lt;€5k) · Direct MSA + COI / Azure Marketplace 100% MACC / RGP MSA (&gt;€5k) · 50%/50%</div>
+    <div class="cta">Next Step: 30-min Threat-Model Triage — Menno Drescher, CBa Consult</div>
+  </div>
+</body>
+</html>
