@@ -24,6 +24,10 @@ import type {
   ValidationLevel,
   WaveItem,
 } from './src/types';
+import {
+  calculateStatutoryRateAndOtp,
+  type RateEngineInput,
+} from './src/engines/statutoryRateEngine';
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -1934,6 +1938,29 @@ async function dispatchInquiryNotifications(
       notifyEmail: cfg.emailConfigured ? cfg.notifyEmail : null,
     };
     res.json(payload);
+  });
+
+  app.post('/api/engines/statutory-rate', (req, res) => {
+    try {
+      const input = req.body as RateEngineInput;
+      if (
+        !input ||
+        typeof input.baseGrossSalaryAnnual !== 'number' ||
+        !input.layers ||
+        !input.overheads
+      ) {
+        res.status(400).json({
+          error: 'Invalid payload: baseGrossSalaryAnnual, layers, and overheads are required.',
+        });
+        return;
+      }
+      const result = calculateStatutoryRateAndOtp(input);
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to calculate statutory rate.',
+      });
+    }
   });
 
   app.post('/api/inquiries', async (req, res) => {

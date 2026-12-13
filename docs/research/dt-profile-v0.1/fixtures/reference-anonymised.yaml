@@ -1,0 +1,209 @@
+# Anonymised reference fixture for DT Profile v0.1
+#
+# This is NOT any client's document. It is a synthetic dataset built to
+# reproduce the six defect classes found by hand in the internal reference
+# design. Names, zones and values are invented. The structure is the point.
+#
+# Expected behaviour (v0.1.0): 11 errors, 4 warnings, 4 info, exit code 1.
+
+project: example
+prefix: "example::"
+
+dt_assets:
+  # ---------- zones ----------
+  - asset_type: zone
+    external_id: "example::zone-lobby"
+    name: Lobby
+    location: {zone: lobby}
+    contains: ["example::sensor-FF-01"]      # same fact also asserted in dt_relations
+    metadata: {source: layout}
+
+  - asset_type: zone
+    external_id: "example::zone-nest"
+    name: Nest
+    location: {zone: nest}
+    metadata: {source: layout}
+
+  - asset_type: zone
+    external_id: "example::zone-pixel"
+    name: Pixel
+    location: {zone: pixel}
+    metadata: {source: layout}
+
+  - asset_type: zone
+    external_id: "example::zone-magic"
+    name: Magic
+    location: {zone: magic}
+    metadata: {source: layout}
+
+  - asset_type: zone
+    external_id: "example::zone-plant"
+    name: Plant
+    location: {zone: plant}
+    metadata: {source: layout}
+
+  # ---------- sensors ----------
+  - asset_type: sensor
+    external_id: "example::sensor-FF-01"
+    name: Footfall 01
+    location: {zone: lobby}
+    metadata: {sensor_type: footfall, unit: count, telemetry_key: customer_traffic}
+
+  - asset_type: sensor
+    external_id: "example::sensor-ENV-01"
+    name: Temperature 01
+    location: {zone: nest}
+    metadata: {sensor_type: temperature, unit: C, telemetry_key: thermal_stress_level}
+
+  - asset_type: sensor
+    external_id: "example::sensor-ENV-02"
+    name: Temperature 02
+    location: {zone: nest}
+    metadata: {sensor_type: temperature, unit: C, telemetry_key: thermal_comfort}
+
+  - asset_type: sensor
+    external_id: "example::sensor-ENV-03"
+    name: Air quality 01
+    location: {zone: nest}
+    metadata: {sensor_type: air_quality, unit: AQI, telemetry_key: air_quality_index}
+
+  - asset_type: sensor
+    external_id: "example::sensor-INTERACTION-01"
+    name: Interaction 01
+    location: {zone: pixel}
+    metadata: {sensor_type: interaction, unit: count/hour, telemetry_key: interaction_intensity}
+
+  - asset_type: sensor
+    external_id: "example::sensor-LUX-01"
+    name: Light 01
+    location: {zone: pixel}
+    metadata: {sensor_type: lux, unit: lx, telemetry_key: lighting_lux_target}
+
+  - asset_type: sensor
+    external_id: "example::sensor-NOISE-01"
+    name: Noise 01
+    location: {zone: plant}
+    metadata: {sensor_type: noise, unit: dB, telemetry_key: noise_db}
+
+  # ---------- infrastructure ----------
+  - asset_type: infrastructure
+    external_id: "example::mep-hvac-01"
+    name: HVAC 01
+    location: {zone: plant}
+    metadata: {mep_type: hvac, energy_consumption: 50 kW}
+
+dt_relations:
+  - {type: contains,   source: "example::zone-lobby",  target: "example::sensor-FF-01"}
+  - {type: contains,   source: "example::zone-nest",   target: "example::sensor-ENV-01"}
+  - {type: belongs_to, source: "example::sensor-ENV-01", target: "example::zone-nest"}
+  - {type: served_by,  source: "example::sensor-ENV-02", target: "example::mep-hvac-01"}
+
+dt_telemetry:
+  state_keys:
+    - temperature_c
+    - humidity_percent
+    - occupancy_count
+    - foot_traffic
+    - door_events
+    - interaction_intensity
+    - thermal_stress_level
+    - lighting_lux_target
+    - energy_consumption_kwh
+  sensors:
+    - sensor: "example::sensor-FF-01"
+      target: "example::zone-lobby"
+      measures: footfall
+      state_key: foot_traffic
+      unit: count
+      sampling_seconds: 300
+      direction: higher_is_worse
+      thresholds: {warn: 100, critical: 150}
+
+    - sensor: "example::sensor-FF-01"
+      target: "example::zone-pixel"
+      measures: occupancy
+      state_key: occupancy_count
+      unit: count
+      sampling_seconds: 60
+      direction: higher_is_worse
+      thresholds: {warn: 50, critical: 100}
+
+    - sensor: "example::sensor-ENV-01"
+      target: "example::zone-nest"
+      measures: temperature
+      state_key: temperature_c
+      unit: C
+      sampling_seconds: 30
+      direction: higher_is_worse
+      thresholds: {warn: 24, critical: 28}
+
+    - sensor: "example::sensor-ENV-01"        # second zone: cardinality conflict
+      target: "example::zone-pixel"
+      measures: temperature
+      state_key: temperature_c
+      unit: C
+      sampling_seconds: 30
+      direction: higher_is_worse
+      thresholds: {warn: 24, critical: 28}
+
+    - sensor: "example::sensor-ENV-02"
+      target: "example::zone-nest"
+      measures: humidity                  # declared a temperature sensor in L0
+      state_key: humidity_percent         # declared thermal_comfort in L0
+      unit: '%'
+      sampling_seconds: 60
+      direction: band
+      thresholds: {warn: 60, critical: 70}
+
+    - sensor: "example::sensor-DOOR-01"   # not registered in dt_assets
+      target: "example::zone-lobby"
+      measures: door_events
+      state_key: door_events
+      unit: count
+      sampling_seconds: 1
+      direction: none
+
+    - sensor: "example::sensor-GPU-01"    # not registered in dt_assets
+      target: "example::zone-magic"
+      measures: temperature
+      state_key: thermal_stress_level     # also the declared key of ENV-01
+      unit: C
+      sampling_seconds: 10
+      direction: higher_is_worse
+      thresholds: {warn: 75, critical: 85}
+
+    - sensor: "example::sensor-ENERGY-01" # not registered in dt_assets
+      target: "example::zone-plant"
+      measures: energy
+      state_key: energy_consumption_kwh
+      unit: kWh
+      sampling_seconds: 60
+      direction: higher_is_worse
+      thresholds: {warn: 50, critical: 75}
+
+    - sensor: "example::sensor-INTERACTION-01"
+      target: "example::zone-pixel"
+      measures: interaction
+      state_key: interaction_intensity
+      unit: count/min
+      sampling_seconds: 30
+      # direction omitted: the dataset never says which way "worse" is
+      thresholds: {warn: 5, critical: 2}
+
+    - sensor: "example::sensor-LUX-01"
+      target: "example::zone-pixel"
+      measures: lighting
+      state_key: lighting_lux_target
+      unit: lx
+      sampling_seconds: 5
+      direction: band
+      thresholds: {warn: 500, critical: 1000}
+
+    - sensor: "example::sensor-NOISE-01"
+      target: "example::zone-plant"
+      measures: noise
+      state_key: noise_db
+      unit: dB
+      sampling_seconds: 10
+      direction: higher_is_worse
+      thresholds: {warn: 65, critical: 55}   # inverted: critical below warn

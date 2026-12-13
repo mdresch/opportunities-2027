@@ -1,0 +1,66 @@
+profile: DT Profile
+version: 0.1.0
+status: draft
+updated: 2026-12-03
+note: >
+  A minimal, machine-checkable profile for an asset-register / topology /
+  telemetry digital twin. It encodes the pattern found in an anonymised
+  internal reference design. It contains no client data and no client name.
+  It is a rung-2/rung-3 artefact: it can be run and reviewed, it cannot
+  certify anything.
+
+id_pattern: '^[a-z0-9-]+::[a-z]+-[A-Za-z0-9-]+$'
+id_separator: '::'
+
+asset_types:
+  zone:
+    required: [location]
+  station:
+    required: [location]
+  sensor:
+    required: [location, metadata.sensor_type, metadata.unit, metadata.telemetry_key]
+  infrastructure:
+    required: [location, metadata.mep_type]
+
+relations:
+  # `serves` is listed because it is the declared inverse of `served_by`;
+  # it need not be asserted if the inverse is inferred.
+  vocabulary: [contains, belongs_to, served_by, serves, adjacent_to, connected_to]
+  inverse:
+    contains: belongs_to
+    belongs_to: contains
+    served_by: serves
+
+# The declared vocabulary. A dataset may extend it, but every key it uses
+# must be listed here or in the dataset's own state_keys, with a unit.
+state_keys:
+  temperature_c:        {unit: '°C',     direction: higher_is_worse}
+  humidity_percent:     {unit: '%',      direction: band}
+  occupancy_count:      {unit: count,    direction: higher_is_worse}
+  foot_traffic:         {unit: count,    direction: higher_is_worse}
+  door_events:          {unit: count,    direction: none}
+  interaction_intensity: {unit: count/min, direction: higher_is_better}
+  thermal_stress_level: {unit: '°C',     direction: higher_is_worse}
+  lighting_lux_target:  {unit: lx,       direction: band}
+  helpful_assistant_pings: {unit: count/h, direction: higher_is_better}
+  energy_consumption_kwh: {unit: kWh,    direction: higher_is_worse}
+  air_quality_index:    {unit: AQI,      direction: higher_is_worse}
+  noise_db:             {unit: dB,       direction: higher_is_worse}
+
+directions: [higher_is_worse, lower_is_worse, higher_is_better, band, none]
+
+rules:
+  R0_structure: error
+  R1_referential_integrity: error
+  R2_sensor_coverage: error
+  R3_vocabulary_consistency: error
+  R4_threshold_direction: error
+  R5_spatial_cardinality: warning
+  R6_relation_duplication: info
+
+limits:
+  - No SHACL yet. This is a Python checker, not a shapes graph.
+  - No ontology or IRI resolution; identifiers are opaque strings.
+  - Units are normalised by a small table, not by QUDT.
+  - Band thresholds are declared but only one-sided bounds are modelled.
+  - A pass means "no defect in the classes encoded here", not conformance.

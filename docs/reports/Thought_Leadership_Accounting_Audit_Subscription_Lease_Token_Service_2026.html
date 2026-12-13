@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting, Audit &amp; AI Pricing | Thought Leadership Brief 2026</title>
+<style>
+@page{size:A4;margin:0}
+:root{
+  --navy:#10253f;--navy-dark:#0a1727;--ink:#17243a;--muted:#40536b;
+  --teal:#0c8b82;--mint:#64d4c4;--line:#dae3e9;--pale:#f2f7f8;
+  --gold:#a56711;--gold-pale:#fcf4e3;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font:8.5pt/1.42 Arial,Helvetica,sans-serif;color:var(--ink);background:#dbe4ea}
+h1,h2,h3,p{margin:0}
+.sheet{
+  width:210mm;height:297mm;margin:14px auto;background:#fff;position:relative;
+  overflow:hidden;page-break-after:always;break-after:page;box-shadow:0 8px 26px #10253f22
+}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.cover{
+  padding:18mm 18mm 15mm;color:#fff;
+  background:radial-gradient(circle at 84% 14%,#244b72 0,#173556 32%,var(--navy) 62%,var(--navy-dark) 100%);
+  display:flex;flex-direction:column
+}
+.cover:before,.cover:after{
+  content:"";position:absolute;border:1px solid #64d4c425;border-radius:50%;pointer-events:none
+}
+.cover:before{width:128mm;height:128mm;right:-56mm;top:-29mm}
+.cover:after{width:98mm;height:98mm;right:-41mm;top:-14mm}
+.brand-row,.cover-main,.cover-bottom{position:relative;z-index:1}
+.brand-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{border:1px solid var(--mint);padding:6px 11px;font-size:8pt;letter-spacing:1.6px;text-transform:uppercase;font-weight:bold}
+.brand span{color:var(--mint)}
+.edition{font-size:7pt;letter-spacing:1.1px;text-transform:uppercase;color:#b9d1df;text-align:right}
+.cover-main{margin-top:auto;margin-bottom:auto;padding:17mm 0 12mm}
+.eyebrow{font-size:7.3pt;letter-spacing:2px;text-transform:uppercase;color:var(--mint);font-weight:bold;margin-bottom:8px}
+.cover h1{font:normal 30pt/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.4px;max-width:164mm;margin-bottom:9px}
+.cover-deck{font:italic 13pt/1.38 Georgia,"Times New Roman",serif;color:#d4f0eb;max-width:160mm;margin-bottom:13px}
+.cover-summary{font-size:9pt;line-height:1.56;color:#d7e3ed;max-width:158mm}
+.cover-rule{height:3px;width:22mm;background:var(--mint);margin:12mm 0 8mm}
+.thesis{
+  background:#09182799;border:1px solid #64d4c440;border-left:3px solid var(--mint);
+  padding:10px 12px;max-width:164mm
+}
+.thesis-label{font-size:6.8pt;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);font-weight:bold;margin-bottom:4px}
+.thesis p{font:10.2pt/1.48 Georgia,"Times New Roman",serif;color:#f2f6f9}
+.signal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11mm}
+.signal{background:#10253f99;border:1px solid #64d4c433;border-top:2px solid var(--mint);padding:9px}
+.signal b{display:block;font-size:13pt;color:#fff;margin-bottom:3px}
+.signal span{display:block;font-size:7pt;color:#c4d1df;line-height:1.35}
+.cover-bottom{border-top:1px solid #ffffff33;padding-top:8px;display:flex;justify-content:space-between;gap:12px;color:#afc0d0;font-size:7pt}
+.content{padding:13mm 15mm 13mm}
+.page-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px}
+.page-head span:first-child{font-size:7pt;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);font-weight:bold}
+.page-head span:last-child{font-size:6.5pt;letter-spacing:1px;text-transform:uppercase;color:var(--teal);font-weight:bold}
+.section{font-size:7pt;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);font-weight:bold;margin-bottom:3px}
+h2{font:600 19pt/1.15 Georgia,"Times New Roman",serif;color:var(--navy);letter-spacing:-.2px;margin-bottom:6px}
+.lead{font-size:8.8pt;line-height:1.5;color:var(--muted);margin-bottom:9px}
+h3{font-size:9pt;color:var(--navy);margin-bottom:4px}
+.subsection{font-size:7pt;letter-spacing:1.25px;text-transform:uppercase;color:var(--teal);font-weight:bold;margin:8px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}
+.stat{background:var(--pale);border-top:2.5px solid var(--teal);padding:7px 8px}
+.stat b{display:block;color:var(--navy);font-size:13pt;line-height:1.1;margin-bottom:3px}
+.stat span{font-size:6.8pt;color:#52647a;line-height:1.3}
+.callout{background:#eef7f6;border-left:3px solid var(--teal);padding:8px 10px;margin:7px 0;font-size:7.8pt;line-height:1.45}
+.callout strong{color:var(--navy)}
+.caution{background:var(--gold-pale);border-left:3px solid #d6a64c;padding:7px 9px;margin:7px 0;font-size:7pt;line-height:1.4;color:#604718}
+.comparison{width:100%;border-collapse:collapse;table-layout:fixed;margin:5px 0 8px;font-size:7pt;line-height:1.33}
+.comparison th{background:var(--navy);color:#fff;text-align:left;padding:6px 6px;font-size:6.8pt;letter-spacing:.15px}
+.comparison td{padding:5.5px 6px;vertical-align:top;border-bottom:1px solid var(--line);color:#2c3e54}
+.comparison tbody tr:nth-child(even) td{background:#f7fafb}
+.comparison td:first-child{color:var(--navy);font-weight:bold}
+.comparison .highlight{background:#eef7f6!important}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}
+.card{border:1px solid var(--line);border-top:2px solid var(--teal);background:#fbfcfd;padding:8px 9px}
+.card h3{font-size:8.1pt;color:var(--teal);margin-bottom:3px}
+.card p,.card li{font-size:7.1pt;line-height:1.4;color:var(--muted)}
+.card ul{padding-left:13px;margin:3px 0 0}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}
+.clock{padding:8px 9px;border:1px solid var(--line);background:#fbfcfd}
+.clock .label{font-size:6.5pt;letter-spacing:1.1px;text-transform:uppercase;color:var(--teal);font-weight:bold;margin-bottom:3px}
+.clock b{display:block;font:600 12pt/1.2 Georgia,"Times New Roman",serif;color:var(--navy);margin-bottom:3px}
+.clock p{font-size:7pt;line-height:1.4;color:var(--muted)}
+.field-list{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}
+.field{background:var(--pale);padding:7px 7px;border-top:2px solid var(--teal)}
+.field b{display:block;font-size:7pt;color:var(--navy);margin-bottom:3px}
+.field p{font-size:6.5pt;color:var(--muted);line-height:1.35}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.price-card{border:1px solid var(--line);padding:7px 8px;background:#fbfcfd}
+.price-card .num{font-size:6.4pt;letter-spacing:1px;text-transform:uppercase;color:var(--teal);font-weight:bold}
+.price-card h3{font-size:7.8pt;margin:2px 0 3px}
+.price-card p{font-size:6.8pt;line-height:1.38;color:var(--muted)}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;list-style:none;padding:0;margin:5px 0}
+.checklist li{position:relative;padding-left:13px;font-size:7pt;line-height:1.38;color:#34465b}
+.checklist li:before{content:"";position:absolute;left:0;top:3px;width:7px;height:7px;border:1px solid var(--teal);border-radius:1px}
+.sources{font-size:6.6pt;line-height:1.4;color:#65768a;border-top:1px solid var(--line);padding-top:5px;margin-top:8px}
+.footer{position:absolute;left:15mm;right:15mm;bottom:8mm;border-top:1px solid var(--line);padding-top:4px;display:flex;justify-content:space-between;gap:10px;font-size:6.4pt;color:#64748b}
+.footer span:last-child{text-align:right}
+.nowrap{white-space:nowrap}
+@media screen{.sheet{border-radius:2px}}
+@media print{
+  body{background:#fff}
+  .sheet{margin:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<section class="sheet cover">
+  <div class="brand-row">
+    <div class="brand">CBa <span>Consult</span></div>
+    <div class="edition">Thought Leadership · Executive Brief<br>Finance, Audit &amp; AI Commercial Models</div>
+  </div>
+  <div class="cover-main">
+    <div class="eyebrow">Accounting · Audit · Data Retention · Pricing</div>
+    <h1>The Hidden Ledger Behind AI Pricing</h1>
+    <p class="cover-deck">Build, lease, subscribe, meter—or buy a service? Every model changes more than the invoice.</p>
+    <p class="cover-summary">A CFO and audit-committee perspective on how commercial design shapes accounting judgments, evidence requirements, data-exit exposure and the economics of AI services.</p>
+    <div class="cover-rule"></div>
+    <div class="thesis">
+      <div class="thesis-label">Executive thesis</div>
+      <p>AI monetization is an operating-model decision with accounting and audit consequences. Pair a predictable service floor with bounded variable usage or verifiable outcomes—and design for portable, governed records before a subscription ends.</p>
+    </div>
+    <div class="signal-row">
+      <div class="signal"><b>5 models</b><span>Different buyer accounting, seller revenue and control evidence</span></div>
+      <div class="signal"><b>2 clocks</b><span>Short commercial terms can collide with longer record needs</span></div>
+      <div class="signal"><b>1 design test</b><span>Can usage, revenue and retained evidence be reconciled?</span></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>Prepared by Menno Drescher · CBa Consult</span>
+    <span>Research basis: 20 November 2026 · Discussion draft</span>
+  </div>
+</section>
+
+<section class="sheet content">
+  <div class="page-head"><span>CBa Consult · Thought Leadership</span><span>01 / Commercial economics</span></div>
+  <div class="section">01 / Executive readout</div>
+  <h2>Choose the commercial model with the control burden in view</h2>
+  <p class="lead">Moving from a fixed subscription to usage-based AI can align charges with consumption, but it also shifts work into metering, cut-off, variable-consideration estimates and system controls. Lease and build models bring different capital, impairment and balance-sheet questions; service purchases usually turn on delivery and acceptance evidence.</p>
+  <div class="stats">
+    <div class="stat"><b>Build</b><span>Capitalization boundary and useful-life judgment</span></div>
+    <div class="stat"><b>Lease</b><span>Identifying rights to control dedicated assets</span></div>
+    <div class="stat"><b>Subscribe</b><span>Term, obligations, amendments and deferred revenue</span></div>
+    <div class="stat"><b>Meter</b><span>Complete usage-to-billing-to-ledger lineage</span></div>
+  </div>
+  <div class="callout"><strong>The decision lens:</strong> Compare the full cost to operate and evidence a model—not just its headline price. A lower unit rate may still create a higher close and assurance burden if data capture, rating logic and billing cannot be independently reconciled.</div>
+  <div class="subsection">Five commercial models · where finance and audit focus</div>
+  <table class="comparison">
+    <thead><tr><th style="width:17%">Model</th><th style="width:24%">Accounting questions</th><th style="width:34%">Evidence and control pressure</th><th style="width:25%">Executive decision signal</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Product build</td><td>Separate research, qualifying development, maintenance and enhancement; assess useful life and impairment.</td><td>Contemporaneous project records, labor allocation, capitalization cut-off and impairment support.</td><td>Choose build only with disciplined time capture and a credible ownership or reuse case.</td></tr>
+      <tr><td>2 · Lease / dedicated infrastructure</td><td>Assess whether an arrangement contains a lease; classify and measure ROU assets and liabilities under the applicable framework.</td><td>Contract and technical review, lease-term and renewal judgments, discount rates, modifications and disclosures.</td><td>Inspect dedicated compute, capacity and substitution rights—not only the contract heading.</td></tr>
+      <tr><td>3 · Fixed subscription</td><td>Evaluate promised services, allocation, recognition over time, prepayments and qualifying contract costs.</td><td>Deferred-revenue rollforward, standalone selling prices, amendments, commissions and side agreements.</td><td>Recurring revenue is easier to forecast when entitlements and change records are controlled.</td></tr>
+      <tr><td>4 · Usage / tokens</td><td>Determine when consumption occurs, treatment of prepayments and credits, variable consideration and period-end accruals.</td><td>Completeness of telemetry, rating-rule changes, reconciliations, access controls and bill-to-ledger traceability.</td><td>Metering and FinOps are part of the product; a price cap is also a control.</td></tr>
+      <tr><td>5 · Purchased service</td><td>Assess whether performance is satisfied over time or at a point in time and whether milestones reflect delivery.</td><td>Time records, work-in-progress, milestone evidence, acceptance and contract amendments.</td><td>Keep scope, delivery evidence and client acceptance aligned with invoicing.</td></tr>
+    </tbody>
+  </table>
+  <div class="cards2">
+    <div class="card"><h3>For the buyer</h3><p>Understand expense versus capitalization, lease balance-sheet effects, usage accruals and how implementation or exit costs are treated. Outcomes depend on the facts and the applicable accounting framework.</p></div>
+    <div class="card"><h3>For the seller</h3><p>Make the promised service, usage measure, billing event and contract modification rules explicit. Reconcile what was provided to what was invoiced and recognized.</p></div>
+  </div>
+  <div class="footer"><span>ACCOUNTING, AUDIT &amp; AI PRICING · RESEARCH-BASED DISCUSSION</span><span>CBa Consult · 1 / 4</span></div>
+</section>
+
+<section class="sheet content">
+  <div class="page-head"><span>CBa Consult · Thought Leadership</span><span>02 / Retention &amp; evidence</span></div>
+  <div class="section">02 / The subscription-retention trap</div>
+  <h2>Commercial access can end before the record obligation does</h2>
+  <p class="lead">A SaaS contract may end while tax, accounting, sector or litigation needs continue. If records remain usable only inside a paid tenant, teams face a practical choice: keep paying for access, or risk losing the context needed to explain historical transactions.</p>
+  <div class="timeline">
+    <div class="clock"><div class="label">Commercial clock</div><b>Contract ends</b><p>Export windows, read-only tiers and deletion schedules vary by vendor and contract. Confirm the exact terms; do not assume a universal post-cancellation purge period.</p></div>
+    <div class="clock"><div class="label">Records clock</div><b>Evidence may still be needed</b><p>Retention and accessibility depend on jurisdiction, record type, entity, sector rules, legal holds and audit requirements. Map the applicable obligations record by record.</p></div>
+  </div>
+  <div class="callout"><strong>Hidden exposure:</strong> A paid archive seat can become a long-lived cost with little operational value. Conversely, bulk export alone is not an audit-ready archive: records need readable schemas, context, access controls and a defensible reconciliation.</div>
+  <div class="subsection">Design a controlled exit before signing</div>
+  <div class="cards2">
+    <div class="card"><h3>Contract for exitability</h3><ul><li>Machine-readable bulk export and documented schemas</li><li>Clear extraction window, fees and deletion schedule</li><li>Support for legal holds and evidence of final deletion</li></ul></div>
+    <div class="card"><h3>Test archive readiness</h3><ul><li>Reconcile exported totals to source and ledger</li><li>Retain metadata, version context and audit trail</li><li>Test retrieval, access approval and restore procedures</li></ul></div>
+  </div>
+  <div class="section" style="margin-top:11px">03 / AI records need provenance, not just storage</div>
+  <h2 style="font-size:16pt">A useful evidence trail connects the decision to its inputs</h2>
+  <p class="lead">For AI used in financial, regulated or consequential workflows, define what must be recorded and why. Retention length is not one-size-fits-all: apply the relevant rule and privacy basis to each record category, then document the decision.</p>
+  <div class="field-list">
+    <div class="field"><b>1 · Identity</b><p>Actor or service identity, UTC time, session and correlation ID.</p></div>
+    <div class="field"><b>2 · Model state</b><p>Model/version, relevant instructions, parameters and policy version.</p></div>
+    <div class="field"><b>3 · Context</b><p>Source IDs, retrieval references and version or snapshot hashes.</p></div>
+    <div class="field"><b>4 · Action</b><p>Output, tool/API calls, approvals, overrides and outcome.</p></div>
+    <div class="field"><b>5 · Integrity</b><p>Access history, tamper evidence and retention/deletion controls.</p></div>
+  </div>
+  <div class="caution"><strong>Privacy and retention must be designed together.</strong> Separate or minimize personal data where appropriate; restrict access; apply documented retention and deletion rules; and ensure an immutable store does not silently preserve data beyond its justified purpose.</div>
+  <div class="footer"><span>ACCOUNTING, AUDIT &amp; AI PRICING · RESEARCH-BASED DISCUSSION</span><span>CBa Consult · 2 / 4</span></div>
+</section>
+
+<section class="sheet content">
+  <div class="page-head"><span>CBa Consult · Thought Leadership</span><span>03 / Pricing choices</span></div>
+  <div class="section">04 / From raw units to accountable value</div>
+  <h2>Durable AI pricing balances predictability and proof</h2>
+  <p class="lead">The supplied research draws an analogy with telecom, cable and satellite pricing: raw units become less differentiating as costs fall, while service quality, capacity assurance and outcomes become easier to value. For AI, the practical challenge is to align customer predictability with variable compute and verifiable delivery.</p>
+  <div class="pricing">
+    <div class="price-card"><div class="num">01 · Near-term pattern</div><h3>Base fee + pooled credits + hard ceiling</h3><p>Combine predictable platform or governance coverage with shared usage capacity, alerts, caps and explicit opt-in for additional spend. Define credit expiry, rollover and true-up treatment.</p></div>
+    <div class="price-card"><div class="num">02 · Regulated / assured service</div><h3>Quality and SLA tiers</h3><p>Price measurable service levels—such as latency, availability, isolation or support—alongside clear performance obligations and evidence. Avoid promises that cannot be measured or delivered.</p></div>
+    <div class="price-card"><div class="num">03 · Proven workflow value</div><h3>Verified outcomes with bounds</h3><p>Charge for an agreed, auditable outcome only where attribution is credible. Use a floor and cap, define exceptions, and retain evidence linking the result to the contractual measure.</p></div>
+    <div class="price-card"><div class="num">04 · Client-owned operating boundary</div><h3>Pass-through compute + managed retainer</h3><p>Keep client compute and archive costs visible, with a separate retainer for governance, operations and optimization. Clarify responsibilities, data ownership, service scope and exit steps.</p></div>
+  </div>
+  <div class="callout"><strong>Design rule:</strong> Do not sell “unlimited” compute without a cost and abuse boundary, or raw tokens without a customer-facing value narrative. Make every price component measurable, contractible and reconcilable.</div>
+  <div class="subsection">CFO / product / audit committee questions</div>
+  <ul class="checklist">
+    <li>What exactly is promised, metered, accepted and billed?</li>
+    <li>Can usage be reconciled from source events through rating, invoice and GL?</li>
+    <li>Who owns the rules, models, changes and exceptions?</li>
+    <li>How are prepayments, unused credits, expiry and variable amounts treated?</li>
+    <li>What records must survive termination—and can they be read and tested?</li>
+    <li>How are privacy, legal holds, deletion and access handled in the archive?</li>
+    <li>Does the price cap stop usage, notify, or require customer approval?</li>
+    <li>Are service levels and outcomes objectively defined and evidenced?</li>
+  </ul>
+  <div class="subsection">A practical sequence</div>
+  <table class="comparison">
+    <thead><tr><th style="width:18%">Before launch</th><th style="width:28%">At each close</th><th style="width:27%">At contract change</th><th style="width:27%">At exit</th></tr></thead>
+    <tbody><tr><td>Define obligations, meter, price units and data schedule.</td><td>Reconcile usage, invoices, accruals, credits and ledger.</td><td>Assess pricing, scope, accounting and retention impact.</td><td>Export, reconcile, validate readability, apply retention and delete per policy.</td></tr></tbody>
+  </table>
+  <div class="footer"><span>ACCOUNTING, AUDIT &amp; AI PRICING · RESEARCH-BASED DISCUSSION</span><span>CBa Consult · 3 / 4</span></div>
+</section>
+
+<section class="sheet content">
+  <div class="page-head"><span>CBa Consult · Thought Leadership</span><span>04 / Executive implications</span></div>
+  <div class="section">05 / The executive takeaway</div>
+  <h2>Build the control path into the commercial design</h2>
+  <p class="lead">A well-designed offer makes its accounting logic, evidence path and data-exit plan understandable before the first invoice. This is not a guarantee of any accounting outcome or audit conclusion; it is a way to surface the judgments and operating controls early enough to manage them.</p>
+  <div class="cards2">
+    <div class="card"><h3>For CFOs and controllers</h3><p>Map the contract to accounting obligations. Automate the usage-to-revenue or usage-to-expense reconciliation; assign owners for accruals, credit estimates and side agreements.</p></div>
+    <div class="card"><h3>For product and commercial leaders</h3><p>Design clear entitlements, caps and upgrade paths. Ensure price metrics reflect customer value and can be measured consistently from the underlying service.</p></div>
+    <div class="card"><h3>For CIOs and data owners</h3><p>Treat export, schema portability, retrieval and deletion as lifecycle requirements. Test the archive while the source platform is still available.</p></div>
+    <div class="card"><h3>For audit and risk leaders</h3><p>Scope evidence and access controls around the actual process. Distinguish legal requirements from internal policy choices and validate retention with counsel.</p></div>
+  </div>
+  <div class="subsection">Portfolio relevance · references, not approvals</div>
+  <p class="lead">This analysis can inform further discovery across the existing portfolio—especially continuous close and reconciliation (<strong>OP-FIN-009</strong>), findings and side-letter remediation (<strong>OP-FIN-012</strong>), usage-rate design (<strong>OP-FIN-010</strong>), agent governance and FinOps (<strong>OP-ITG-013</strong>), retention architecture (<strong>OP-ITG-010</strong>) and managed intelligence services (<strong>OP-ITG-018</strong>). These references do not imply a status change, client validation, or approval to pilot.</p>
+  <div class="callout"><strong>Closing thought:</strong> The strongest AI commercial model is not necessarily the one with the lowest token price. It is the one whose service value, cost exposure, accounting treatment and retained evidence can all be explained—and tested—end to end.</div>
+  <div class="subsection">Evidence basis &amp; important limits</div>
+  <p class="lead">Prepared from <em>Accounting &amp; Audit Comparison: Product Build, Lease, Subscription, Per-Usage Tokens &amp; Service Purchase</em> (Tier 2 research note, 20 November 2026), including its proposed 2027–2030 pricing scenarios. The note is a research input, not an independently verified legal or accounting opinion. Standards, statutory periods, regulator interpretations, contract terms and audit requirements vary by facts and jurisdiction. Validate material claims and current requirements with qualified accounting, audit, privacy and legal advisers before relying on them.</p>
+  <p class="sources"><strong>Related source:</strong> <a href="../research/Accounting-and-Audit-Comparison-Subscription-Lease-Token-Service-2026.md">Accounting-and-Audit-Comparison-Subscription-Lease-Token-Service-2026.md</a>. Source figures and regulatory summaries are intentionally framed as context for investigation, not universal rules or guaranteed outcomes.</p>
+  <div class="footer"><span>CBa Consult · Menno Drescher · Thought Leadership · 2026</span><span>Research-based discussion · 4 / 4</span></div>
+</section>
+
+</body>
+</html>

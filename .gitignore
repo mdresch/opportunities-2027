@@ -19,6 +19,9 @@ Thumbs.db
 #Ignore vscode AI rules
 .github\instructions\codacy.instructions.md
 
+# PandaOS local config & screenshots
+.pandaos/
+
 # Large source reference assets (PPTX, PDF, media, etc.)
 docs/references/*
 !docs/references/README.md

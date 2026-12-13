@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function(){try{var post=function(p){try{parent.postMessage(Object.assign({__pandaos:"pandaos:artifact-error"},p),"*")}catch(_){}};window.addEventListener("error",function(e){post({kind:"runtime",message:String(e.message||e.error||"error"),source:e.filename,line:e.lineno,col:e.colno})});window.addEventListener("unhandledrejection",function(e){post({kind:"promise",message:String((e.reason&&e.reason.message)||e.reason||"unhandled rejection")})});document.addEventListener("securitypolicyviolation",function(e){post({kind:"csp",message:"CSP blocked "+e.violatedDirective,blockedURI:e.blockedURI,directive:e.violatedDirective})});window.addEventListener("message",function(ev){var d=ev.data;if(!d||d.type!=="od:applyVars"||!d.vars)return;try{if(typeof d.fontHref==="string"&&d.fontHref.indexOf("https://fonts.googleapis.com/css2?family=")===0){var fl=document.getElementById("od-tweak-font");if(!fl){fl=document.createElement("link");fl.id="od-tweak-font";fl.rel="stylesheet";(document.head||document.documentElement).appendChild(fl)}if(fl.getAttribute("href")!==d.fontHref)fl.setAttribute("href",d.fontHref);}else if(d.fontHref===null){var fr=document.getElementById("od-tweak-font");if(fr&&fr.parentNode)fr.parentNode.removeChild(fr);}var r=document.documentElement.style;var c=d.clear;if(c&&c.length){for(var i=0;i<c.length;i++)r.removeProperty(c[i])}var u=d.units||{};for(var k in d.vars){if(!Object.prototype.hasOwnProperty.call(d.vars,k))continue;var v=d.vars[k];var unit=u[k]||"";r.setProperty(k,(v==null?"":String(v))+unit);}try{var od=window.od;if(od&&typeof od.onVarsApplied==="function")od.onVarsApplied(d.vars,d.units||{})}catch(err){post({kind:"runtime",message:"od.onVarsApplied threw: "+String((err&&err.message)||err)})}scheduleGeom();}catch(_){}});function docMetrics(){
+var de=document.documentElement;
+return{
+sx:window.scrollX||window.pageXOffset||de.scrollLeft||0,
+sy:window.scrollY||window.pageYOffset||de.scrollTop||0,
+docW:Math.max(de.scrollWidth,de.clientWidth)||0,
+docH:Math.max(de.scrollHeight,de.clientHeight)||0,
+vw:de.clientWidth||window.innerWidth||0,
+vh:de.clientHeight||window.innerHeight||0
+};
+}
+function pageBg(){try{
+var pick=function(el){var c=el&&getComputedStyle(el).backgroundColor;return c&&c!=="transparent"&&c!=="rgba(0, 0, 0, 0)"?c:""};
+return pick(document.body)||pick(document.documentElement)||""
+}catch(_){return""}}
+var geomRaf=0;
+var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
+function postGeom(){
+geomRaf=0;
+try{var m=docMetrics();parent.postMessage({__pandaos:"pandaos:scroll",scrollX:m.sx,scrollY:m.sy,docW:m.docW,docH:m.docH,viewportW:m.vw,viewportH:m.vh,bg:pageBg()},"*")}catch(_){}
+}
+function scheduleGeom(){if(!geomRaf)geomRaf=raf(postGeom);}
+window.addEventListener("scroll",scheduleGeom,{passive:true,capture:true});
+window.addEventListener("resize",scheduleGeom,{passive:true});
+window.addEventListener("load",postGeom);
+window.addEventListener("message",function(ev){var d=ev.data;if(d&&d.__pandaos==="pandaos:scroll-request")postGeom();});
+if(document.readyState==="complete")postGeom();var pickerActive=false;
+var highlightEl=null;
+var highlightBox=document.createElement("div");
+highlightBox.style.cssText="position:fixed;pointer-events:none;border:2px solid #3b82f6;background:rgba(59,130,246,0.08);border-radius:3px;z-index:2147483647;transition:all 0.05s ease;display:none;";
+var highlightLabel=document.createElement("div");
+highlightLabel.style.cssText="position:fixed;pointer-events:none;z-index:2147483647;background:#3b82f6;color:#fff;font:11px/1.3 -apple-system,system-ui,sans-serif;padding:2px 6px;border-radius:3px;white-space:nowrap;display:none;";
+var selBox=document.createElement("div");
+selBox.style.cssText="position:fixed;pointer-events:none;border:2px dashed #3b82f6;background:rgba(59,130,246,0.12);border-radius:3px;z-index:2147483647;display:none;";
+function setBodyStyle(k,v){if(document.body)document.body.style[k]=v}
+document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(highlightBox);document.body.appendChild(highlightLabel);document.body.appendChild(selBox);if(pickerActive)setBodyStyle("cursor","crosshair")});
+function genSelector(el){
+if(el.id)return"#"+CSS.escape(el.id);
+var parts=[];var cur=el;
+while(cur&&cur!==document.body&&cur!==document.documentElement&&parts.length<5){
+var tag=cur.tagName.toLowerCase();
+if(cur.id){parts.unshift("#"+CSS.escape(cur.id)+" > "+tag);break}
+var cls=Array.from(cur.classList||[]).filter(function(c){return!/^[0-9]/.test(c)&&c.length<30}).slice(0,2);
+var seg=tag;if(cls.length)seg+="."+cls.map(function(c){return CSS.escape(c)}).join(".");
+var p=cur.parentElement;if(p){
+var sibs=Array.from(p.children).filter(function(s){return s.tagName===cur.tagName});
+if(sibs.length>1)seg+=":nth-child("+(Array.from(p.children).indexOf(cur)+1)+")";
+}
+parts.unshift(seg);cur=cur.parentElement;
+}
+var sel=parts.join(" > ");
+try{if(document.querySelectorAll(sel).length===1)return sel}catch(_){}
+return sel;
+}
+function onPickerMove(e){
+var t=document.elementFromPoint(e.clientX,e.clientY);
+if(!t||t===highlightBox||t===highlightLabel||t===document.body||t===document.documentElement){highlightBox.style.display="none";highlightLabel.style.display="none";highlightEl=null;return}
+if(t===highlightEl)return;
+highlightEl=t;var r=t.getBoundingClientRect();
+highlightBox.style.left=r.left+"px";highlightBox.style.top=r.top+"px";highlightBox.style.width=r.width+"px";highlightBox.style.height=r.height+"px";highlightBox.style.display="block";
+var tag=t.tagName.toLowerCase();var cls=t.className&&typeof t.className==="string"?"."+t.className.trim().split(/\s+/).slice(0,2).join("."):"";
+highlightLabel.textContent=tag+cls;
+var lTop=r.top-22;if(lTop<0)lTop=r.bottom+4;
+highlightLabel.style.left=r.left+"px";highlightLabel.style.top=lTop+"px";highlightLabel.style.display="block";
+}
+function onPickerClick(e){
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+if(!highlightEl)return;
+var r=highlightEl.getBoundingClientRect();
+var m=docMetrics();
+var cx=m.docW>0?(r.left+m.sx+r.width/2)/m.docW:0.5;
+var cy=m.docH>0?(r.top+m.sy+r.height/2)/m.docH:0.5;
+var txt=(highlightEl.textContent||"").trim().slice(0,80);
+parent.postMessage({__pandaos:"pandaos:element-picked",selector:genSelector(highlightEl),tagName:highlightEl.tagName.toLowerCase(),textPreview:txt,x:cx,y:cy,docW:m.docW,docH:m.docH},"*");
+}
+var regionDragging=false;var rsx=0;var rsy=0;
+function onRegionDown(e){
+if(!pickerActive)return;e.preventDefault();e.stopPropagation();
+regionDragging=true;rsx=e.clientX;rsy=e.clientY;
+selBox.style.left=rsx+"px";selBox.style.top=rsy+"px";selBox.style.width="0px";selBox.style.height="0px";selBox.style.display="block";
+setBodyStyle("userSelect","none");
+}
+function onRegionMove(e){
+if(!regionDragging)return;
+var l=Math.min(rsx,e.clientX),t=Math.min(rsy,e.clientY),w=Math.abs(e.clientX-rsx),h=Math.abs(e.clientY-rsy);
+selBox.style.left=l+"px";selBox.style.top=t+"px";selBox.style.width=w+"px";selBox.style.height=h+"px";
+}
+function pickPoint(el,m){
+if(!el||el===document.body||el===document.documentElement)return;
+var r=el.getBoundingClientRect();
+parent.postMessage({__pandaos:"pandaos:element-picked",selector:genSelector(el),tagName:el.tagName.toLowerCase(),textPreview:(el.textContent||"").trim().slice(0,80),x:m.docW>0?(r.left+m.sx+r.width/2)/m.docW:0.5,y:m.docH>0?(r.top+m.sy+r.height/2)/m.docH:0.5,docW:m.docW,docH:m.docH},"*");
+}
+function regionText(l,t,w,h){
+try{
+var f=document.caretRangeFromPoint;
+if(f){
+var a=f.call(document,l+1,t+1),b=f.call(document,l+w-1,t+h-1);
+if(a&&b){
+var r=document.createRange();
+r.setStart(a.startContainer,a.startOffset);r.setEnd(a.startContainer,a.startOffset);
+try{r.setEnd(b.startContainer,b.startOffset)}catch(_){}
+if(r.collapsed){r.setStart(b.startContainer,b.startOffset);try{r.setEnd(a.startContainer,a.startOffset)}catch(_){}}
+var s=(r.toString()||"").replace(/\s+/g," ").trim();
+if(s)return s.slice(0,300);
+}
+}
+}catch(_){}
+var el=document.elementFromPoint(l+w/2,t+h/2);
+return el?(el.textContent||"").replace(/\s+/g," ").trim().slice(0,300):"";
+}
+function onRegionUp(e){
+if(!regionDragging)return;regionDragging=false;setBodyStyle("userSelect","");
+var l=Math.min(rsx,e.clientX),t=Math.min(rsy,e.clientY),w=Math.abs(e.clientX-rsx),h=Math.abs(e.clientY-rsy);
+selBox.style.display="none";var m=docMetrics();
+if(w<5&&h<5){pickPoint(document.elementFromPoint(rsx,rsy),m);return}
+var rect={x:m.docW>0?(l+m.sx)/m.docW:0,y:m.docH>0?(t+m.sy)/m.docH:0,w:m.docW>0?w/m.docW:0,h:m.docH>0?h/m.docH:0};
+parent.postMessage({__pandaos:"pandaos:region-picked",rect:rect,textPreview:regionText(l,t,w,h),docW:m.docW,docH:m.docH},"*");
+}
+function deactivatePicker(){
+pickerActive=false;setBodyStyle("cursor","");
+document.removeEventListener("mousemove",onPickerMove,true);
+document.removeEventListener("click",onPickerClick,true);
+window.removeEventListener("pointerdown",onRegionDown,true);
+window.removeEventListener("pointermove",onRegionMove,true);
+window.removeEventListener("pointerup",onRegionUp,true);
+highlightBox.style.display="none";highlightLabel.style.display="none";highlightEl=null;
+selBox.style.display="none";regionDragging=false;setBodyStyle("userSelect","");
+}
+function activatePicker(mode){
+deactivatePicker();pickerActive=true;setBodyStyle("cursor","crosshair");
+if(mode==="region"){
+window.addEventListener("pointerdown",onRegionDown,true);
+window.addEventListener("pointermove",onRegionMove,true);
+window.addEventListener("pointerup",onRegionUp,true);
+}else{
+document.addEventListener("mousemove",onPickerMove,true);
+document.addEventListener("click",onPickerClick,true);
+}
+}
+window.addEventListener("message",function(ev){
+var d=ev.data;if(!d||!d.__pandaos)return;
+if(d.__pandaos==="pandaos:picker-activate")activatePicker(d.mode==="region"?"region":"point");
+if(d.__pandaos==="pandaos:picker-deactivate")deactivatePicker();
+});}catch(_){}})();</script><style>::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background-color:rgba(128,128,128,0.45);border-radius:999px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(128,128,128,0.65)}*{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,0.45) transparent}</style><style id="__design_system__">:root{--ds-primary:#10253f;--ds-accent:#0c8b82;--ds-background:#f5f8fa;--ds-foreground:#17243a;--ds-font-display:Arial;--ds-font-body:Arial;--ds-space-1:8px;--ds-space-2:16px;--ds-space-3:24px;--ds-space-4:32px;--ds-space-5:48px;--ds-space-6:64px;--ds-space-7:96px;--ds-radius-sm:4px;--ds-radius-md:8px;--ds-radius-lg:12px;--ds-text-sm:12px;--ds-text-base:14px;--ds-text-lg:17px;--ds-text-xl:20px;--ds-text-2xl:24px;--ds-text-3xl:29px;--ds-shadow-sm:none;--ds-shadow-md:none;--ds-shadow-lg:none}body{font-family:Arial;font-size:var(--ds-text-base);color:#17243a;background-color:#f5f8fa}h1,h2,h3,h4,h5,h6{font-family:Arial}</style>
+<meta charset="utf-8">
+<title>Opportunities 2027 - Layout and Colour Reference</title>
+<meta name="od:tweaks" content='[{"id":"accent","label":"Accent teal","type":"color","cssVar":"--secondary","default":"#0c8b82"},{"id":"radius","label":"Card radius","type":"slider","cssVar":"--radius","default":5,"min":0,"max":16,"step":1,"unit":"px"},{"id":"h2size","label":"Section heading","type":"slider","cssVar":"--h2-size","default":26,"min":18,"max":40,"step":1,"unit":"px"},{"id":"density","label":"Density","type":"select","cssVar":"--pad","default":"11px","options":[{"value":"8px","label":"Compact"},{"value":"11px","label":"Standard"},{"value":"16px","label":"Airy"}]}]'>
+<style>
+:root{
+  --background:#f5f8fa;
+  --primary:#10253f;
+  --secondary:#0c8b82;
+  --accent:#48c5b2;
+  --font-display:Arial,Helvetica,sans-serif;
+  --font-body:Arial,Helvetica,sans-serif;
+  --ink:#17243a;
+  --heading:#142a48;
+  --slate:#40536b;
+  --muted:#52647a;
+  --border:#dae3e9;
+  --tint:#eef5f7;
+  --callout:#f0f7f7;
+  --pill:#dff3f0;
+  --pill-ink:#075d68;
+  --gold-tint:#f8edca;
+  --gold-ink:#76520a;
+  --radius:5px;
+  --h2-size:26px;
+  --pad:11px;
+  --line:9.5pt;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef2;font-family:var(--font-body);color:var(--ink);font-size:var(--line);line-height:1.42;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin-top:0}
+.sheet{max-width:820px;margin:0 auto;background:#fff}
+.wrap{padding:34px 40px}
+.cover{background:var(--primary);color:#fff;padding:52px 46px;position:relative}
+.eyebrow{color:var(--accent);text-transform:uppercase;font-size:9px;letter-spacing:2px;font-weight:bold;margin-bottom:24px}
+.cover h1{font-family:var(--font-display);font-size:40px;line-height:1.06;letter-spacing:-.9px;margin:0 0 14px;color:#fff;font-weight:bold}
+.cover .sub{font-size:14px;line-height:1.4;color:#d8e4f0;max-width:420px;margin:0}
+.rule{height:4px;width:56px;background:var(--accent);margin:20px 0}
+.tag{display:inline-block;color:#133450;background:#cff4ee;padding:5px 10px;border-radius:12px;font-size:8px;font-weight:bold;letter-spacing:.5px;margin-top:6px}
+.meta{color:#c4d1df;font-size:9px;line-height:1.7;margin-top:22px}
+.meta strong{color:#fff}
+.kicker{font-size:8px;text-transform:uppercase;color:var(--secondary);font-weight:bold;letter-spacing:1.4px;margin-bottom:5px}
+h2{font-family:var(--font-display);font-size:var(--h2-size);line-height:1.15;margin:0 0 10px;color:var(--heading);font-weight:bold;letter-spacing:-.3px}
+.lead{font-size:11.5px;line-height:1.55;color:var(--slate);margin-bottom:16px;max-width:66ch}
+h3{font-size:11px;margin:0 0 5px;color:var(--secondary);font-weight:bold}
+p{margin:0 0 9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 22px}
+.stat{background:var(--tint);padding:var(--pad);border-top:3px solid var(--secondary);border-radius:var(--radius)}
+.stat b{display:block;font-size:21px;color:var(--heading);line-height:1.2;font-family:var(--font-display)}
+.stat span{font-size:8.5px;color:var(--muted);display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 20px}
+.card{border:1px solid var(--border);border-radius:var(--radius);padding:var(--pad)}
+.card h3{font-size:10px;color:var(--secondary);margin-bottom:4px}
+.card p{font-size:9px;color:var(--muted);margin:0}
+.callout{background:var(--callout);border-left:3px solid var(--secondary);padding:12px 14px;margin:16px 0;border-radius:0 var(--radius) var(--radius) 0}
+.callout b{color:var(--heading)}
+.pill{display:inline-block;border-radius:9px;padding:2px 6px;font-size:7.5px;font-weight:bold;color:var(--pill-ink);background:var(--pill);white-space:nowrap;letter-spacing:.3px}
+.pill.gold{color:var(--gold-ink);background:var(--gold-tint)}
+table{width:100%;border-collapse:collapse;font-size:8.5px;margin:10px 0 14px}
+th{background:var(--primary);color:#fff;text-align:left;padding:7px 8px;font-size:8px;font-weight:bold;letter-spacing:.3px}
+td{padding:7px 8px;border-bottom:1px solid #dbe4ea;vertical-align:top}
+tbody tr:nth-child(even){background:#f9fbfc}
+td b{color:var(--heading)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 6px}
+.sw{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.sw i{display:block;height:44px}
+.sw p{font-size:7.5px;margin:0;padding:6px 7px;color:var(--muted);line-height:1.35}
+.sw p b{display:block;color:var(--ink);font-size:8px}
+.type{border-top:1px solid var(--border);padding-top:14px;margin-top:6px}
+.type .row{display:flex;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px dashed #e3eaee}
+.type .row:last-child{border-bottom:0}
+.type .lbl{font-size:7.5px;text-transform:uppercase;letter-spacing:.7px;color:#61758a;font-weight:bold;width:74px;flex:none}
+.footer{margin-top:24px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:8px;color:#61758a}
+</style>
+</head>
+<body>
+<div class="sheet" data-eid="sheet" style="background-color: var(--background); font-family: var(--font-display); color: var(--ink)">
+  <div class="cover" data-eid="cover">
+    <div class="eyebrow" data-eid="cover-eyebrow">CBa Consult &nbsp; / &nbsp; Design reference</div>
+    <h1 data-eid="cover-title">Opportunities<br>2027</h1>
+    <p class="sub" data-eid="cover-sub">Layout and colour system<br>Reusable across portfolio briefs, priority reports and review packs</p>
+    <div class="rule" data-eid="cover-rule"></div>
+    <span class="tag" data-eid="cover-tag">DESIGN SYSTEM</span>
+    <div class="meta" data-eid="cover-meta">
+      <strong>Palette:</strong> deep navy, teal, mint, slate<br>
+      <strong>Typeface:</strong> Arial, one family, four weights<br>
+      <strong>Grid:</strong> A4 page, 15mm margins, 8pt spacing
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kicker" data-eid="k1">01 / Colour scheme</div>
+    <h2 data-eid="h2-1">Navy authority, teal signal, mint surface</h2>
+    <p class="lead" data-eid="lead-1">Two working values carry the whole system: the deep navy anchors covers and table headers, and the teal marks structure, emphasis and state. Everything else is a tint of one of the two, or a slate used for supporting text.</p>
+    <div class="swatches" data-eid="swatches">
+      <div class="sw" data-eid="sw-navy"><i style="background:#10253f"></i><p><b>Primary navy</b>#10253f</p></div>
+      <div class="sw" data-eid="sw-heading"><i style="background:#142a48"></i><p><b>Heading navy</b>#142a48</p></div>
+      <div class="sw" data-eid="sw-teal"><i style="background:#0c8b82"></i><p><b>Signal teal</b>#0c8b82</p></div>
+      <div class="sw" data-eid="sw-mint"><i style="background:#48c5b2"></i><p><b>Accent mint</b>#48c5b2</p></div>
+      <div class="sw" data-eid="sw-tint"><i style="background:#eef5f7"></i><p><b>Surface tint</b>#eef5f7</p></div>
+      <div class="sw" data-eid="sw-paper"><i style="background:#f5f8fa"></i><p><b>Page paper</b>#f5f8fa</p></div>
+      <div class="sw" data-eid="sw-slate"><i style="background:#40536b"></i><p><b>Lead slate</b>#40536b</p></div>
+      <div class="sw" data-eid="sw-muted"><i style="background:#52647a"></i><p><b>Muted text</b>#52647a</p></div>
+      <div class="sw" data-eid="sw-border"><i style="background:#dae3e9"></i><p><b>Hairline</b>#dae3e9</p></div>
+      <div class="sw" data-eid="sw-gold"><i style="background:#f8edca"></i><p><b>Caution tint</b>#f8edca</p></div>
+      <div class="sw" data-eid="sw-goldink"><i style="background:#76520a"></i><p><b>Caution ink</b>#76520a</p></div>
+      <div class="sw" data-eid="sw-white"><i style="background:#ffffff;box-shadow:inset 0 0 0 1px #e3eaee"></i><p><b>Paper white</b>#ffffff</p></div>
+    </div>
+    <p style="font-size:9px;color:#52647a;margin-bottom:20px">Teal on white holds 4.9:1 for text. Navy on mint holds 12.1:1. Caution gold is reserved for parked or open-timing labels and is never used alone to carry meaning.</p>
+    <div class="kicker" data-eid="k2">02 / Type scale</div>
+    <h2 data-eid="h2-2">One grotesque, four jobs</h2>
+    <div class="type" data-eid="typespec">
+      <div class="row"><span class="lbl">Cover title</span><span style="font-size:30px;font-weight:bold;letter-spacing:-.8px;color:#142a48">Opportunities 2027</span></div>
+      <div class="row"><span class="lbl">Section</span><span style="font-size:22px;font-weight:bold;color:#142a48">Concentrate effort, preserve options</span></div>
+      <div class="row"><span class="lbl">Sub-head</span><span style="font-size:12px;font-weight:bold;color:#0c8b82">Strategic asset</span></div>
+      <div class="row"><span class="lbl">Lead</span><span style="font-size:12px;color:#40536b">The 2027 to 2030 portfolio contains 115 candidate projects.</span></div>
+      <div class="row"><span class="lbl">Body</span><span style="font-size:10px;color:#17243a">Nine and a half point body copy at 1.42 line height for dense tables and notes.</span></div>
+      <div class="row"><span class="lbl">Kicker</span><span style="font-size:8px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:#0c8b82">01 / Executive readout</span></div>
+    </div>
+    <div class="kicker" data-eid="k3">03 / Page furniture</div>
+    <h2 data-eid="h2-3">Content page, stat row, cards, callout</h2>
+    <div class="stats" data-eid="stats">
+      <div class="stat" data-eid="stat-1"><b>115</b><span>candidate projects</span></div>
+      <div class="stat" data-eid="stat-2"><b>11</b><span>Tier A flagships</span></div>
+      <div class="stat" data-eid="stat-3"><b>5</b><span>strategic assets</span></div>
+      <div class="stat" data-eid="stat-4"><b>10-15</b><span>hours per week</span></div>
+    </div>
+    <div class="grid" data-eid="cards">
+      <div class="card" data-eid="card-1">
+        <h3 data-eid="card-1-h">Strategic-value index</h3>
+        <p data-eid="card-1-p">Ranks long-term portfolio value: agent governance first, then knowledge and context governance.</p>
+      </div>
+      <div class="card" data-eid="card-2">
+        <h3 data-eid="card-2-h">Delivery sequence</h3>
+        <p data-eid="card-2-p">Stages work against available time: Q1 packaging wedges, Q2 enterprise pilots, Q3 and Q4 scale.</p>
+      </div>
+    </div>
+    <div class="callout" data-eid="callout">
+      <b>Decision point:</b> the index ranks OP-ITG-013 first for strategic value, while the delivery sequence places it fifth after faster proof opportunities. Both labels are preserved.
+    </div>
+    <table data-eid="table">
+      <thead><tr><th>Tier</th><th>Opportunity</th><th>Role</th><th>Wave</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill">A - 1</span></td><td><b>OP-ITG-013</b> Enterprise AI Agent Governance</td><td>Govern agent inventory, identity and cost</td><td>Q2 pilots</td></tr>
+        <tr><td><span class="pill">A - 2</span></td><td><b>OP-ITG-014</b> Knowledge and Context Governance</td><td>Differentiate through information quality</td><td>Q2 pilots</td></tr>
+        <tr><td><span class="pill">A - 5</span></td><td><b>OP-ITG-015</b> Cryptographic Sovereignty</td><td>Specialist sovereign-information offer</td><td><span class="pill gold">Q3 - Q4</span></td></tr>
+        <tr><td><span class="pill">B</span></td><td><b>OP-HR-009</b> Human and Agent Workforce Model</td><td>Extend digital labour</td><td>Q3</td></tr>
+      </tbody>
+    </table>
+    <div class="footer" data-eid="footer">
+      <span>Layout reference for Opportunities 2027 portfolio documents</span>
+      <span>v1.0</span>
+    </div>
+  </div>
+</div>
+<script id="__design_behavior__">
+(function () {
+  var state = { display: '0', acc: '', op: '', screen: '' };
+  var disabled = false;
+
+  var BUILTINS = {
+    calc: function (a, op, b) {
+      a = parseFloat(a) || 0;
+      b = parseFloat(b) || 0;
+      var r = op === '+' ? a + b
+        : op === '-' ? a - b
+        : op === '*' ? a * b
+        : op === '/' ? (b ? a / b : 'Err')
+        : b;
+      return String(r);
+    },
+    nextDigit: function (cur, d) {
+      return (cur === '0' || cur === '' || cur == null) ? String(d) : String(cur) + String(d);
+    },
+    concat: function () {
+      return Array.prototype.join.call(arguments, '');
+    }
+  };
+
+  function tokenize(s) {
+    var t = [];
+    var i = 0;
+    var re = /\s*(?:('(?:[^'\\]|\\.)*')|(-?\d+\.?\d*)|(\$[A-Za-z_]\w*)|([A-Za-z_]\w*)|([(),]))/y;
+    while (i < s.length) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) throw new Error('bad token at ' + i);
+      i = re.lastIndex;
+      if (m[1] !== undefined) t.push({ k: 'str', v: m[1].slice(1, -1).replace(/\\(.)/g, '$1') });
+      else if (m[2] !== undefined) t.push({ k: 'num', v: m[2] });
+      else if (m[3] !== undefined) t.push({ k: 'ref', v: m[3].slice(1) });
+      else if (m[4] !== undefined) t.push({ k: 'id', v: m[4] });
+      else if (m[5] !== undefined) t.push({ k: 'p', v: m[5] });
+    }
+    return t;
+  }
+
+  function parseExpr(tk, pos) {
+    var tok = tk[pos.i];
+    if (!tok) throw new Error('unexpected end');
+    if (tok.k === 'str') { pos.i++; return { t: 'lit', v: tok.v }; }
+    if (tok.k === 'num') { pos.i++; return { t: 'lit', v: tok.v }; }
+    if (tok.k === 'ref') { pos.i++; return { t: 'ref', v: tok.v }; }
+    if (tok.k === 'id') {
+      pos.i++;
+      if (!(tok.v in BUILTINS)) throw new Error('unknown builtin: ' + tok.v);
+      if (tk[pos.i] && tk[pos.i].v === '(') {
+        pos.i++;
+        var args = [];
+        if (!(tk[pos.i] && tk[pos.i].v === ')')) {
+          do { args.push(parseExpr(tk, pos)); } while (tk[pos.i] && tk[pos.i].v === ',' && ++pos.i);
+        }
+        if (!(tk[pos.i] && tk[pos.i].v === ')')) throw new Error('missing )');
+        pos.i++;
+        return { t: 'call', fn: tok.v, args: args };
+      }
+      throw new Error('bare identifier');
+    }
+    throw new Error('unexpected token ' + JSON.stringify(tok));
+  }
+
+  function evalNode(n) {
+    if (n.t === 'lit') return n.v;
+    if (n.t === 'ref') return state[n.v];
+    if (n.t === 'call') return BUILTINS[n.fn].apply(null, n.args.map(evalNode));
+    throw new Error('bad node');
+  }
+
+  function evalExpr(src) {
+    var tk = tokenize(src);
+    var pos = { i: 0 };
+    var node = parseExpr(tk, pos);
+    if (pos.i !== tk.length) throw new Error('trailing tokens');
+    return evalNode(node);
+  }
+
+  function runCommands(str) {
+    str.split(';').forEach(function (cmd) {
+      cmd = cmd.trim();
+      if (!cmd) return;
+      var m = cmd.match(/^(set|append)\s+([A-Za-z_]\w*)\s*=\s*(.+)$/);
+      if (!m) return;
+      var val = evalExpr(m[3]);
+      if (m[1] === 'set') state[m[2]] = val;
+      else state[m[2]] = String(state[m[2]] || '') + String(val);
+    });
+  }
+
+  function defaultScreen() {
+    var first = document.querySelector('[data-screen]');
+    return first ? (first.getAttribute('data-screen') || 'home') : 'home';
+  }
+
+  function render() {
+    var bound = document.querySelectorAll('[data-bind]');
+    for (var i = 0; i < bound.length; i++) {
+      var v = state[bound[i].getAttribute('data-bind')];
+      bound[i].textContent = (v == null) ? '' : v;
+    }
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var j = 0; j < screens.length; j++) {
+      var match = screens[j].getAttribute('data-screen') === state.screen;
+      screens[j].style.display = match ? '' : 'none';
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (disabled) return;
+    var el = e.target.closest('[data-do]');
+    if (!el) return;
+    try {
+      runCommands(el.getAttribute('data-do'));
+      render();
+    } catch (err) {
+      /* swallow: invalid declarative behavior must not break the prototype */
+    }
+  });
+
+  window.addEventListener('message', function (e) {
+    var msg = e.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'design:edit-on') disabled = true;
+    else if (msg.type === 'design:edit-off') disabled = false;
+  });
+
+  function init() {
+    if (!state.screen) state.screen = defaultScreen();
+    render();
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    init();
+  } else {
+    window.addEventListener('DOMContentLoaded', init);
+  }
+})();
+</script><script id="__doc_pages__">(function(){
+  if (window.__pandaPages || window.parent === window) return;
+  window.__pandaPages = true;
+  var SPACER = "data-pandaos-page-spacer";
+  var MODE_ATTR = "data-pandaos-pages";
+  var STYLE_ID = "__doc_pages_style__";
+  var LAYER_ID = "__doc_pages_layer__";
+  var RUNTIME_IDS = {"__doc_pages__":1,"__doc_pages_style__":1,"__doc_pages_layer__":1};
+  var GAP = 24;
+  var MESSAGE = "pandaos:pages";
+  var pageGeometryFrom = (function pageGeometryFrom(size, margins) {
+  const PX_PER = { px: 1, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, q: 96 / 101.6, pt: 96 / 72, pc: 16 };
+  const NAMED = {
+    a3: [297, 420],
+    a4: [210, 297],
+    a5: [148, 210],
+    b4: [250, 353],
+    b5: [176, 250],
+    letter: [215.9, 279.4],
+    legal: [215.9, 355.6],
+    ledger: [279.4, 431.8]
+  };
+  const DEFAULT_MARGIN = 48;
+  const MM = 96 / 25.4;
+  function lengthPx(value2) {
+    const trimmed2 = value2.trim();
+    const m = /^(-?\d*\.?\d+)([a-z]*)/i.exec(trimmed2);
+    if (!m || m[0].length !== trimmed2.length) return null;
+    const n = parseFloat(m[1]);
+    if (n === 0 && !m[2]) return 0;
+    const per = PX_PER[m[2].toLowerCase()];
+    return per && Number.isFinite(n) ? n * per : null;
+  }
+  let width = 210 * MM;
+  let height = 297 * MM;
+  let landscape = false;
+  const lengths = [];
+  const words2 = (size || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  for (const word of words2) {
+    if (word === "landscape") landscape = true;
+    else if (NAMED[word]) {
+      width = NAMED[word][0] * MM;
+      height = NAMED[word][1] * MM;
+    } else {
+      const px2 = lengthPx(word);
+      if (px2 != null && px2 > 0) lengths.push(px2);
+    }
+  }
+  if (lengths.length === 1) {
+    width = lengths[0];
+    height = lengths[0];
+  }
+  if (lengths.length >= 2) {
+    width = lengths[0];
+    height = lengths[1];
+  }
+  if (landscape && width < height) {
+    const w = width;
+    width = height;
+    height = w;
+  }
+  const side = (i) => {
+    const px2 = lengthPx(margins[i] || "");
+    return px2 != null && px2 >= 0 ? px2 : DEFAULT_MARGIN;
+  };
+  const margin = { top: side(0), right: side(1), bottom: side(2), left: side(3) };
+  if (margin.left + margin.right > width - 96) {
+    margin.left = DEFAULT_MARGIN;
+    margin.right = DEFAULT_MARGIN;
+  }
+  if (margin.top + margin.bottom > height - 96) {
+    margin.top = DEFAULT_MARGIN;
+    margin.bottom = DEFAULT_MARGIN;
+  }
+  return { width, height, margin };
+});
+  var pagesFrame = (function pagesFrame(page2, gap) {
+  const contentHeight = Math.max(1, page2.height - page2.margin.top - page2.margin.bottom);
+  return { offset: gap + page2.margin.top, pitch: page2.height + gap, contentHeight };
+});
+  var pageBreakShift = (function pageBreakShift(top, bottom, frame2) {
+  const TOLERANCE = 0.5;
+  const index2 = Math.max(0, Math.floor((top - frame2.offset + TOLERANCE) / frame2.pitch));
+  const start = frame2.offset + index2 * frame2.pitch;
+  const end2 = start + frame2.contentHeight;
+  const next = start + frame2.pitch;
+  if (top >= end2 - TOLERANCE) return next - top;
+  if (top < start - TOLERANCE) return start - top;
+  if (bottom <= end2 + TOLERANCE) return 0;
+  if (bottom - top > frame2.contentHeight + TOLERANCE) return -1;
+  return next - top;
+});
+  var pageCountFor = (function pageCountFor(contentBottom, frame2) {
+  if (!(contentBottom > frame2.offset)) return 1;
+  return Math.max(1, Math.floor((contentBottom - frame2.offset - 1) / frame2.pitch) + 1);
+});
+  var mode = null, page = null, sheetColor = '#ffffff', timer = 0, lastHeight = -1, mo = null, ro = null;
+  var de = document.documentElement;
+
+  function rulesOf(holder){ try { return holder.cssRules || []; } catch (_) { return []; } }
+  // The sheet size and margins from the document's @page rule, wherever it sits.
+  function readPage(){
+    var size = '', margins = ['', '', '', ''], sides = ['top', 'right', 'bottom', 'left'];
+    function walk(rules){
+      for (var i = 0; i < rules.length; i++){
+        var r = rules[i];
+        if (r.type === 6 && !r.selectorText){
+          size = r.style.getPropertyValue('size') || size;
+          for (var m = 0; m < 4; m++){ var v = r.style.getPropertyValue('margin-' + sides[m]); if (v) margins[m] = v; }
+        } else if (r.cssRules && r.type !== 1){
+          walk(rulesOf(r));
+        }
+      }
+    }
+    var sheets = document.styleSheets || [];
+    for (var s = 0; s < sheets.length; s++) walk(rulesOf(sheets[s]));
+    return pageGeometryFrom(size, margins);
+  }
+  // A document that already draws its sheets: a box as wide as the paper, as tall as one page.
+  function drawsOwnSheets(g){
+    if (!document.body) return false;
+    var boxes = document.body.querySelectorAll('body > *, body > * > *, body > * > * > *');
+    for (var i = 0; i < boxes.length && i < 400; i++){
+      var r = boxes[i].getBoundingClientRect();
+      if (Math.abs(r.width - g.width) > 8) continue;
+      var cs = getComputedStyle(boxes[i]);
+      if (Math.abs(parseFloat(cs.minHeight) - g.height) <= 12 || Math.abs(r.height - g.height) <= 12) return true;
+    }
+    return false;
+  }
+  function opaque(c){ return c && c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)' ? c : ''; }
+  // The page's own colour, which the sheets carry once the page itself is cleared.
+  function readSheetColor(){
+    var held = de.getAttribute(MODE_ATTR);
+    if (held) de.removeAttribute(MODE_ATTR);
+    var c = opaque(document.body && getComputedStyle(document.body).backgroundColor) || opaque(getComputedStyle(de).backgroundColor) || '#ffffff';
+    if (held) de.setAttribute(MODE_ATTR, held);
+    return c;
+  }
+  function applyStyle(){
+    var g = page, cw = g.width - g.margin.left - g.margin.right;
+    var el = document.getElementById(STYLE_ID);
+    if (!el){ el = document.createElement('style'); el.id = STYLE_ID; (document.head || de).appendChild(el); }
+    el.textContent =
+      'html[' + MODE_ATTR + '="screen"]{box-sizing:content-box!important;width:' + cw + 'px!important;min-width:0!important;max-width:none!important;border:0!important;margin:0 auto!important;padding:' + (GAP + g.margin.top) + 'px ' + g.margin.right + 'px 0 ' + g.margin.left + 'px!important;position:relative!important;background:transparent!important}' +
+      'html[' + MODE_ATTR + '="screen"] body{background:transparent!important}' +
+      '#' + LAYER_ID + '{position:absolute;left:0;top:0;width:' + g.width + 'px;pointer-events:none;z-index:-1}' +
+      '#' + LAYER_ID + '>div{position:absolute;left:0;width:' + g.width + 'px;height:' + g.height + 'px;box-shadow:0 1px 3px rgba(9,9,11,.10),0 10px 28px rgba(9,9,11,.14)}';
+  }
+  function drawSheets(count){
+    var layer = document.getElementById(LAYER_ID);
+    if (!layer){ layer = document.createElement('div'); layer.id = LAYER_ID; layer.setAttribute('aria-hidden', 'true'); de.appendChild(layer); }
+    while (layer.children.length > count) layer.removeChild(layer.lastChild);
+    while (layer.children.length < count) layer.appendChild(document.createElement('div'));
+    for (var i = 0; i < count; i++){
+      layer.children[i].style.top = (GAP + i * (page.height + GAP)) + 'px';
+      layer.children[i].style.background = sheetColor;
+    }
+    layer.style.height = (GAP + count * (page.height + GAP)) + 'px';
+  }
+
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, TEMPLATE: 1, NOSCRIPT: 1, TITLE: 1, BASE: 1 };
+  var PAGE_BREAKS = { page: 1, always: 1, left: 1, right: 1, recto: 1, verso: 1 };
+  function removeSpacers(){
+    var old = document.querySelectorAll('[' + SPACER + ']');
+    for (var i = 0; i < old.length; i++) if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
+  }
+  function spacerHeight(){
+    var total = 0, all = document.querySelectorAll('[' + SPACER + ']');
+    for (var i = 0; i < all.length; i++) total += all[i].getBoundingClientRect().height;
+    return total;
+  }
+  // The body's height without the moves, to tell a real content change from the runtime's own.
+  function naturalHeight(){ return document.body ? document.body.scrollHeight - spacerHeight() : 0; }
+  function box(el){
+    var r = el.getBoundingClientRect(), y = window.scrollY || window.pageYOffset || 0;
+    return { top: r.top + y, bottom: r.bottom + y, height: r.height };
+  }
+  function skipped(el){
+    return SKIP_TAGS[el.tagName] || el.hasAttribute(SPACER) || (el.id && RUNTIME_IDS[el.id]);
+  }
+  function isBlockLevel(cs){
+    var d = cs.display;
+    return d !== 'none' && d.indexOf('inline') !== 0 && d !== 'contents' && cs.position !== 'absolute' && cs.position !== 'fixed';
+  }
+  // A container whose children stack top to bottom, at least one of them a block of its own.
+  function canEnter(el, cs){
+    if (!el.firstElementChild) return false;
+    var d = cs.display;
+    var stacks = d === 'block' || d === 'flow-root' || d === 'list-item' || d === 'table' ||
+      d === 'table-row-group' || d === 'table-header-group' || d === 'table-footer-group' ||
+      ((d === 'flex' || d === 'inline-flex') && cs.flexDirection.indexOf('column') === 0 && cs.flexWrap === 'nowrap') ||
+      // A one-column grid is a stack too: a spacer in it takes a row of its own.
+      ((d === 'grid' || d === 'inline-grid') && cs.gridAutoFlow.indexOf('column') === -1 && cs.gridTemplateColumns.trim().split(/\s+/).length === 1);
+    if (!stacks) return false;
+    // Text in two or more columns flows between them: a spacer inside would reshuffle them.
+    if (cs.columnWidth !== 'auto' || (cs.columnCount !== 'auto' && cs.columnCount !== '1')) return false;
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling){
+      if (!skipped(c) && isBlockLevel(getComputedStyle(c))) return true;
+    }
+    return false;
+  }
+  function wantsBreak(a, b){ return !!(PAGE_BREAKS[a] || PAGE_BREAKS[b]); }
+  function keepsWithNext(el){
+    if (/^H[1-6]/.test(el.tagName)) return true;
+    var cs = getComputedStyle(el);
+    return cs.breakAfter === 'avoid' || cs.breakAfter === 'avoid-page' || cs.pageBreakAfter === 'avoid';
+  }
+  function makeSpacer(before){
+    var outer, sized;
+    if (before.tagName === 'TR'){
+      outer = document.createElement('tr');
+      sized = document.createElement('td');
+      sized.colSpan = 1000;
+      sized.style.cssText = 'padding:0;border:0;margin:0;background:none;';
+      outer.appendChild(sized);
+    } else {
+      outer = document.createElement('div');
+      sized = outer;
+      outer.style.cssText = 'display:block;margin:0;padding:0;border:0;flex:none;';
+    }
+    outer.setAttribute(SPACER, '');
+    outer.setAttribute('aria-hidden', 'true');
+    before.parentNode.insertBefore(outer, before);
+    return sized;
+  }
+  // The start of the page after the one 'top' is on.
+  function nextPageStart(top, frame){
+    var index = Math.max(0, Math.floor((top - frame.offset + 0.5) / frame.pitch));
+    return frame.offset + (index + 1) * frame.pitch;
+  }
+  function isPageStart(top, frame){
+    var index = Math.max(0, Math.floor((top - frame.offset + 0.5) / frame.pitch));
+    return Math.abs(top - (frame.offset + index * frame.pitch)) < 2;
+  }
+  // Moves 'el' down to 'target'. Margins around a spacer collapse differently than they did
+  // without it, so the spacer is measured again and corrected until the block lands.
+  function moveTo(el, target){
+    var sized = makeSpacer(el), height = Math.max(0, target - box(el).top);
+    sized.style.height = height + 'px';
+    for (var k = 0; k < 4; k++){
+      var miss = target - box(el).top;
+      if (Math.abs(miss) < 0.5) break;
+      height = Math.max(0, height + miss);
+      sized.style.height = height + 'px';
+    }
+  }
+  function placeChildren(container, frame, state){
+    for (var el = container.firstElementChild; el; el = el.nextElementSibling){
+      if (skipped(el)) continue;
+      var cs = getComputedStyle(el);
+      if (!isBlockLevel(cs)) continue;
+      var b = box(el);
+      if (b.height <= 0) continue;
+      if ((state.forced || wantsBreak(cs.breakBefore, cs.pageBreakBefore)) && state.prev && !isPageStart(b.top, frame)){
+        moveTo(el, nextPageStart(b.top, frame));
+        b = box(el);
+      }
+      state.forced = false;
+      var shift = pageBreakShift(b.top, b.bottom, frame);
+      var avoidsInside = cs.breakInside === 'avoid' || cs.breakInside === 'avoid-page' || cs.pageBreakInside === 'avoid';
+      // A container taller than a page is entered, and so is one that starts with room left on
+      // its page: it fills that room first instead of leaving it empty.
+      var enters = canEnter(el, cs) && (shift < 0 || (shift > 0 && !avoidsInside && b.top < nextPageStart(b.top, frame) - frame.pitch + frame.contentHeight - 1));
+      if (enters){
+        placeChildren(el, frame, state);
+      } else {
+        if (shift > 0){
+          var lead = state.prev;
+          var pb = lead && box(lead);
+          // A heading never ends a page on its own: it goes along when it sits on the same page.
+          if (lead && keepsWithNext(lead) && pb.top >= b.top - frame.contentHeight && nextPageStart(pb.top, frame) === nextPageStart(b.top, frame) && b.bottom - pb.top <= frame.contentHeight && !isPageStart(pb.top, frame)){
+            moveTo(lead, nextPageStart(pb.top, frame));
+          } else {
+            moveTo(el, b.top + shift);
+          }
+        }
+        state.prev = el;
+      }
+      if (wantsBreak(cs.breakAfter, cs.pageBreakAfter)) state.forced = true;
+    }
+  }
+  // Lays the whole flow out for 'frame' from scratch. Pages it fills.
+  function placeAll(frame){
+    removeSpacers();
+    placeChildren(document.body, frame, { prev: null, forced: false });
+    var cs = getComputedStyle(document.body);
+    var end = box(document.body).bottom + (parseFloat(cs.marginBottom) || 0);
+    return pageCountFor(end, frame);
+  }
+
+  function post(){
+    try { parent.postMessage({ __pandaos: MESSAGE, pageWidth: page.width }, '*'); } catch (_) {}
+  }
+  function paginate(){
+    timer = 0;
+    if (!document.body || mode !== 'screen') return;
+    if (mo) mo.disconnect();
+    try {
+      drawSheets(placeAll(pagesFrame(page, GAP)));
+      lastHeight = naturalHeight();
+    } finally { observe(); }
+    post();
+    // The canvas and the editor read geometry on scroll: content just moved under them.
+    try { window.dispatchEvent(new Event('scroll')); } catch (_) {}
+  }
+  function schedule(){ if (!timer) timer = setTimeout(paginate, 120); }
+  function isOwn(node){
+    var el = node && node.nodeType === 1 ? node : node && node.parentElement;
+    return !!(el && el.closest && el.closest('[' + SPACER + '],#' + LAYER_ID));
+  }
+  function observe(){
+    if (!mo) mo = new MutationObserver(function(records){
+      for (var i = 0; i < records.length; i++){
+        var rec = records[i];
+        var own = isOwn(rec.target);
+        for (var a = 0; !own && a < rec.addedNodes.length; a++) own = isOwn(rec.addedNodes[a]);
+        for (var b = 0; !own && b < rec.removedNodes.length; b++) own = rec.removedNodes[b].nodeType === 1 && rec.removedNodes[b].hasAttribute(SPACER);
+        if (!own){ schedule(); return; }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    if (!ro && typeof ResizeObserver !== 'undefined'){
+      ro = new ResizeObserver(function(){ if (Math.abs(naturalHeight() - lastHeight) >= 1) schedule(); });
+      ro.observe(document.body);
+    }
+  }
+  function boot(){
+    if (mode || !document.body) return;
+    page = readPage();
+    if (drawsOwnSheets(page)){ mode = 'self'; de.setAttribute(MODE_ATTR, 'self'); post(); return; }
+    sheetColor = readSheetColor();
+    applyStyle();
+    mode = 'screen';
+    de.setAttribute(MODE_ATTR, 'screen');
+    paginate();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    window.addEventListener('load', schedule);
+  }
+  // A tweak can repaint the page colour, which the sheets carry once the page itself is cleared.
+  window.addEventListener('message', function(ev){
+    var d = ev.data;
+    if (!d || d.type !== "od:applyVars" || mode !== 'screen') return;
+    setTimeout(function(){ sheetColor = readSheetColor(); paginate(); }, 0);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();</script></body>
+</html>

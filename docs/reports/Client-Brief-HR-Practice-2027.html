@@ -4,483 +4,780 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBa Consult — HR Practice Brief 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    @page { size: A4 portrait; margin: 8mm 10mm; }
+    @page {
+      size: A4 portrait;
+      margin: 8mm 9mm;
+    }
 
     :root {
-      --navy-dark:    #0D1B2A;
-      --navy-primary: #1F4E79;
-      --cyan-accent:  #00A8E8;
-      --teal:         #0C8B82;
-      --amber:        #D97706;
-      --green:        #15803D;
-      --slate-bg:     #F2F5F9;
-      --slate-border: #CBD5E1;
-      --text-main:    #0F172A;
-      --text-muted:   #475569;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50:  #F8FAFC;
+
+      --blue-primary: #1E40AF;
+      --blue-accent:  #0284C7;
+      --cyan-bright:  #00D2D3;
+      --crimson-dark: #831843;
+      --crimson-bar:  #BE123C;
+      --crimson-bg:   #FFF1F2;
+      --crimson-border: #FFE4E6;
+      --amber-dark:   #92400E;
+      --amber-bg:     #FEF3C7;
+      --green-dark:   #065F46;
+      --green-bg:     #D1FAE5;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-main);
-      background: #fff;
-      font-size: 8pt;
-      line-height: 1.3;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background: #E2E8F0;
+      font-size: 7.6pt;
+      line-height: 1.32;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    .page { width: 100%; max-width: 790px; margin: 0 auto; padding: 2mm 0; }
-
-    /* ── HEADER ── */
-    .header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
-      color: #fff;
-      border-radius: 6px 6px 0 0;
-      padding: 11px 16px 10px;
-      border-bottom: 3px solid var(--cyan-accent);
+    .page {
+      width: 100%;
+      max-width: 810px;
+      margin: 12px auto;
+      background: #fff;
+      padding: 18px 22px;
+      border-radius: 6px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 0;
+      flex-direction: column;
+      gap: 7px;
     }
-    .header-left { flex: 1; }
+
+    @media print {
+      body { background: #fff; }
+      .page {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        max-width: 100%;
+        border-radius: 0;
+      }
+    }
+
+    /* ── TYPOGRAPHY UTILS ── */
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .kicker {
-      font-size: 6.5pt;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--cyan-accent);
-      margin-bottom: 3px;
-    }
-    .title { font-size: 15pt; font-weight: 700; line-height: 1.1; }
-    .subtitle { font-size: 8pt; color: #CBD5E1; margin-top: 3px; }
-    .header-right {
-      text-align: right;
-      font-size: 7pt;
-      color: #CBD5E1;
-      white-space: nowrap;
-      padding-top: 2px;
-    }
-    .header-right strong { color: #FFFFFF; display: block; font-size: 8pt; }
-
-    /* ── INTRO BAND ── */
-    .intro-band {
-      background: var(--slate-bg);
-      border-left: 4px solid var(--cyan-accent);
-      padding: 8px 14px;
-      font-size: 7.8pt;
-      color: var(--text-main);
-      margin-bottom: 8px;
-      border-radius: 0 0 4px 4px;
-    }
-    .intro-band .stat {
-      font-weight: 700;
-      color: var(--navy-primary);
-    }
-
-    /* ── SECTION LABEL ── */
-    .section-label {
       font-size: 6.3pt;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--navy-primary);
-      border-bottom: 1.5px solid var(--cyan-accent);
-      padding-bottom: 2px;
-      margin: 9px 0 5px;
+      color: #38BDF8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* ── TIER A CARDS ── */
-    .tier-a-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-    .card {
-      border: 1px solid var(--slate-border);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-    .card-head {
-      background: var(--navy-primary);
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, var(--slate-900) 0%, #1A2E4C 100%);
       color: #fff;
-      padding: 5px 8px 4px;
-    }
-    .card-id {
-      font-size: 6pt;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--cyan-accent);
-      margin-bottom: 1px;
-    }
-    .card-title { font-size: 7.8pt; font-weight: 700; line-height: 1.2; }
-    .card-for { font-size: 6.5pt; color: #CBD5E1; margin-top: 2px; }
-    .card-body { padding: 6px 8px; font-size: 7.3pt; color: var(--text-muted); background: #fff; }
-    .card-body p { margin-bottom: 3px; }
-    .card-body p:last-child { margin-bottom: 0; }
-    .card-pain { color: var(--text-main); font-weight: 600; font-size: 7.2pt; }
-    .card-foot {
-      background: var(--slate-bg);
-      padding: 4px 8px;
+      border-radius: 6px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 6.5pt;
-      border-top: 1px solid var(--slate-border);
+      border-bottom: 2.5px solid var(--blue-accent);
+      position: relative;
     }
-    .price { font-weight: 700; color: var(--navy-primary); }
-    .weeks { color: var(--text-muted); }
-
-    /* ── TWO-COL LAYOUT ── */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; }
-
-    /* ── TIER B TABLE ── */
-    .service-table { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
-    .service-table thead tr { background: var(--navy-primary); color: #fff; }
-    .service-table th { padding: 4px 7px; text-align: left; font-size: 6.5pt; font-weight: 700; letter-spacing: 0.4px; }
-    .service-table tbody tr:nth-child(even) { background: var(--slate-bg); }
-    .service-table tbody tr:nth-child(odd)  { background: #fff; }
-    .service-table td { padding: 4px 7px; border-bottom: 1px solid var(--slate-border); vertical-align: top; }
-    .service-table td:first-child { font-weight: 600; color: var(--navy-primary); white-space: nowrap; }
-    .pill-id {
-      display: inline-block;
-      background: var(--navy-dark);
-      color: var(--cyan-accent);
-      border-radius: 3px;
-      padding: 0 3px;
-      font-size: 5.8pt;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-right: 3px;
-      vertical-align: middle;
-    }
-
-    /* ── CHAIN / FLOW ── */
-    .flow-box {
-      background: var(--navy-dark);
-      border-radius: 5px;
-      padding: 7px 11px;
-      font-size: 6.8pt;
+    .header-left { flex: 1; }
+    .title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      margin: 2px 0 3px;
       color: #FFFFFF;
     }
-    .flow-box .flow-row { margin-bottom: 3px; }
-    .flow-box .flow-row:last-child { margin-bottom: 0; }
-    .flow-node {
-      display: inline-block;
-      background: var(--navy-primary);
-      color: var(--cyan-accent);
-      border-radius: 3px;
-      padding: 1px 5px;
-      font-weight: 700;
-      font-size: 6.5pt;
+    .subtitle {
+      font-size: 7.3pt;
+      color: #CBD5E1;
+      line-height: 1.25;
+      max-width: 530px;
     }
-    .flow-arrow { color: var(--cyan-accent); margin: 0 3px; }
-    .flow-label { color: #E2E8F0; font-size: 6.3pt; }
+    .header-right {
+      text-align: right;
+      font-size: 6.8pt;
+      color: #94A3B8;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      padding-left: 14px;
+    }
+    .header-right strong {
+      color: #FFFFFF;
+      font-size: 8.4pt;
+      display: block;
+      font-weight: 700;
+    }
+    .zero-cap-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      color: #38BDF8;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 6.2pt;
+      font-weight: 700;
+    }
 
-    /* ── REG TABLE ── */
-    .reg-table { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
-    .reg-table thead tr { background: #7F1D1D; color: #fff; }
-    .reg-table th { padding: 4px 7px; font-size: 6.5pt; font-weight: 700; letter-spacing: 0.4px; text-align: left; }
-    .reg-table tbody tr:nth-child(even) { background: #FEF2F2; }
-    .reg-table tbody tr:nth-child(odd)  { background: #fff; }
-    .reg-table td { padding: 4px 7px; border-bottom: 1px solid #FECACA; vertical-align: top; }
-    .reg-table td.deadline { font-weight: 700; color: #991B1B; white-space: nowrap; }
+    /* ── STAT INTRO BANNER ── */
+    .intro-band {
+      background: #F8FAFC;
+      border: 1px solid var(--slate-200);
+      border-left: 3.5px solid var(--blue-accent);
+      padding: 6px 12px;
+      font-size: 7.1pt;
+      color: var(--slate-700);
+      border-radius: 4px;
+      line-height: 1.32;
+    }
+    .intro-band strong { color: var(--slate-900); font-weight: 700; }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-size: 6.3pt;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--slate-800);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 3px;
+    }
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--slate-200);
+    }
+    .section-label span.badge-num {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+      padding: 0 4px;
+      border-radius: 3px;
+      font-size: 5.8pt;
+    }
+
+    /* ── TIER A GRID (3 CARDS) ── */
+    .tier-a-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .card {
+      border: 1px solid var(--slate-200);
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .card-head {
+      background: var(--slate-800);
+      color: #fff;
+      padding: 6px 9px 5px;
+      border-bottom: 2px solid var(--blue-accent);
+    }
+    .card.reg .card-head {
+      background: linear-gradient(135deg, #4C0519 0%, #881337 100%);
+      border-bottom: 2px solid #E11D48;
+    }
+    .card-id-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .card-id {
+      font-size: 5.8pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #38BDF8;
+      text-transform: uppercase;
+    }
+    .card.reg .card-id { color: #FDA4AF; }
+    .card-badge {
+      font-size: 5.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .card.reg .card-badge { background: #E11D48; color: #fff; }
+    .card-title {
+      font-size: 7.7pt;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+    .card-for {
+      font-size: 6.2pt;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+    .card.reg .card-for { color: #FECDD3; }
+    .card-body {
+      padding: 6px 9px;
+      font-size: 6.8pt;
+      color: var(--slate-600);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      background: #FFFFFF;
+    }
+    .card-pain {
+      color: var(--slate-900);
+      font-weight: 600;
+      line-height: 1.25;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+    .card-desc {
+      line-height: 1.26;
+      color: var(--slate-600);
+    }
+    .card-foot {
+      background: var(--slate-50);
+      padding: 4px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.4pt;
+      border-top: 1px solid var(--slate-200);
+    }
+    .price { font-weight: 700; color: var(--slate-900); }
+    .weeks { color: var(--slate-500); font-weight: 500; }
+
+    /* ── TWO-COLUMN SPLIT ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 9px;
+    }
+
+    /* ── MODERN TABLES ── */
+    .dense-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 6.7pt;
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .dense-table thead tr {
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+    .dense-table th {
+      padding: 3.5px 6px;
+      font-weight: 700;
+      font-size: 5.9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+    }
+    .dense-table td {
+      padding: 3px 6px;
+      border-bottom: 1px solid #EDF2F7;
+      vertical-align: middle;
+      color: var(--slate-700);
+    }
+    .dense-table tr:last-child td { border-bottom: none; }
+    .dense-table tr:nth-child(even) td { background: #FAFCFF; }
+    .td-service { font-weight: 600; color: var(--slate-900); }
+    .td-right { text-align: right; }
+    .pill-id {
+      display: inline-block;
+      background: var(--slate-100);
+      color: var(--blue-primary);
+      border: 1px solid #CBD5E1;
+      border-radius: 3px;
+      padding: 0 3px;
+      font-size: 5.6pt;
+      font-weight: 700;
+      margin-right: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── FLOW SCHEMATIC ── */
+    .flow-card {
+      background: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-radius: 5px;
+      padding: 7px 9px;
+      color: #E2E8F0;
+      font-size: 6.4pt;
+    }
+    .flow-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .flow-line:last-child { margin-bottom: 0; }
+    .flow-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #1E293B;
+      color: #38BDF8;
+      border: 1px solid #334155;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-weight: 700;
+      font-size: 5.8pt;
+    }
+    .flow-badge.target {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: #0284C7;
+      color: #E0F2FE;
+    }
+    .flow-badge.green {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #059669;
+      color: #A7F3D0;
+    }
+    .flow-badge.red {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #DC2626;
+      color: #FECDD3;
+    }
+    .flow-arrow {
+      color: #64748B;
+      font-size: 6.5pt;
+      font-weight: 700;
+    }
+    .flow-note {
+      color: #94A3B8;
+      font-size: 6.1pt;
+      margin-left: 2px;
+    }
+
+    /* ── REGULATORY TABLE ── */
+    .reg-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 6.6pt;
+      border: 1px solid var(--crimson-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .reg-table thead tr {
+      background: var(--crimson-bg);
+      color: var(--crimson-dark);
+    }
+    .reg-table th {
+      padding: 3.5px 6px;
+      font-size: 5.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--crimson-border);
+      text-align: left;
+    }
+    .reg-table td {
+      padding: 3px 6px;
+      border-bottom: 1px solid #FFF1F2;
+      color: var(--slate-800);
+      vertical-align: middle;
+    }
+    .reg-table tr:last-child td { border-bottom: none; }
+    .reg-table .deadline {
+      font-weight: 700;
+      color: #BE123C;
+      white-space: nowrap;
+    }
 
     /* ── FOOTER ── */
     .footer {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
-      color: #CBD5E1;
-      border-radius: 0 0 6px 6px;
-      padding: 7px 14px;
+      background: var(--slate-900);
+      color: #94A3B8;
+      border-radius: 5px;
+      padding: 7px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 6.8pt;
-      margin-top: 8px;
-      border-top: 2px solid var(--cyan-accent);
+      border-top: 2px solid var(--blue-accent);
+      margin-top: 1px;
     }
-    .footer strong { color: #FFFFFF; }
-    .footer .cta {
-      background: var(--cyan-accent);
-      color: var(--navy-dark);
+    .footer strong { color: #FFFFFF; font-weight: 700; }
+    .footer-left { font-size: 6.3pt; line-height: 1.25; }
+    .disclaimer { color: #64748B; font-size: 5.8pt; margin-top: 1px; }
+    .cta-btn {
+      background: #0284C7;
+      color: #FFFFFF;
       font-weight: 700;
-      font-size: 7pt;
-      padding: 4px 11px;
+      font-size: 6.7pt;
+      padding: 5px 12px;
       border-radius: 4px;
       text-decoration: none;
-    }
-
-    /* ── BADGE ── */
-    .badge {
-      display: inline-block;
-      border-radius: 3px;
-      padding: 1px 5px;
-      font-size: 6pt;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      vertical-align: middle;
-    }
-    .badge-green  { background: #DCFCE7; color: #15803D; }
-    .badge-amber  { background: #FEF9C3; color: #92400E; }
-    .badge-red    { background: #FEE2E2; color: #991B1B; }
-
-    @media print {
-      body { font-size: 7.6pt; }
-      .page { padding: 0; }
+      white-space: nowrap;
+      transition: background 0.15s ease;
+      letter-spacing: 0.2px;
+      box-shadow: 0 1px 4px rgba(2, 132, 199, 0.4);
     }
   </style>
 </head>
 <body>
+
 <div class="page">
 
   <!-- HEADER -->
-  <div class="header">
+  <header class="header">
     <div class="header-left">
-      <div class="kicker">Management Consulting · Human Resources Practice</div>
-      <div class="title">Building the AI-Ready Workforce</div>
-      <div class="subtitle">16 HR services for CHROs, CPOs, and People Leaders who must move from AI pilots to operating-model reality — without working capital.</div>
+      <div class="kicker">Management Consulting · HR Practice Group</div>
+      <h1 class="title">Building the AI-Ready Workforce</h1>
+      <div class="subtitle">16 high-impact HR advisory packages for CHROs, CPOs, and People Leaders scaling digital labour from pilots to operating reality — without front-loaded capital.</div>
     </div>
     <div class="header-right">
       <strong>CBa Consult</strong>
-      Menno Drescher, Director<br/>
-      December 2026<br/>
-      <span style="color:var(--cyan-accent); font-weight:700">$0 Working Capital</span>
+      Menno Drescher, Practice Director<br/>
+      Briefing Cycle: 2027<br/>
+      <span class="zero-cap-pill">$0 Working Capital Model</span>
     </div>
+  </header>
+
+  <!-- INTRO CALLOUT -->
+  <section class="intro-band">
+    <strong>Executive Context:</strong> Over <strong>80% of C-suite executives</strong> cite workforce readiness and operating friction — not algorithmic capability — as the primary blocker to AI ROI (Accenture Global Study, 2,000 C-Suite). Core risks: skill decay outstrips standard hiring, un-redesigned legacy workflows, unmanaged digital agent sprawl, and imminent EU Equal Pay liabilities by July 2027.
+  </section>
+
+  <!-- TIER A SECTION -->
+  <div class="section-label">
+    <span>Tier A — Flagship Operating Model Engagements</span>
+    <span class="badge-num">Q1–Q2 2027 Target</span>
   </div>
 
-  <!-- INTRO BAND -->
-  <div class="intro-band">
-    <span class="stat">Over 80% of executives</span> delay or limit AI initiatives because of people and data foundations — not the technology (Accenture, 2,000 C-suite, 15 countries, 2026). The gap is skills that decay faster than hiring replaces them, workflows that were digitised but never redesigned, a workforce split between humans and agents with no operating model, and pay structures that become legal liability by July 2027.
-  </div>
-
-  <!-- TIER A -->
-  <div class="section-label">Tier A — Priority Engagements · Q1–Q2 2027</div>
   <div class="tier-a-grid">
-
     <!-- Card 1 -->
     <div class="card">
       <div class="card-head">
-        <div class="card-id">OP-HR-009 · Operating Model</div>
-        <div class="card-title">Human + Agent Workforce Operating Model</div>
-        <div class="card-for">CHRO · COO · Chief AI Officer · Medium &amp; Large</div>
+        <div class="card-id-line">
+          <span class="card-id mono">OP-HR-009</span>
+          <span class="card-badge">Operating Model</span>
+        </div>
+        <div class="card-title">Human + Agent Workforce Model</div>
+        <div class="card-for">CHRO · COO · Chief AI Officer</div>
       </div>
       <div class="card-body">
-        <p class="card-pain">Copilot pilots show time savings but EBIT impact is invisible — jobs and approval rights were never redesigned for digital labor.</p>
-        <p>Delivers a governed operating model: which tasks agents own, which require human supervision, and which stay human-only. Named accountability gates and blended productivity KPIs tied to P&amp;L.</p>
+        <p class="card-pain">Copilot &amp; GenAI pilots deliver micro-efficiencies, but visible P&amp;L impact remains flat because authority lines were never redesigned for autonomous digital workers.</p>
+        <p class="card-desc">Delivers a full decision rights matrix: tasks agents own, human-in-the-loop audit gates, and human-only escalations. Establishes blended productivity metrics tied straight to operating margin.</p>
       </div>
       <div class="card-foot">
-        <span class="price">€3,000 – €10,000</span>
-        <span class="weeks">6–10 weeks</span>
+        <span class="price mono">€3,000 – €10,000</span>
+        <span class="weeks mono">6–10 wks</span>
       </div>
     </div>
 
     <!-- Card 2 -->
     <div class="card">
       <div class="card-head">
-        <div class="card-id">OP-HR-014 · 90-Day Sprint</div>
+        <div class="card-id-line">
+          <span class="card-id mono">OP-HR-014</span>
+          <span class="card-badge">90-Day Sprint</span>
+        </div>
         <div class="card-title">HR Workflow Redesign Sprint</div>
-        <div class="card-for">CHRO · VP HR Operations · Medium &amp; Large</div>
+        <div class="card-for">CHRO · VP HR Operations</div>
       </div>
       <div class="card-body">
-        <p class="card-pain">Transformation investments produce training courses without redesigning the work — the "transformation paradox."</p>
-        <p>One business-critical HR workflow (TA, onboarding, ESS, or performance) through three phases: baseline (0–30 d) → AI-mode redesign (30–60 d) → scale/stop gate (60–90 d). Tangible ROI proof at the gate.</p>
+        <p class="card-pain">Digital transformation initiatives generate training modules without removing administrative friction — resulting in the classic "transformation paradox."</p>
+        <p class="card-desc">Rebuilds one critical workflow (Talent Acquisition, Onboarding, or ESS) across 3 structured gates: 0–30d baseline → 30–60d AI-mode redesign → 60–90d scale-or-kill review with verified ROI.</p>
       </div>
       <div class="card-foot">
-        <span class="price">€2,000 – €8,000</span>
-        <span class="weeks">4–8 weeks</span>
+        <span class="price mono">€2,000 – €8,000</span>
+        <span class="weeks mono">4–8 wks</span>
       </div>
     </div>
 
     <!-- Card 3 -->
-    <div class="card">
-      <div class="card-head" style="background: #7F1D1D;">
-        <div class="card-id" style="color:#FCA5A5">OP-HR-016 · Regulatory · <span class="badge" style="background:#fff; color:#991B1B;">Deadline Jul 2027</span></div>
-        <div class="card-title">Pay-Gap &amp; Job Leveling Diagnostic</div>
-        <div class="card-for" style="color:#FECACA;">CHRO · Compensation &amp; Benefits · Works Council · 100+ FTE NL/EU</div>
+    <div class="card reg">
+      <div class="card-head">
+        <div class="card-id-line">
+          <span class="card-id mono">OP-HR-016</span>
+          <span class="card-badge">Jul 2027 Deadline</span>
+        </div>
+        <div class="card-title">Pay-Gap &amp; Leveling Diagnostic</div>
+        <div class="card-for">CHRO · Head of Rewards · Works Council</div>
       </div>
       <div class="card-body">
-        <p class="card-pain">EU Pay Transparency Act (NL): mandatory for 100+ FTE by 1 July 2027. ≥5% unexplained gap triggers Joint Pay Assessments. Works Council sign-off needs 3–6 months.</p>
-        <p>In-tenant audit (zero offline PII) of job grading, pay bands, and gender pay differentials. Works Council remuneration alignment pack. Certified Visma, ADP &amp; SAP SuccessFactors integration.</p>
+        <p class="card-pain">EU Pay Transparency Act: Mandatory for 100+ FTE by 1 July 2027. Any unexplained gender gap ≥5% legally mandates Joint Assessments with Works Council involvement.</p>
+        <p class="card-desc">Zero-PII export in-tenant audit across job gradings, pay bands, and progression criteria. Supplies an executive Remuneration Alignment Pack pre-configured for Works Council endorsement.</p>
       </div>
       <div class="card-foot">
-        <span class="price">€2,500 – €4,800</span>
-        <span class="weeks">2–4 weeks</span>
+        <span class="price mono">€2,500 – €4,800</span>
+        <span class="weeks mono">2–4 wks</span>
       </div>
     </div>
-
-  </div><!-- /tier-a-grid -->
-
-  <!-- TWO-COL: Tier B table + Flow -->
-  <div class="two-col">
-
-    <!-- LEFT: Tier B services -->
-    <div>
-      <div class="section-label">Tier B — Growth Pipeline · Q2–Q3 2027</div>
-      <table class="service-table">
-        <thead>
-          <tr>
-            <th>Service</th>
-            <th>Buyer</th>
-            <th>Investment</th>
-            <th>Wks</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="pill-id">HR-010</span>Skills Intelligence &amp; Capability Assessment</td>
-            <td>CHRO · L&amp;D</td>
-            <td>€2,500–€8,000</td>
-            <td>6–8</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-002</span>HR Operating Model Maturity Assessment</td>
-            <td>CHRO · HR Transformation</td>
-            <td>€3,000–€15,000</td>
-            <td>8–12</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-013</span>HR ESS Tier-1 Agent Governance Pack</td>
-            <td>CHRO · HR Tech</td>
-            <td>€3,000–€10,000</td>
-            <td>6–8</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-011</span>HR AI FinOps &amp; Capacity Governance</td>
-            <td>CHRO + CFO</td>
-            <td>€2,000–€6,000</td>
-            <td>4–6</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-012</span>Workforce Listening &amp; Theme Analytics</td>
-            <td>CHRO · People Analytics</td>
-            <td>€2,500–€7,000</td>
-            <td>6–8</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-015</span>Manager AI Enablement</td>
-            <td>CHRO · L&amp;D</td>
-            <td>€1,500–€5,000</td>
-            <td>4–6</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-003</span>HR-Specific AI Governance Module</td>
-            <td>CHRO · Compliance</td>
-            <td>€500–€2,000</td>
-            <td>4–6</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="section-label" style="margin-top:7px">Tier C — Foundational Services</div>
-      <table class="service-table">
-        <thead>
-          <tr><th>Service</th><th>Size</th><th>Investment</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="pill-id">HR-001</span>HR Foundations Package</td>
-            <td>Small</td><td>€500–€2,500</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-008</span>Remote Onboarding &amp; IT Setup</td>
-            <td>Sm–Mid</td><td>€800–€3,000</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-007</span>Corporate Micro Training Creator</td>
-            <td>Sm–Mid</td><td>€800–€3,000</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-004</span>Fractional HR &amp; People-Ops Clinic</td>
-            <td>Small</td><td>€300–€1,500/session</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-005</span>Online Coaching &amp; Leadership Dev.</td>
-            <td>Sm–Mid</td><td>€1,000–€4,000</td>
-          </tr>
-          <tr>
-            <td><span class="pill-id">HR-006</span>AR/VR Training Scene Builder</td>
-            <td>Md–Lg</td><td>€2,000–€8,000</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- RIGHT: Flow + Reg table -->
-    <div>
-      <div class="section-label">How the Services Connect</div>
-      <div class="flow-box">
-        <div class="flow-row"><span class="flow-node">HR-001</span><span class="flow-arrow">→</span><span class="flow-node">HR-002</span><span class="flow-label"> Maturity baseline</span></div>
-        <div class="flow-row" style="padding-left:14px"><span class="flow-arrow">├─</span><span class="flow-node">HR-014</span><span class="flow-arrow">→</span><span class="flow-node">HR-009</span><span class="flow-label"> Workflow → Operating model</span></div>
-        <div class="flow-row" style="padding-left:28px"><span class="flow-arrow">└─</span><span class="flow-node">HR-013</span><span class="flow-arrow">→</span><span class="flow-node" style="background:#0C8B82; color:#fff">MIP Retainer</span></div>
-        <div class="flow-row" style="padding-left:14px; margin-top:3px"><span class="flow-arrow">└─</span><span class="flow-node">HR-010</span><span class="flow-arrow">→</span><span class="flow-node">ITG-014</span><span class="flow-label"> Skills ontology</span></div>
-        <div class="flow-row" style="margin-top:5px"><span class="flow-node" style="background:#7F1D1D; color:#FCA5A5">HR-016</span><span class="flow-label"> Standalone regulatory entry · upsells to HR-002 &amp; FIN-010</span></div>
-        <div class="flow-row" style="margin-top:3px"><span class="flow-node">HR-015</span><span class="flow-arrow">+</span><span class="flow-node">HR-007</span><span class="flow-arrow">+</span><span class="flow-node">HR-003</span><span class="flow-label"> Manager enablement stack</span></div>
-        <div class="flow-row" style="margin-top:3px"><span class="flow-node">HR-011</span><span class="flow-label"> CHRO+CFO joint buy · feeds FIN-014 FinOps</span></div>
-      </div>
-
-      <div class="section-label" style="margin-top:7px">Regulatory Urgency</div>
-      <table class="reg-table">
-        <thead>
-          <tr><th>Regulation</th><th>Deadline</th><th>Service</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>EU Pay Transparency Directive (NL)</td>
-            <td class="deadline">1 Jul 2027</td>
-            <td>HR-016</td>
-          </tr>
-          <tr>
-            <td>EU AI Act Annex III — HR high-risk AI</td>
-            <td class="deadline">2 Dec 2027</td>
-            <td>HR-003 · HR-009</td>
-          </tr>
-          <tr>
-            <td>Works Council consultation (WOR Art. 27)</td>
-            <td class="deadline">3–6 months lead</td>
-            <td>HR-009 · HR-016</td>
-          </tr>
-          <tr>
-            <td>GDPR Art. 88 / Dutch UAVG</td>
-            <td class="deadline">Continuous</td>
-            <td>HR-016 · HR-012</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="section-label" style="margin-top:7px">Investment Summary</div>
-      <table class="service-table">
-        <thead>
-          <tr><th>Tier</th><th>Range</th><th>Capital model</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Starter (C)</td><td>€300 – €4,000</td><td>$0 working capital</td></tr>
-          <tr><td>Diagnostic (B)</td><td>€500 – €15,000</td><td>$0 working capital</td></tr>
-          <tr><td>Operating Model (A)</td><td>€2,000 – €10,000</td><td>$0 working capital</td></tr>
-          <tr><td>Governance (B)</td><td>€500 – €6,000</td><td>$0 working capital</td></tr>
-        </tbody>
-      </table>
-      <div style="font-size:6.3pt; color:var(--text-muted); margin-top:4px">All engagements: Director sweat equity + existing IP. Milestone billing. No third-party licence costs passed to clients.</div>
-    </div>
-
-  </div><!-- /two-col -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div>
-      <strong>CBa Consult · Menno Drescher, Director</strong><br/>
-      HR Practice · 2027 Portfolio · All 16 HR services operate on a $0 working-capital model<br/>
-      <span style="color:#94A3B8">Not legal advice · HR-003 and HR-016 include explicit non-legal advisory boundaries</span>
-    </div>
-    <a class="cta" href="mailto:menno@cbaconsult.nl">Book a 30-min Discovery Call →</a>
   </div>
 
-</div><!-- /page -->
+  <!-- TWO COLUMN SECTION -->
+  <div class="two-col">
+
+    <!-- LEFT COLUMN: Tier B & Tier C Tables -->
+    <div>
+      <div class="section-label">
+        <span>Tier B — Growth &amp; Governance Engagements</span>
+        <span class="badge-num">Pipeline Q2–Q3</span>
+      </div>
+      <table class="dense-table">
+        <thead>
+          <tr>
+            <th>Service Package</th>
+            <th>Primary Buyer</th>
+            <th class="td-right">Investment</th>
+            <th class="td-right">Wks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-010</span>Skills Intelligence &amp; Capability Audit</td>
+            <td>CHRO · L&amp;D</td>
+            <td class="td-right mono">€2,500–€8,000</td>
+            <td class="td-right mono">6–8</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-002</span>HR Operating Model Maturity Assessment</td>
+            <td>CHRO · Transformation</td>
+            <td class="td-right mono">€3,000–€15,000</td>
+            <td class="td-right mono">8–12</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-013</span>HR ESS Tier-1 Agent Governance Pack</td>
+            <td>CHRO · HR Tech</td>
+            <td class="td-right mono">€3,000–€10,000</td>
+            <td class="td-right mono">6–8</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-011</span>HR AI FinOps &amp; Capacity Governance</td>
+            <td>CHRO + CFO</td>
+            <td class="td-right mono">€2,000–€6,000</td>
+            <td class="td-right mono">4–6</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-012</span>Workforce Sentiment &amp; Theme Analytics</td>
+            <td>CHRO · Analytics</td>
+            <td class="td-right mono">€2,500–€7,000</td>
+            <td class="td-right mono">6–8</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-015</span>People Manager AI Enablement Track</td>
+            <td>CHRO · People Ops</td>
+            <td class="td-right mono">€1,500–€5,000</td>
+            <td class="td-right mono">4–6</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-003</span>HR-Specific AI Governance &amp; Ethics Guardrail</td>
+            <td>CHRO · Risk / Legal</td>
+            <td class="td-right mono">€500–€2,000</td>
+            <td class="td-right mono">4–6</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">
+        <span>Tier C — Foundation &amp; Enablement Packages</span>
+      </div>
+      <table class="dense-table">
+        <thead>
+          <tr>
+            <th>Foundational Service</th>
+            <th>Org Scope</th>
+            <th class="td-right">Investment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-001</span>HR Foundations &amp; Compliance Sprint</td>
+            <td>Early Stage / SMB</td>
+            <td class="td-right mono">€500–€2,500</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-008</span>Remote Onboarding &amp; Digital Tooling Protocol</td>
+            <td>SMB–MidMarket</td>
+            <td class="td-right mono">€800–€3,000</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-007</span>Micro-Learning &amp; SOP Knowledge Creator</td>
+            <td>SMB–MidMarket</td>
+            <td class="td-right mono">€800–€3,000</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-004</span>Fractional HR Advisory &amp; People-Ops Clinic</td>
+            <td>SMB</td>
+            <td class="td-right mono">€300–€1,500<span style="color:#64748B">/sess</span></td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-005</span>Leadership AI Readiness Coaching</td>
+            <td>Mid–Large</td>
+            <td class="td-right mono">€1,000–€4,000</td>
+          </tr>
+          <tr>
+            <td class="td-service"><span class="pill-id mono">HR-006</span>AR/VR Immersive Training Scenario Blueprint</td>
+            <td>Enterprise</td>
+            <td class="td-right mono">€2,000–€8,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT COLUMN: Schematic & Regulatory -->
+    <div>
+      <div class="section-label">
+        <span>Strategic Entry &amp; Service Pathways</span>
+      </div>
+      <div class="flow-card">
+        <div class="flow-line">
+          <span class="flow-badge mono">HR-001</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-badge mono">HR-002</span>
+          <span class="flow-note">Baseline maturity diagnostic</span>
+        </div>
+        <div class="flow-line" style="padding-left:10px;">
+          <span class="flow-arrow">↳</span>
+          <span class="flow-badge mono">HR-014</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-badge target mono">HR-009</span>
+          <span class="flow-note">Workflow redesign to Operating Model</span>
+        </div>
+        <div class="flow-line" style="padding-left:20px;">
+          <span class="flow-arrow">↳</span>
+          <span class="flow-badge mono">HR-013</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-badge green mono">MIP Retainer</span>
+          <span class="flow-note">Continuous agent supervision</span>
+        </div>
+        <div class="flow-line" style="padding-left:10px;">
+          <span class="flow-arrow">↳</span>
+          <span class="flow-badge mono">HR-010</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-badge target mono">ITG-014</span>
+          <span class="flow-note">Enterprise skills taxonomy integration</span>
+        </div>
+        <div class="flow-line" style="margin-top:4px; padding-top:4px; border-top:1px dashed #334155;">
+          <span class="flow-badge red mono">HR-016</span>
+          <span class="flow-note"><strong>Regulatory doorway</strong>: Upsells into HR-002 and FIN-010</span>
+        </div>
+        <div class="flow-line">
+          <span class="flow-badge mono">HR-011</span>
+          <span class="flow-arrow">⇄</span>
+          <span class="flow-note">CHRO + CFO joint acquisition → Feeds FIN-014 FinOps</span>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:5px;">
+        <span>Compliance Milestones &amp; Urgency</span>
+      </div>
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th>Regulatory Requirement</th>
+            <th>Legal Deadline</th>
+            <th>Service</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EU Pay Transparency Directive</strong> (NL)</td>
+            <td class="deadline mono">01 Jul 2027</td>
+            <td><span class="pill-id mono" style="color:#BE123C; border-color:#FECDD3;">HR-016</span></td>
+          </tr>
+          <tr>
+            <td><strong>EU AI Act (Annex III)</strong> — HR High Risk</td>
+            <td class="deadline mono">02 Dec 2027</td>
+            <td><span class="pill-id mono">HR-003</span> <span class="pill-id mono">HR-009</span></td>
+          </tr>
+          <tr>
+            <td><strong>Works Council Consent</strong> (WOR Art. 27)</td>
+            <td class="deadline mono">3–6 mo. lead</td>
+            <td><span class="pill-id mono">HR-009</span> <span class="pill-id mono">HR-016</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dutch UAVG / GDPR</strong> Employee Rights</td>
+            <td class="deadline mono">Enforced</td>
+            <td><span class="pill-id mono">HR-012</span> <span class="pill-id mono">HR-016</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-label" style="margin-top:5px;">
+        <span>Engagement Architecture</span>
+      </div>
+      <table class="dense-table" style="margin-bottom:2px;">
+        <thead>
+          <tr>
+            <th>Practice Level</th>
+            <th>Investment Band</th>
+            <th>Deployment Basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tier C (Foundational)</td>
+            <td class="mono">€300 – €4,000</td>
+            <td>Fixed-scope delivery</td>
+          </tr>
+          <tr>
+            <td>Tier B (Diagnostics)</td>
+            <td class="mono">€500 – €15,000</td>
+            <td>Milestone validation</td>
+          </tr>
+          <tr>
+            <td>Tier A (Operating Model)</td>
+            <td class="mono">€2,000 – €10,000</td>
+            <td>Phased sprint model</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:5.8pt; color:var(--slate-500); line-height: 1.2;">
+        Direct advisory delivered on verified IP. Fixed milestones eliminate client budget creep. Zero client-absorbed software overhead.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <strong>CBa Consult · Practice Directorate</strong> | HR Advisory 2027 Portfolio<br/>
+      All 16 practice frameworks execute under zero client working-capital liabilities.<br/>
+      <div class="disclaimer">Notice: Non-legal advisory. Compliance solutions (HR-003, HR-016) establish audit readiness; statutory certification rests with client legal counsel.</div>
+    </div>
+    <a class="cta-btn" href="mailto:menno@cbaconsult.nl">Schedule 30-Min Strategy Call →</a>
+  </footer>
+
+</div>
+
 </body>
 </html>

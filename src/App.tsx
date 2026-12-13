@@ -42,9 +42,14 @@ const ScopingRequestsView = lazy(() =>
 const OpportunityDrawer = lazy(() =>
   import('./components/OpportunityDrawer').then((m) => ({ default: m.OpportunityDrawer }))
 );
+const StatutoryRateCalculator = lazy(() =>
+  import('./components/StatutoryRateCalculator').then((m) => ({
+    default: m.StatutoryRateCalculator,
+  }))
+);
 
 type NavTab = 'overview' | 'inventory' | 'hypotheses' | 'reports' | 'inquiries';
-type AppMode = 'internal' | 'client' | 'client-reports' | 'assessment';
+type AppMode = 'internal' | 'client' | 'client-reports' | 'assessment' | 'rate-engine';
 
 const SHORTLIST_STORAGE_KEY = 'cba_client_shortlist_v1';
 
@@ -64,6 +69,7 @@ const MODE_TITLES: Record<AppMode, string> = {
   client: 'CBa Consult — Executive AI, Finance & Governance Advisory',
   'client-reports': 'Executive Reports & Priority Briefs — CBa Consult',
   assessment: 'Enterprise AI Agent Governance Self-Assessment — CBa Consult',
+  'rate-engine': '7-Layer Statutory Rate & OTP Engine — CBa Consult',
   internal: 'Opportunities 2027 — Internal Portfolio Explorer',
 };
 
@@ -72,6 +78,9 @@ function getInitialMode(): AppMode {
   const pathname = window.location.pathname;
   if (pathname === '/reports' || pathname.startsWith('/reports/')) {
     return 'client-reports';
+  }
+  if (pathname === '/rate-engine') {
+    return 'rate-engine';
   }
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
@@ -256,6 +265,16 @@ export default function App() {
       loadPortfolio(authToken);
     }
   }, [mode, authToken, data, loadPortfolio]);
+
+  if (mode === 'rate-engine') {
+    return (
+      <Suspense fallback={<div className="p-8 text-slate-400">Loading Rate Engine...</div>}>
+        <div className="min-h-screen bg-slate-950 py-10 px-4">
+          <StatutoryRateCalculator />
+        </div>
+      </Suspense>
+    );
+  }
 
   if (mode === 'assessment') {
     return (
