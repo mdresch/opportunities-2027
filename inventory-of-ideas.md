@@ -336,9 +336,9 @@ The emerging 2027–2030 market is shifting from traditional functional consulti
 | **5. Sovereign Information** | `OP-ITG-015`, `OP-ITG-017`, `OP-ITG-018` *(MIP)*, `OP-ITG-030` *(Thought Leadership)* |
 
 ### Portfolio Priority Classification (`Tier A–D`)
-Because ~10–15% of ideas drive 80–90% of enterprise value — and to protect the **10–15 hrs/week** capacity cap across two focused buyer groups (**CFO** and **CIO/CISO**) — active Tier A focus was narrowed from 13 → **5 Core Active Flagships** (Director decision, 2026-11-23), with the remaining 8 preserved in Tier B (Deferred 2028 / Pull-Only / Track B Build):
-- **Tier A — Core Active Flagships (5):** `OP-FIN-009`, `OP-ITG-014`, `OP-RSK-004`, `OP-ITG-013`, `OP-ITG-018` *(Umbrella MIP Retainer)*
-- **Tier B — Growth, Deferred 2028 & Pull-Only (15):** `OP-HR-009`, `OP-HR-010`, `OP-CX-002`, `OP-ITG-010`, `OP-ITG-011`, `OP-ITG-012`, `OP-DTX-005`, plus deferred former Tier A items: `OP-ITG-017` *(Track B build active in `mdresch/mxc`, commercial sales Q3–Q4 2027)*, `OP-FIN-010` *(Q4 2027/2028)*, `OP-ITG-015` *(Q4 2027/2028 pull-only)*, `OP-ITG-016` *(2028–2030)*, `OP-STR-004`, `OP-STR-005` *(opportunistic pull-only)*, `OP-HR-002` *(CHRO inbound)*, `OP-OPS-003` *(pull-through from `OP-OPS-001`)*
+Because ~10–15% of ideas drive 80–90% of enterprise value — and to protect the **10–15 hrs/week** capacity cap across two focused buyer groups (**CFO** and **CIO/CISO**) — active Tier A focus was narrowed from 13 → **5 Core Active Flagships** (Director decision, 2026-11-23; the Priority 1 Financial Truth flagship pairs `OP-FIN-010` / `OP-FIN-009` as one wedge), with the remaining 7 preserved in Tier B (Deferred 2028 / Pull-Only / Track B Build):
+- **Tier A — Core Active Flagships (5 flagships, 6 IDs):** `OP-FIN-010` / `OP-FIN-009` *(Priority 1 Financial Truth wedge, Q1 2027)*, `OP-ITG-014`, `OP-RSK-004`, `OP-ITG-013`, `OP-ITG-018` *(Umbrella MIP Retainer)*
+- **Tier B — Growth, Deferred 2028 & Pull-Only (14):** `OP-HR-009`, `OP-HR-010`, `OP-CX-002`, `OP-ITG-010`, `OP-ITG-011`, `OP-ITG-012`, `OP-DTX-005`, plus deferred former Tier A items: `OP-ITG-017` *(Track B build active in `mdresch/mxc`, commercial sales Q3–Q4 2027)*, `OP-ITG-015` *(Q4 2027/2028 pull-only)*, `OP-ITG-016` *(2028–2030)*, `OP-STR-004`, `OP-STR-005` *(opportunistic pull-only)*, `OP-HR-002` *(CHRO inbound)*, `OP-OPS-003` *(pull-through from `OP-OPS-001`)*
 - **Tier C — Supporting (47):** `OP-MKT-001`–`012`, `OP-SLS-001`–`005`, `OP-X-001`–`011`, `OP-CHG-003`, `OP-SUS-006`, competitive sparks (`OP-RSK-008` attach, `OP-FIN-013` pull), `Small`-tier starter kits
 - **Tier D — Thought Leadership (4):** `OP-ITG-009`, `OP-ITG-030`, `OP-FIN-011`, `OP-RSK-005`
 
@@ -352,7 +352,7 @@ Because ~10–15% of ideas drive 80–90% of enterprise value — and to protect
 | **#4** | Tier B *(2028)* | `OP-ITG-016` | Enterprise Agent Operating Architecture (*"COBIT for Agents"*) | CIO, CTO, Enterprise Architects | Multi-agent orchestration, identity domains, observability, human escalation | 🟢🟢🟢 *(2028–30)* |
 | **#5** | Tier B *(Pull)* | `OP-ITG-015` | Cryptographic Sovereignty & Trust Architecture Assessment | CIO, CISO, Gov/Defense/Finance/Health Boards | Threshold Crypto (Shamir/MPC), Bayesian Trust Topology Scoring (8 domains) | 🟢🟢 *(Q4 2027/28)* |
 | **#6** | Tier B *(Pull)* | `OP-STR-004` / `005` | M&A Readiness & Post-Merger Integration Governance Office | Private Equity, Corp Dev, Mid-Market M&A | Converges `OP-FIN-010`, `OP-HR-002`, `OP-ITG-010`, `OP-OPS-007` | 🟢🟢 *(Opportunistic)* |
-| **#7** | **Tier A (Core)** / B | `OP-FIN-009` *(A)* / `010` *(B)* | Agentic Finance (`OP-FIN-009` Continuous Close = Core A; `OP-FIN-010` Rate Engine = Tier B 2028) | CFO, Corporate Controller | **2005–2008 RGP/Unified-Payroll IP**, 23rd→3rd+ Continuous Close | 🟢🟢 |
+| **#7** | **Tier A (Core)** | `OP-FIN-010` / `OP-FIN-009` | Agentic Finance — Priority 1 Financial Truth wedge (`OP-FIN-010` Rate Engine + `OP-FIN-009` Continuous Close, Q1 2027) | CFO, Corporate Controller | **2005–2008 RGP/Unified-Payroll IP**, 23rd→3rd+ Continuous Close | 🟢🟢 |
 | **#8** | Tier B *(Track B)* | `OP-ITG-017` | MXC Hyper-V Extension & <500ms JIT Scale-to-Zero VM Sandboxes | CIO, CTO, CISO, Platform Directors | **Built `mdresch/mxc` Hyper-V subsystem** (Stage 10, `10/17` stories; commercial sales Q3–Q4) | 🟢🟢 |
 | **#9** | **Tier A (Core)** | `OP-ITG-018` | Managed Intelligence Provider / Professional (MIP) *(Umbrella Retainer)* | CEO, CIO, CFO, CISO, PE Operating Partners | Unifies **All 5 Strategic Assets** (ADPA, ECS, SIDPA, MXC Hyper-V, ICT-Gov, ISO 42001/EU AI Act) | 🟢🟢🟢 *(Recurring Engine)* |
 | **#10** | Tier B | `OP-HR-009` | Human + Agent Workforce Operating Model | CHRO, COO, Chief AI Officer | `HR Transformation Toolkit` (§8.2, §10.8–10.10) | 🟢🟢 |
@@ -361,9 +361,9 @@ Because ~10–15% of ideas drive 80–90% of enterprise value — and to protect
 
 ### Q1–Q4 2027 Load-Balanced Execution Queue *(10–15 hrs/wk Cap)*
 To prevent Q1 bandwidth bottlenecks across ~20+ `Q1` / `Q1–Q2` tagged items, split **Build/Package** from **Pilot Delivery** around **Truth Production Governance** (`Observe → Measure → Govern → Trace → Certify → Improve`):
-- **Q1 2027 (Build/Package + Pilot #1):** Package `OP-OPS-001 → OP-CX-001` (fastest customer-proof pilot) + `OP-FIN-009` (23rd→3rd+ Continuous Close brief) + `OP-LEG-001` (`AI Purpose Clause.docx` adaptation).
+- **Q1 2027 (Build/Package + Pilot #1):** Priority 1 Financial Truth wedge `OP-FIN-010` / `OP-FIN-009` (Rate Engine diagnostic + 23rd→3rd+ Continuous Close brief) + package `OP-OPS-001 → OP-CX-001` (fastest customer-proof pilot) + `OP-LEG-001` (`AI Purpose Clause.docx` adaptation).
 - **Q2 2027 (Enterprise Pilots):** Deliver `OP-ITG-013` (Agent Governance), `OP-ITG-014` (Knowledge/Context Governance), and `OP-RSK-004` (*"SOC 2 for AI"* ahead of Dec 2027 EU AI Act Annex III).
-- **Q3–Q4 2027 (Scale & Productize):** Scale `OP-FIN-010`, `OP-ITG-015` (Cryptographic Sovereignty), `OP-STR-004`/`005` (M&A/PMI), `OP-ITG-016` (*"COBIT for Agents"*), and Case Study #1 (`OP-X-004`).
+- **Q3–Q4 2027 (Scale & Productize):** Expand `OP-FIN-010` from Q1 wedge pilots, `OP-ITG-015` (Cryptographic Sovereignty), `OP-STR-004`/`005` (M&A/PMI), `OP-ITG-016` (*"COBIT for Agents"*), and Case Study #1 (`OP-X-004`).
 
 ---
 

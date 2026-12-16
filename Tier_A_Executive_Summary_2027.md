@@ -18,7 +18,7 @@ Instead of competing on \$50M+ systems-integration headcount (Accenture, Capgemi
 
 ## 2. The Core 5 Active Tier A Flagships (2027 Focus — 2 Buyer Groups: CFO & CIO/CISO)
 
-To prevent outreach dilution under the **10–15 hrs/week** capacity cap, active 2027 Tier A focus is concentrated on **5 Core Flagships** (4 sellable assessments + 1 recurring MIP conversion retainer), while 8 deferred/pull-only offers remain in Tier B (Director decision, 2026-11-23; all items remain `Idea` / `Parked` awaiting `G4` sign-off):
+To prevent outreach dilution under the **10–15 hrs/week** capacity cap, active 2027 Tier A focus is concentrated on **5 Core Flagships** (4 sellable assessments + 1 recurring MIP conversion retainer), while 7 deferred/pull-only offers remain in Tier B (Director decision, 2026-11-23; all items remain `Idea` / `Parked` awaiting `G4` sign-off):
 
 | Strategic Asset | Core Tier A ID | Active Flagship Offering | Economic Buyer(s) | 2027 Trigger / Proprietary IP | Scope & Anchor |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ To stay within the **10–15 hrs/week** capacity cap, Tier A flagships are enter
    - **Priority #5 (`OP-ITG-013`):** *Enterprise AI Agent Governance* (Agent 365, Entra Agent Identity, FinOps — qualified via the live interactive **AI Agent Governance Self-Assessment Portal** and Tier 1 P0 Triage).
    - *Technical Entry Wedge:* **IT Technical & Information Quality Baseline** (€2,000–€5,000, 3–4 weeks) qualifying clients into `OP-ITG-013`/`014`/`015`.
 3. **Q3–Q4 2027 — Scale, Retainers, Sovereignty & Channel:**
-   - Convert Wave 1–2 pilots into **`OP-ITG-018`** (MIP monthly retainers), launch **`OP-ITG-017`** (MXC Hyper-V commercial benchmarks), and roll out **`OP-FIN-010`** (7-Layer Rate Engine), **`OP-ITG-015`** (Cryptographic Sovereignty), **`OP-STR-004`/`005`** (M&A/PMI), **`OP-ITG-016`** (*"COBIT for Agents"*), and **`OP-X-011`** (Partner Referral Kit), backed by Case Study #1 (`OP-X-004`).
+   - Convert Wave 1–2 pilots into **`OP-ITG-018`** (MIP monthly retainers), launch **`OP-ITG-017`** (MXC Hyper-V commercial benchmarks), and expand **`OP-FIN-010`** (7-Layer Rate Engine) from its Q1 Priority 1 wedge pilots, **`OP-ITG-015`** (Cryptographic Sovereignty), **`OP-STR-004`/`005`** (M&A/PMI), **`OP-ITG-016`** (*"COBIT for Agents"*), and **`OP-X-011`** (Partner Referral Kit), backed by Case Study #1 (`OP-X-004`).
 
 *Digital Showcase & Zero-CAC Qualification:* Prospective executives can explore the live **Client Showcase & Publications Library** (15 executive HTML/PDF reports and one-pagers), complete the interactive **AI Agent Governance Self-Assessment** (5-minute P0 triage or 40-control scorecard), and submit a shortlisted scoping brief directly without manual deck assembly.
 
