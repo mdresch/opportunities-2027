@@ -35,6 +35,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 const TIER_A_IDS = new Set([
+  'OP-FIN-010',
   'OP-FIN-009',
   'OP-ITG-014',
   'OP-RSK-004',
@@ -51,7 +52,6 @@ const TIER_B_IDS = new Set([
   'OP-ITG-012',
   'OP-DTX-005',
   'OP-ITG-017',
-  'OP-FIN-010',
   'OP-ITG-015',
   'OP-ITG-016',
   'OP-STR-004',
