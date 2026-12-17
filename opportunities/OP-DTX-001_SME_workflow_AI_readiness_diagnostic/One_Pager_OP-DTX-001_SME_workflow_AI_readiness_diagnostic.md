@@ -1,5 +1,7 @@
 # Client Service One-Pager: SME Workflow Bottleneck & AI-Readiness Diagnostic (`OP-DTX-001`)
 
+> **Internal status — PARKED, Q2 2027 pull-only (Director decision, 2026-12-17). Do not send to clients or use in outreach until a revival trigger fires; see Business-Case.md §6.**
+
 **For:** CIOs, COOs, CDOs & Managing Directors — Small & Mid-Sized Enterprises   |   **Provider:** Menno Drescher, CBa Consult
 
 ---
