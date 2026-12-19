@@ -1,6 +1,6 @@
 # Ideation Spark — `OP-DTX-001`: SME workflow & AI-readiness diagnostic
 
-**Status:** 🔥 Spark — workspace opened, Tier 1 macro signal check complete, Tier 2 deeper research pending
+**Status:** ⏸️ Parked — Q2 2027 pull-only (Director decision, 2026-12-17). No Tier 2 research, outreach, or pilot work until a revival trigger fires (see Business-Case.md §6). Tier 1 macro signal check complete; Tier 2 deeper research deferred.
 **Tier:** Core & Specialty Backlog (Evaluated alongside Tiers A–C)
 **Functional Area:** 9. Digital Transformation · **Signature Toolkit:** Digital Transformation
 **Category:** Audit / Diagnostic · **Size:** Small & Mid

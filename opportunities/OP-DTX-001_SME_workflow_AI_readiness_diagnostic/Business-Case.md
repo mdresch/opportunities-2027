@@ -6,7 +6,7 @@ lifecycle_stage: "Stage 3 (Commercial Viability & Options Analysis)"
 opportunity_id: "OP-DTX-001"
 execution_track: "Core & Specialty Backlog (Pillar 9: Digital Transformation)"
 requires_human_approval: "true"
-approval_status: "PENDING_DIRECTOR_SIGNOFF"
+approval_status: "PARKED_Q2_PULL_ONLY_2026-12-17"
 linked_hypotheses: "None yet (Pre-Stage 2)"
 primary_source: "App - Boost Solutions Delivery with AI.docx"
 date: "2026-11-27"
@@ -62,4 +62,12 @@ SME leaders face mounting pressure to cut operational drag and adopt AI responsi
 | --- | --- | --- |
 | **Stage 1b & Stage 3 Artifacts** | Complete | [Ideation-Document.md](Ideation-Document.md) and Business Case baselined |
 | **Stage 2 Hypothesis Formulation** | Pending | Formulate falsifiable hours-saved & pull-through hypothesis before Wave outreach |
-| **Director Sign-Off (`G4`)** | **PENDING** | `approval_status: PENDING_DIRECTOR_SIGNOFF` — Director authorization required before pilot commitment |
+| **Director Sign-Off (`G4`)** | **PARKED** | Director decision 2026-12-17: parked as Q2 2027 pull-only — no Tier 2 research, outreach, or pilot commitment in Q1 |
+
+### Director Parking Decision (2026-12-17)
+
+`OP-DTX-001` is formally **parked as Q2 2027 pull-only**. Rationale: PR-FIN-010 is the one ratified active Q1 project (FIN-009 as workstream) within the 10–15 hrs/week cap, and this diagnostic would compete for the same hours; its stated buyer (CIO/CDO in Small & Mid SMEs) has no warm route in the current Wave-1 CFO/Controller network; its €1,000–€3,500 / 4–6 week packaging anchors below the FIN-010 diagnostic (€3,500–€5,000) and needs repricing or shortening before it is quotable; and it overlaps `OP-OPS-004` and `OP-ORG-002`. No hypothesis or buyer evidence exists yet, so promotion now would be a paper promotion.
+
+**Permitted while parked:** reuse of its automation-payoff-vs-risk scoring rubric as a secondary lens inside PR-FIN-010 discovery. **Not permitted:** separate outreach, Tier 2 research, or client-facing offers.
+
+**Revival triggers (any one):** (1) PR-FIN-010 meets its evidence milestone (≥2 scoped pilot requests); (2) a warm contact explicitly asks for an SME workflow/AI-readiness diagnostic; (3) the Q2 portfolio gate. On revival, first sharpen: real buyer (owner/MD, CFO/COO, IT manager), repriced/shortened package, falsifiable hours-saved hypothesis, and differentiation from `OP-OPS-004`.
