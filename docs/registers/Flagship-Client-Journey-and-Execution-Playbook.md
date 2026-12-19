@@ -95,7 +95,7 @@ flowchart TD
 ### Phase 4: Tier A Expansion & Retainer Graduation (Month 2–6)
 - **Objective:** Transition successful pilot outcomes into comprehensive Tier A transformation or recurring high-margin retainers.
 - **Expansion Paths:**
-  1. **`OP-FIN-009` (Continuous Close) → `OP-FIN-010` (7-Layer Rate Engine):** €2,500–€8,000 to eliminate gross margin drift and calibrate billing realization.
+  1. **`OP-FIN-009` (Continuous Close) → `OP-FIN-010` (7-Layer Rate Engine):** Diagnostic €3,500–€5,000 · Engine €8,500–€18,000 to eliminate gross margin drift and calibrate billing realization.
   2. **`OP-OPS-001/CX-001` (Friction Audit) → `OP-OPS-003` & `OP-CX-002`:** Delivery SLA and automated client retention loops.
   3. **`OP-ITG-013/014` (Phase 0 Triage) → Tier 2 Full Assessment & Entra Blueprint:** €6,000–€18,000+.
   4. **The Ultimate Flagship Destination → `OP-ITG-018` Managed Intelligence Provider (MIP):** Transition to ongoing recurring governance retainers (€2,500/mo, €5,500/mo, or €12,000/mo) positioned as the independent board-level steward above MSPs and MSSPs.

@@ -65,7 +65,7 @@ linked_hypotheses:
 - [x] **Pricing, KPI, $0 cap** locked in §1.
 - [x] **Track A** selected.
 - [ ] **Day-1 Baseline & Case-Study Consent Tier selected** (`Tier 1 / 2 / 3` paired with `OP-X-006` per [Pilot-Case-Study-Capture-and-Anonymization-Kit.md](../OP-X-004_Case_study_series_on_2027/Pilot-Case-Study-Capture-and-Anonymization-Kit.md)).
-- [ ] **`HYP-2027-007` complete:** internal playbook covers ≥3 of 4 one-pager deliverables in ≤15 hrs (log hours in playbook).
+- [x] **`HYP-2027-007` complete:** internal playbook covers ≥3 of 4 one-pager deliverables in ≤15 hrs — **Validated 2026-11-29** (4/4 deliverables, 4.5/15 hrs).
 - [ ] **`HYP-2027-002` signal:** ≥2 CFO/Controller proposal requests **or** **named Pilot #1** signed.
 - [ ] **Director Sign-Off** before `Idea` → `Pilot`.
 

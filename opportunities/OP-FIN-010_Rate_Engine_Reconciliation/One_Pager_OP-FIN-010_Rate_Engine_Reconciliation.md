@@ -40,7 +40,7 @@ Cross-border services firms and multinationals routinely price billable hours an
   2. **All-In Hourly Cost-of-Sales (CoS) Engine** (`1,500`-hr baseline & `€0.00` monthly absorption tie-out)
   3. **Cross-Border Expat (`27%`/30% Ruling & Net-to-Gross) & `EU ViDA / EN 16931` Intercompany Pack**
   4. **Real-Time Tax Authority & Statutory Audit Defense Binder**
-- **Investment Anchor:** **€3,500 – €12,500** fixed scope *(Direct LoE `<€5k` or MSA + COI `>€5k`; also contractable via **Microsoft Marketplace 100% Azure MACC**, **RGP**, **Visma**, **ADP Marketplace**, or **SAP Activate** rails; zero credit cards/P-cards)*.
+- **Investment Anchor:** Diagnostic **€3,500 – €5,000** · Engine **€8,500 – €18,000** fixed scope *(Direct LoE `<€5k` or MSA + COI `>€5k`; also contractable via **Microsoft Marketplace 100% Azure MACC**, **RGP**, **Visma**, **ADP Marketplace**, or **SAP Activate** rails; zero credit cards/P-cards)*.
 - **Boundary:** **100% conflict-free management engineering** under **EU Reg 537/2014 Art. 5 & Dutch Wta Art. 24b**. Not formal tax/legal counsel, bilateral APA representation, or statutory audit opinion; all analysis operates in-tenant with zero raw employee salary PII export.
 
 ---

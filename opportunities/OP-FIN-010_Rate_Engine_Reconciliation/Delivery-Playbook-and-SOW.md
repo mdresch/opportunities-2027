@@ -9,8 +9,8 @@
 
 | Option | Duration & Effort | Target Scope | Investment Anchor | Procurement Rail |
 | --- | --- | --- | --- | --- |
-| **Option A — Rapid Rate-Waterfall & CoS Diagnostic** | **3–4 weeks** *(24–32 hrs)* | 1–2 entities, 7-layer waterfall gap audit, 1,500-hr baseline check, 30% ruling / Net-to-Gross exception scan, and P&L leakage brief. | **€3,500 – €4,950** | Single-signatory LoE + B2B SEPA invoice *(no credit cards/P-cards)* |
-| **Option B — Full OTP & Statutory-to-Contract Rate Engine** | **6–8 weeks** *(48–80 hrs)* | Multi-entity (NL/UK/US/EU), full 7-layer rate engine spec, CoS benefit/asset reconciliation, EU ViDA / EN 16931 intercompany invoicing, OECD Ch. X RC interest, and Tax Authority Defense Dossier. | **€6,500 – €12,500** | Direct MSA + COI, Microsoft Azure Marketplace (100% MACC), or RGP MSA *(50% kickoff / 50% delivery)* |
+| **Option A — Rapid Rate-Waterfall & CoS Diagnostic** | **3–4 weeks** *(24–32 hrs)* | 1–2 entities, 7-layer waterfall gap audit, 1,500-hr baseline check, 30% ruling / Net-to-Gross exception scan, and P&L leakage brief. | **€3,500 – €5,000** | Single-signatory LoE + B2B SEPA invoice *(no credit cards/P-cards)* |
+| **Option B — Full OTP & Statutory-to-Contract Rate Engine** | **6–8 weeks** *(48–80 hrs)* | Multi-entity (NL/UK/US/EU), full 7-layer rate engine spec, CoS benefit/asset reconciliation, EU ViDA / EN 16931 intercompany invoicing, OECD Ch. X RC interest, and Tax Authority Defense Dossier. | **€8,500 – €18,000** | Direct MSA + COI, Microsoft Azure Marketplace (100% MACC), or RGP MSA *(50% kickoff / 50% delivery)* |
 
 ---
 

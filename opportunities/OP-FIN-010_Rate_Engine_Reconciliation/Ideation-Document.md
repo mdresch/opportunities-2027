@@ -25,7 +25,7 @@ Two 2027–2028 triggers sharpen buyer urgency: persistent margin compression in
 
 - **Target Buyers:** CFOs, Controllers, and Practice Leads (Small & Mid professional-services firms).
 - **Strategic Asset & Tier:** Tier A — Flagship (Q3–Q4 2027 scale-out) · Asset 1: **Financial Truth**.
-- **Signature Toolkit:** `Financial Modeling, Planning & Analysis` (€2,500–€8,000 · 8–10 wks at `8–12 hrs/wk`).
+- **Signature Toolkit:** `Financial Modeling, Planning & Analysis` (Diagnostic €3,500–€5,000 · Engine €8,500–€18,000 · 8–10 wks at `8–12 hrs/wk`).
 
 ## 2. Solution Architecture & Delivery Workflow
 
@@ -41,7 +41,7 @@ Two 2027–2028 triggers sharpen buyer urgency: persistent margin compression in
 
 | Comparable Archetype | Typical Packaging & Pricing | Target Buyer | CBa Consult Differentiation |
 | --- | --- | --- | --- |
-| **Big Four HR/Tax & Finance Transformation** | Multi-month advisory + ERP SI (€50k–€250k+) | Large enterprise CFO/CHRO | Conflict-free, fixed-scope €2,500–€8,000 diagnostic tailored to Small & Mid services firms without multi-year ERP lock-in. |
+| **Big Four HR/Tax & Finance Transformation** | Multi-month advisory + ERP SI (€50k–€250k+) | Large enterprise CFO/CHRO | Conflict-free, fixed-scope €3,500–€5,000 diagnostic tailored to Small & Mid services firms without multi-year ERP lock-in. |
 | **PSA / ERP Vendors (Kimble, Kantata, Exact, AFAS)** | Annual SaaS license + implementation | Mid-market IT / Ops | Vendors sell software configuration; CBa fixes the underlying statutory-to-CoS mathematical baseline and accounting tie-out first. |
 | **Payroll Bureaus & Generic AI Templates** | Monthly payslip runs or static Excel sheets | HR / Payroll Admins | Payroll bureaus stop at gross-to-net statutory filings; CBa bridges statutory payroll through to billable-hour CoS and `€0.00` absorption variance. |
 

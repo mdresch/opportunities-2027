@@ -3,9 +3,9 @@
 > **Opportunity ID (Portfolio Register):** `OP-ITG-014` — Knowledge Intelligence & Context Governance  
 > **Project ID (Execution & Delivery):** `PR-ITG-014` — Organizational Intelligence & Context Governance  
 > **Strategic Asset Pillar:** 2. Organizational Intelligence  
-> **Lifecycle Stage:** Stage 4 Pre-Pilot Gate (`G4`) Approved → Stage 5 Delivery Initiating  
-> **Status:** `Pilot` (Promoted 2026-11-28)  
-> **Director Approval:** Approved by Menno Drescher (Director, CBa Consult)  
+> **Lifecycle Stage:** Dormant project — parked 2026-12-17 until Q2 2027 reactivation gate  
+> **Status:** `PR-ITG-014` **dormant (0 hrs/week)**; paper promotion 2026-11-28 was on packaging alone, buyer evidence open  
+> **Director Approval:** Parked by Menno Drescher (Director, CBa Consult) on 2026-12-17  
 
 ---
 
@@ -29,15 +29,20 @@
 | **G4.3: Delivery Playbook & SOW Locked** | [Delivery-Playbook-and-SOW.md](Delivery-Playbook-and-SOW.md) standardized with fixed-fee guardrails and deliverables. | **PASSED** |
 | **G4.4: IP & Provenance Audit Complete** | [IP-Readiness-and-ADPA-ECS-Audit.md](IP-Readiness-and-ADPA-ECS-Audit.md) confirms verified internal IP (ADPA, ECS, Ontologies, Knowledge Graphs). | **PASSED** |
 | **G4.5: Director Adjudication** | Explicitly approved by Menno Drescher on 2026-11-28 for `Pilot` promotion. | **APPROVED** |
-| **G4.6: Portfolio Sync** | Master portfolio register updated (`inventory-of-ideas.md` and `Tier_A_Executive_Summary_2027.md` updated to `Pilot`). | **SYNCED** |
+| **G4.6: Portfolio Sync** | Earlier "SYNCED" claim was incorrect: the Portfolio Status Register still reported 0 pilots. Corrected 2026-12-17 (see register BFI-005); inventory now shows dormant/`Parked`. | **CORRECTED 2026-12-17** |
+| **G4.7: Buyer Evidence** | `HYP-2027-017`/`018` in `Testing` with named prospects and ≥3 discovery invites sent. Currently 0/10 outreach. | **OPEN — Q2 gate** |
 
 ---
 
-## 3. Active Delivery & Pilot #1 Mandates
+## 3. Dormant Status & Q2 Reactivation Gate (2026-12-17)
+
+Director decision 2026-12-17: `PR-ITG-014` is **parked dormant at 0 hrs/week**. No outreach, no delivery, no co-sell activity until the Q2 2027 reactivation gate: `HYP-2027-017`/`018` moved to `Testing`, named prospects (not planning labels), ≥3 discovery invites sent, and capacity available within the 10–15 hrs/week cap without displacing the active Q1 project `PR-FIN-010`. The mandates below are suspended until then.
+
+### Suspended mandates (pre-park)
 
 1. **Immediate GTM Activation:**
    - Execute outreach to the first cohort of 10 prospective enterprise accounts using [LinkedIn-GTM-Copy.md](LinkedIn-GTM-Copy.md) and [GTM-Prospect-Tracker.md](GTM-Prospect-Tracker.md).
    - Leverage the newly polished [CBa_Consult_x_AxMirror_Partnership_Brief.pdf](CBa_Consult_x_AxMirror_Partnership_Brief.pdf) for co-sell discussions with AxMirror leadership.
 2. **Pilot Execution Governance:**
-   - Maximum capacity allocation locked at **6–10 hrs/week** to protect director bandwidth.
+   - Capacity allocation while dormant: **0 hrs/week** (was 6–10 hrs/week pre-park).
    - SOW scope strictly bounded to the 4 core deliverables (Maturity Scorecard, Taxonomy/ECS Blueprint, Source of Truth & Retirement Playbook, and Zero-Oversharing 30/60/90 Roadmap).

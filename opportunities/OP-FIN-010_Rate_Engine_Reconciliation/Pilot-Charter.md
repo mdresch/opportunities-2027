@@ -5,7 +5,7 @@
 ---
 
 ## 1. Pilot Objective & Hypothesis
-Validate that a **6–8 week**, fixed-scope **OTP & Statutory-to-Contract Rate Engine** engagement (`€3,500 – €12,500`, `$0` working capital) eliminates manual month-end CoS/intercompany reconciliation drag and produces an audit-ready **Belastingdienst / HMRC / IRS** defense dossier for cross-border multinationals—converting Pilot #1 into recurring close/governance stewardship (`OP-FIN-009` / `OP-ITG-018`).
+Validate that a **6–8 week**, fixed-scope **OTP & Statutory-to-Contract Rate Engine** engagement (Diagnostic `€3,500 – €5,000`; Engine `€8,500 – €18,000`; `$0` working capital) eliminates manual month-end CoS/intercompany reconciliation drag and produces an audit-ready **Belastingdienst / HMRC / IRS** defense dossier for cross-border multinationals—converting Pilot #1 into recurring close/governance stewardship (`OP-FIN-009` / `OP-ITG-018`).
 
 ---
 
@@ -30,3 +30,22 @@ Validate that a **6–8 week**, fixed-scope **OTP & Statutory-to-Contract Rate E
 - **Zero Raw PII:** Anonymized employee cohort IDs only; no raw BSN/SSN or personal bank details leave client systems.
 - **Non-Auditor / Non-Legal Boundary:** Explicitly documented in SOW (`EU Reg 537/2014 Art. 5 & Dutch Wta Art. 24b`).
 - **Scope Creep Control:** Custom ERP ABAP/API coding is excluded from the fixed-scope pilot and routed to client IT.
+
+
+---
+
+## 5. Director Sign-Off & Gate Checklist (`requires_human_approval: true`)
+
+| Field | Entry |
+| --- | --- |
+| **Decision Owner** | Menno Drescher (Director, CBa Consult) |
+| **Decision** | **Ratified 2026-12-17** as the one active Q1 2027 project (`PR-FIN-010`), `OP-FIN-009` as workstream, first phase evidence acquisition via Wave-1 discovery |
+| **Status** | Project — pre-pilot, evidence phase. **Not `Pilot`** until buyer-evidence threshold below is met |
+| **Pricing (confirmed 2026-12-17)** | Diagnostic €3,500–€5,000 · Engine €8,500–€18,000 |
+| **Capacity** | 8–10 hrs/week within the 10–15 hrs/week cap |
+
+- [x] Packaging complete (charter, playbook/SOW, proposal, one-pagers)
+- [x] Pricing range confirmed and synced (2026-12-17)
+- [x] Hypotheses registered (`HYP-2027-026`, `HYP-2027-027`)
+- [ ] Buyer evidence: ≥2 scoped proposal requests or named pilot client (currently 0 conversations)
+- [ ] `Pilot` G4 sign-off (only when buyer-evidence threshold is met)
